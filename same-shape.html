@@ -580,7 +580,7 @@ hooks[SER]={enter(){ layoutRow(); introT0=performance.now(); },
         N.tgt.ry = baseRy + (hov?180:0) + rowMouse.x*14 + bob*1.5;
         N.tgt.rx = -rowMouse.y*8;
       }
-      N.step(li<1?1:0.09);
+      N.step(li<1?1:0.045);
     });
     row.style.transform=`rotateX(${-rowMouse.y*3}deg) rotateY(${rowMouse.x*4}deg)`;
   }};
