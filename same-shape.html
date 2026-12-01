@@ -148,6 +148,13 @@ p{margin:0;line-height:1.55}
 /* Security thread loupe: the middle thread window, magnified, so the Anima
    can be read at a size the full note never allows. Live with the tilt;
    drag across it to step through the four stages by hand. */
+.tiltset{display:grid;gap:10px}
+.tlabel{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tlabel i{font-style:normal;color:var(--acc)}
+.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zcard{position:relative;background:var(--room2);border:1px solid var(--rule);border-radius:12px;padding:10px}
+.zcard canvas{width:100%;aspect-ratio:1;display:block;border-radius:6px;cursor:ew-resize;touch-action:none}
+.tcap{display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--paper)}
 .threadcard{background:var(--room2);border:1px solid var(--rule);border-radius:12px;padding:10px;display:grid;gap:10px}
 .threadcard canvas{width:100%;height:132px;border-radius:6px;display:block;cursor:ew-resize;touch-action:none;background:var(--room)}
 .threadcard .tc-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12.5px;color:var(--mute)}
@@ -623,26 +630,14 @@ const noteSlides=NOTES.map((n,i)=>{
       <button class="btn btn-ic" data-a="flip" type="button" aria-label="Turn over" title="Turn over">↻</button>
       <button class="btn" data-a="wm" type="button" style="display:none">Show locations</button>
     </div>
-    <details class="more"><summary>Details</summary>
-    <div class="threadcard"><canvas aria-label="Security thread, magnified: the ${n.anima} Anima at the current tilt"></canvas>
-      <div class="tc-row"><span><b>Security thread · Anima</b><br>Tilt the note, or drag across to step through it.</span><span class="tc-stage">Stage <i>1</i> / 4</span></div></div>
-    <div class="wmcard"><canvas width="240" height="240" aria-label="Watermark: in the hand and held up to the light"></canvas>
-      <p><b>Watermark</b><br>In the hand it is almost invisible. Held up to the sun it appears in light and dark tones. Drag across the image to compare.<br><span style="font-family:var(--mono);font-size:11px">Top band, ${GEO[n.d+'f'].wm[2].toFixed(0)} × ${GEO[n.d+'f'].wm[3].toFixed(0)} mm</span></p></div>
-    <dl class="specs">
-      <div class="spec"><dt>Format</dt><dd>62 × ${n.h} mm, portrait</dd></div>
-      <div class="spec"><dt>Paper</dt><dd>Pale stock ${GEO[n.d+'f'].paper}. The light margins are bare paper.</dd></div>
-      <div class="spec"><dt>Continuity</dt><dd>The darker rectangles, offset printed so they run on across the print sheet</dd></div>
-      <div class="spec"><dt>Intaglio</dt><dd>Front: ${n.ilF}<br>Back: ${n.ilB}</dd></div>
-      <div class="spec"><dt>Layers</dt><dd>${LAYERS.map((l,i)=>`${String(i+1).padStart(2,'0')} ${l.name.split(' ·')[0]}`).join('<br>')}</dd></div>
-      <div class="spec"><dt>Tactile</dt><dd>${GEO[n.d+'f'].tac.length/2} raised bar${GEO[n.d+'f'].tac.length>2?'s':''} on the top and bottom edges, so the value can be read by touch. Colour still open.</dd></div>
-      <div class="spec"><dt>Security thread</dt><dd>Three windows across the top band, ${GEO[n.d+'f'].win[0][1].toFixed(0)} mm from the top. Anima: a four-frame ${n.anima} sequence, turned to run along the thread. Tilt the note to step through it.</dd></div>
-      <div class="spec"><dt>Serial numbers</dt><dd>Front only, on a light background: <span style="font-family:var(--mono)">${n.serial}</span>. Prefix = body × nature, the last letter = position on the print sheet.</dd></div>
-      <div class="spec"><dt>See-through register</dt><dd>Front and back each carry half of a figure in the same spot. Hold the note to the light and the two halves join. Try <i>Hold for light</i>.</dd></div>
-      <div class="spec"><dt>Arc-en-Ciel</dt><dd>The ${n.shape.toLowerCase()} outline on the front is printed as raised intaglio lines in a split-fountain of the note's inks, with one stretch left uninked as blind embossing. Tilt the note and the colours run along the line.</dd></div>
-      ${n.d===100?`<div class="spec"><dt>Anima foil</dt><dd>The vertical 100 on the front is a 16 mm metallic foil, used on the highest value only. Tilt it and the light and colour sweep across it.</dd></div>`:''}
-      <div class="spec"><dt>Inks</dt><dd class="chips">${[n.base,...n.ink].map(c=>`<span class="chip"><i style="background:${c}"></i>${c}</span>`).join('')}</dd></div>
-    </dl>
-    </details>
+    <div class="tiltset">
+      <div class="tlabel">Tilt sequence <span class="tc-stage"><i>1</i> / 4</span></div>
+      <div class="threadcard"><canvas aria-label="Security thread, magnified: the ${n.anima} Anima at the current tilt"></canvas><span class="tcap">Security thread · Anima</span></div>
+      <div class="zgrid">
+        <div class="zcard"><canvas data-z="arc" aria-label="Arc-en-Ciel outline, magnified, at the current tilt"></canvas><span class="tcap">Arc-en-Ciel</span></div>
+        ${n.d===100?'<div class="zcard"><canvas data-z="foil" aria-label="Anima foil, magnified, at the current tilt"></canvas><span class="tcap">Anima foil</span></div>':''}
+      </div>
+    </div>
   </div>
   <div class="stage persp">
     <div class="glow"></div>
@@ -742,7 +737,7 @@ noteSlides.forEach((st,i)=>{
           const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-28))/(R.width/2));
           st.fit=clamp((st.fit||1)*(need>0?1-Math.min(need,0.4)*0.35:(need<-0.05?1.006:1)),0.35,1); }
         st.holder.style.transform=`scale(${lerp(1,(st.spreadScale||1)*(st.fit||1),pr).toFixed(4)})`; }
-      drawHud(st,now); drawThreadCard(st);
+      drawHud(st,now); drawThreadCard(st); drawZoomCards(st);
       const f=N.facingFront(); st.sideName.textContent=st.pairT>0.5?'front and back':(f?`front · ${N.n.body}`:`back · ${N.n.plant}`);
     }};
 });
@@ -812,8 +807,31 @@ function drawThreadCard(st){
   drawThread(x,n,'f',t);
   const stage=Math.min(4,Math.floor((t+1)/2*3+0.5)+1); if(st.tcStage) st.tcStage.textContent=stage;
 }
+const zBB={};
+function zBox(key){ if(zBB[key]) return zBB[key]; const im=img(key); if(!im.naturalWidth) return null;
+  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,w,h).data; let x0=w,y0=h,x1=0,y1=0;
+  for(let y=0;y<h;y+=2) for(let xx=0;xx<w;xx+=2){ if(d[(y*w+xx)*4+3]>20){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<=x0) return null; return zBB[key]={x:x0,y:y0,w:x1-x0,h:y1-y0}; }
+function drawZoomCards(st){
+  if(!st.zc){ st.zc=[...st.sec.querySelectorAll('.zcard canvas')];
+    st.zc.forEach(c=>{ const set=e=>{ const r=c.getBoundingClientRect(); const u=clamp((e.clientX-r.left)/r.width,0,1);
+        if(st.tilt) st.setTilt(false); st.vel=0; const centre=Math.abs(norm(st.base.ry))<=90?0:180; st.base.ry=centre+(u*2-1)*32; st.base.rx=0; };
+      c.addEventListener('pointerdown',e=>{ c.setPointerCapture(e.pointerId); c._d=true; set(e); });
+      c.addEventListener('pointermove',e=>{ if(c._d) set(e); }); c.addEventListener('pointerup',()=>c._d=false); c.addEventListener('pointercancel',()=>c._d=false); }); }
+  const n=st.N.n, t=st.N.tiltT(), u=(t+1)/2*4, f0=Math.min(3,Math.floor(u)), fw=u-f0;
+  st.zc.forEach(c=>{ const z=c.dataset.z, base=n.d+'f_'+z;
+    const dpr=Math.min(2,window.devicePixelRatio||1), cw=Math.round(c.clientWidth*dpr); if(!cw) return;
+    const key=t.toFixed(3)+'|'+cw; if(c._k===key) return;
+    const fr=[1,2,3,4,5].map(i=>img(base+i)); if(fr.some(im=>!im.naturalWidth)) return; const bb=zBox(base+'1'); if(!bb) return;
+    c._k=key; if(c.width!==cw){ c.width=cw; c.height=cw; }
+    const x=c.getContext('2d'); x.setTransform(1,0,0,1,0,0); x.fillStyle=GEO[n.d+'f'].paper||'#fff'; x.fillRect(0,0,cw,cw);
+    const S=Math.max(bb.w,bb.h)*1.08, sx=bb.x+bb.w/2-S/2, sy=bb.y+bb.h/2-S/2;
+    x.globalAlpha=1; x.drawImage(fr[f0],sx,sy,S,S,0,0,cw,cw);
+    if(fw>0.001){ x.globalAlpha=fw; x.drawImage(fr[f0+1],sx,sy,S,S,0,0,cw,cw); x.globalAlpha=1; } });
+}
 function drawWmCard(st,now){
-  if(!st.wmReady) return; const wc=st.wmc||(st.wmc=st.sec.querySelector('.wmcard canvas'));
+  if(!st.wmReady) return; const wc=st.wmc||(st.wmc=st.sec.querySelector('.wmcard canvas')); if(!wc) return;
   if(!st.wmBound){ st.wmBound=true; const set=e=>{ const r=wc.getBoundingClientRect(); st.wmPos=clamp((e.clientX-r.left)/r.width,0,1); st.wmHold=now+4000; };
     wc.addEventListener('pointerdown',e=>{ wc.setPointerCapture(e.pointerId); st.wmDrag=true; set(e); }); wc.addEventListener('pointermove',e=>{ if(st.wmDrag||e.pointerType==='mouse') set(e); });
     wc.addEventListener('pointerup',()=>st.wmDrag=false); wc.addEventListener('pointerleave',()=>{ st.wmHold=performance.now()+1500; }); }
@@ -1048,7 +1066,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>{ const st=noteSlides[cur-SER-2]; if(st&&e.key.toLowerCase()==='b') st.setLight(false); });
 // swipe between slides outside the 3D stages
-let sw=null; deck.addEventListener('pointerdown',e=>{ if(e.target.closest('.stage,.btn,.slot,.threadcard,.wmcard')) return; sw={x:e.clientX,y:e.clientY}; });
+let sw=null; deck.addEventListener('pointerdown',e=>{ if(e.target.closest('.stage,.btn,.slot,.threadcard,.wmcard,.zcard')) return; sw={x:e.clientX,y:e.clientY}; });
 deck.addEventListener('pointerup',e=>{ if(!sw) return; const dx=e.clientX-sw.x; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(e.clientY-sw.y)) { const dir=dx<0?1:-1; if(!(hooks[cur]&&hooks[cur].step&&hooks[cur].step(dir))) go(cur+dir); } sw=null; });
 $('#fs').onclick=()=>{ const d=document; try{ if(d.fullscreenElement) d.exitFullscreen(); else d.documentElement.requestFullscreen().catch(()=>{}); }catch(e){} };
 window.addEventListener('resize',()=>{ if(hooks[cur]&&hooks[cur].enter) hooks[cur].enter(); });
