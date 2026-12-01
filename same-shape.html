@@ -56,6 +56,7 @@ p{margin:0;line-height:1.55}
 .slot .note .lay,.slot .note.spread .lay{outline:none!important}
 .lay.base{background:var(--np,var(--nb))}
 .lay.bl{opacity:0}
+.note:not(.spread) .lay.full{z-index:2}.note:not(.spread) .lay.arc,.note:not(.spread) .lay.foil,.note:not(.spread) .lay.tactile{z-index:3}.note:not(.spread) .lay.ov{z-index:4}.note:not(.spread) .lay.bl{z-index:5}
 .lay.full{box-shadow:0 14px 34px rgba(30,25,15,.18)}
 .lab{position:absolute;left:calc(100% + 14px);background:rgba(255,255,255,.92);padding:3px 8px 3px 0;border-radius:4px;top:var(--ly,40%);white-space:nowrap;font-family:var(--mono);font-size:11px;color:var(--paper);opacity:0;
   display:flex;align-items:center;gap:8px;transition:opacity .3s}
@@ -95,7 +96,7 @@ p{margin:0;line-height:1.55}
 .more>summary::after{content:' +'}
 .more[open]>summary::after{content:' −'}
 .more[open]{display:grid;gap:14px}
-.btn.hold{background:#FFF4DA;color:#2B2418;border-color:#FFF4DA}
+.btn.hold{background:#FFFFFF;color:#1F2024;border-color:#C9CACD}
 
 /* ---------- slide 2: system ---------- */
 .s-system h2{font-size:clamp(26px,3.4vw,46px)}
@@ -130,7 +131,7 @@ p{margin:0;line-height:1.55}
   background:radial-gradient(120% 90% at 50% 40%,#FFFFFF 0%,var(--room) 70%)}
 .stage:active{cursor:grabbing}
 .stage .glow{position:absolute;inset:0;opacity:0;transition:opacity .45s;pointer-events:none;
-  background:radial-gradient(48% 62% at 50% 50%,rgba(255,246,222,.95) 0%,rgba(255,230,180,.35) 38%,rgba(13,15,20,0) 72%)}
+  background:radial-gradient(48% 62% at 50% 50%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 38%,rgba(13,15,20,0) 72%)}
 .stage.lit .glow{opacity:1}
 .stage .holder{position:absolute;inset:0;display:grid;place-items:center;perspective:1800px;perspective-origin:50% 45%;transform-style:preserve-3d}
 .pslot{grid-area:1/1;position:relative;transform-style:preserve-3d;will-change:transform}
@@ -523,18 +524,18 @@ async function buildBacklight(n,s){
     tx.fillStyle=g.paper||'#fff'; (g.win||[]).forEach(([wx,wy,ww,wh])=>tx.fillRect((wx-.4)*sc,(wy-.4)*sc,(ww+.8)*sc,(wh+.8)*sc)); oth=t; }
   px.save(); px.translate(W,0); px.scale(-1,1); px.globalAlpha=.38; px.drawImage(oth,0,0,W,H); px.restore();
   const c=canvas(W,H), x=c.getContext('2d');
-  x.fillStyle='#FFF6E2'; x.fillRect(0,0,W,H);
+  x.fillStyle='#FBFBFA'; x.fillRect(0,0,W,H);
   x.globalCompositeOperation='multiply'; x.drawImage(p,0,0);
   // watermark: her top-band motif, multitone (darker where the paper is thicker), soft-edged
-  const z=wmOf(n,s); softRect(x,z.x-1,z.y-1,z.w+2,z.h+2,'#FFFDF6',sc,3);
+  const z=wmOf(n,s); softRect(x,z.x-1,z.y-1,z.w+2,z.h+2,'#FFFFFF',sc,3);
   const m=await wmMask(n,s);
   x.globalCompositeOperation='multiply'; x.globalAlpha=.75; blurDraw(x,m.dark,0,0,W,H,2); x.globalAlpha=.5; blurDraw(x,m.dark,0,0,W,H,1);
   x.globalCompositeOperation='screen'; x.globalAlpha=.9; blurDraw(x,m.light,0,0,W,H,2); x.globalAlpha=1; x.globalCompositeOperation='multiply';
   // security thread: embedded in the paper, so it reads as one continuous dark band across the note
   // front only: the back has no security thread
-  if(s==='f'){ const b=bandOf(n,s); x.fillStyle='rgba(52,50,58,.82)'; x.fillRect(0,(b.y+0.6)*sc,W,(b.h-1.2)*sc); }
+  if(s==='f'){ const b=bandOf(n,s), y0=(b.y+0.6)*sc, hh=(b.h-1.2)*sc, g=x.createLinearGradient(0,y0-hh*0.35,0,y0+hh*1.35); g.addColorStop(0,'rgba(70,72,80,0)'); g.addColorStop(0.25,'rgba(70,72,80,.26)'); g.addColorStop(0.75,'rgba(70,72,80,.26)'); g.addColorStop(1,'rgba(70,72,80,0)'); x.fillStyle=g; x.fillRect(0,y0-hh*0.35,W,hh*1.7); }
   // light falloff
-  const v=x.createRadialGradient(W/2,H*.45,W*.2,W/2,H*.5,H*.75); v.addColorStop(0,'rgba(255,255,255,1)'); v.addColorStop(1,'rgba(214,196,160,1)');
+  const v=x.createRadialGradient(W/2,H*.45,W*.2,W/2,H*.5,H*.75); v.addColorStop(0,'rgba(255,255,255,1)'); v.addColorStop(1,'rgba(214,214,212,1)');
   x.fillStyle=v; x.fillRect(0,0,W,H);
   return c;
 }
@@ -1304,14 +1305,14 @@ function statues(c){
     const la=ss(-0.3,-0.05,l)*(1-ss(HOLD+0.2,HOLD+0.4,l));
     if(la>0){cx.globalAlpha=la;
       const ns=Math.min(s.sides===3?r*0.36:r*0.46,r*0.95/(s.n.length*0.62)), lf=Math.max(14,Math.min(26,r*0.074));
-      const tx=scx-side*r*0.2, ty=scy+(s.sides===3?r*0.22:ns*0.3);
+      const tx=scx-side*r*0.2, ty=scy+(s.sides===3?r*0.22:ns*0.3)-lf*1.3;
       cx.textAlign='center';cx.fillStyle=s.dark;cx.font=`700 ${ns}px "Inter Tight", sans-serif`;spaced(s.n,tx,ty,-ns*0.03);
-      cx.font=`600 ${lf}px "Inter", sans-serif`;spaced(s.body+'  ×  '+s.nature,tx,ty+lf*2.2,lf*0.12);
+      cx.font=`600 ${lf}px "Inter", sans-serif`;spaced(s.body,tx,ty+lf*2.0,lf*0.12);cx.save();cx.globalAlpha*=0.7;cx.font=`500 ${lf*0.9}px "Inter", sans-serif`;cx.fillText('×',tx,ty+lf*3.25);cx.restore();spaced(s.nature,tx,ty+lf*4.6,lf*0.12);
       cx.globalAlpha=1}
     // last of the three beats (shape and statue, then the growth, then this): the note itself, front first and back after
     if(nx!==null){const nA=ss(HOLD*0.68,HOLD*0.92,l);if(nA>0){
       ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const na_=Math.max(0,Math.min(1,nA*1.6-j*0.6));if(na_<=0)return;const e_=1-(1-na_)*(1-na_), x=nx+j*(nw+ng), y=ny+(1-e_)*H*0.05;
-        cx.save();cx.globalAlpha=e_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.restore()})}}
+        cx.save();cx.globalAlpha=e_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.shadowColor='transparent';if(sd==='f'){const A_=noteImg(s.n+'f_arc3');if(A_&&A_.naturalWidth)cx.drawImage(A_,x,y,nw,nh)}cx.restore()})}}
     if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=ss(0.12,HOLD*0.66,l);if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
     cx.drawImage(s.photo,sx,sy,sw,sh);
     // the light on the stone settles first, evenly; then the plant grows over it from its roots
