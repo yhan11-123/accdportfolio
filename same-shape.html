@@ -1261,17 +1261,17 @@ function statues(c){
     const l=c/H-(TOP+i*GAP), cy=H*0.5+(l<0?-l:l>HOLD?-(l-HOLD):0)*H;if(cy<-H||cy>2*H)return;
     const ar=s.photo.naturalWidth/s.photo.naturalHeight, side=narrow?0:(i%2?-1:1);
     // the note's shape is the anchor: label inside it, statue standing at its edge, overlapping it a little
-    let r,scx,scy,sh,sw,sx,sy,nx=null,nw=0,nh=0,ng=0;
+    let r,scx,scy,sh,sw,sx,sy,nx=null,ny=0,nw=0,nh=0,ng=0;
     if(narrow){r=Math.min(W*0.5,H*0.27);scx=W/2;scy=cy-H*0.18;sh=Math.min(H*0.58,W*0.98/ar);sw=sh*ar;sx=W/2-sw/2;sy=scy+r*0.5}
     else{r=Math.min(H*0.27,W*0.135);sh=Math.min(H*0.6,W*0.25/ar);sw=sh*ar;sy=cy-sh/2;scy=cy;
-      // shape with the label, then the note itself (front and back, small), then the statue: the whole row is centred
+      // the note itself, front and back, sits small on the shape's corner nearest the statue (below on one side, above on the other)
       const nF=noteImg(s.n+'f_full'), na=nF&&nF.naturalWidth?nF.naturalWidth/nF.naturalHeight:0.47;
-      nh=Math.min(H*0.26,W*0.145);nw=nh*na;ng=nw*0.14;
-      const pw=nw*2+ng, ov=r*0.34, g2=W*0.03, near=side>0?s.vis[0]:s.vis[1], far=side>0?s.vis[1]:s.vis[0];
-      const n0=side>0?(r-ov):-(r-ov)-pw;
-      const sx0=side>0?n0+pw+g2-sw*near:n0-g2-sw*near;
+      nh=Math.min(H*0.19,W*0.105);nw=nh*na;ng=nw*0.14;
+      const pw=nw*2+ng, ov=r*0.38, near=side>0?s.vis[0]:s.vis[1], far=side>0?s.vis[1]:s.vis[0];
+      const nc=side*r*0.8, edge=Math.max(r-ov,Math.abs(nc)+pw/2+W*0.04);
+      const sx0=side>0?edge-sw*near:-edge-sw*near;
       const left=side>0?-r:sx0+sw*far, right=side>0?sx0+sw*far:r, off=W/2-(left+right)/2;
-      scx=off;sx=sx0+off;nx=n0+off}
+      scx=off;sx=sx0+off;nx=nc-pw/2+off;ny=scy+side*r*0.62-nh/2}
     const t=ss(0.06,HOLD*0.9,l);
     const d=ss(-0.75,-0.1,l), f=ss(-0.4,0.15,l), rot=(1-f)*-0.4;
     if(d>0){cx.save();
@@ -1294,7 +1294,7 @@ function statues(c){
       cx.globalAlpha=1}
     // the note this pair belongs to, front and back, between its shape and its statue
     if(nx!==null){const na_=ss(-0.3,0.12,l);if(na_>0){const up=(1-na_)*H*0.03;
-      ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const x=nx+j*(nw+ng), y=cy-nh/2+up*(1+j*0.6);
+      ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const x=nx+j*(nw+ng), y=ny+up*(1+j*0.6);
         cx.save();cx.globalAlpha=na_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.restore()})}}
     if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=ss(0.2,HOLD*0.95,l);if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
     cx.drawImage(s.photo,sx,sy,sw,sh);
