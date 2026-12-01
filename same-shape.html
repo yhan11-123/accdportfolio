@@ -1067,7 +1067,7 @@ window.addEventListener('hashchange',()=>{ const names=allSlides.map(s=>s.datase
 
 const IMG=window.__SSI_IMG;
 // ── part 1: the hands, held at the moment of giving ──
-const A=4.4;                       // screens of scroll the hand scene stays pinned
+const A=3.2;                       // screens of scroll the hand scene stays pinned
 const PINCH=[1110,585], TIP=[300,585];
 // ── part 2: each body part of the five notes, clean at first; its nature counterpart grows over it ──
 // k = photo pair; ink = the note's numeral ink (w11 final)
@@ -1137,7 +1137,7 @@ function hands(t,p){
   // two marble hands reach toward each other and stop just short of touching; MONEY appears in the gap
   const IW=narrow?W*1.9:Math.min(W*1.02,H*1.75), k=IW/1536, IH=864*k;
   const gx=771*k, gy=418*k;                       // the gap between the fingertips, in image px
-  const ox=W/2-gx, oy=H*0.46-gy;
+  const ox=W/2-gx, oy=H*0.40-gy;
   const come=ss(0.0,0.16,p), word=ss(0.18,0.32,p);
   const sep=(1-come)*W*0.55 + W*(narrow?0.02:0.03) + word*W*(narrow?0.09:0.075);
   const bob=Math.sin(t*0.0011)*1.5;
@@ -1147,15 +1147,16 @@ function hands(t,p){
   cx.globalAlpha=1;cx.fillStyle='#1F1D1A';cx.textAlign='center';
   // MONEY, letter by letter, in the space between the hands
   const ms=narrow?Math.max(18,W*0.06):Math.max(22,Math.min(54,W*0.034));
-  if(word>0){cx.font=`700 ${ms}px "Inter Tight", sans-serif`;letters('MONEY',W/2,H*0.46+ms*0.36,ms*0.22,word,0,ms*0.4,0.6)}
-  // what makes us strange, and what money is to us: one line at a time below the hands
-  const fs=Math.max(13,Math.min(20,W*0.0135)), ly=H*0.46+IH*0.42;
-  const beats=[[0.34,'Humans are strange and wonderful.'],[0.44,'We believe in things we cannot see,'],[0.53,'make promises to one another,'],[0.62,'and build entire lives on that trust.'],
-               [0.73,'Money is one of those promises.'],[0.84,'It only works because we all believe in it.']];
-  cx.font=`500 ${fs}px "Inter", sans-serif`;
-  beats.forEach(([s0,l],i)=>{const e=i<beats.length-1?beats[i+1][0]:1.02;
-    const pin=ss(s0,s0+0.07,p),pout=ss(e-0.05,e-0.005,p);if(pin<=0||pout>=1)return;
-    cx.globalAlpha=0.82;letters(l,W/2,Math.min(H-fs*3,ly),0,pin,pout,fs*0.8,0.7)});
+  if(word>0){cx.font=`700 ${ms}px "Inter Tight", sans-serif`;letters('MONEY',W/2,H*0.40+ms*0.36,ms*0.22,word,0,ms*0.4,0.6)}
+  // what makes us strange, and what money is to us: one paragraph, in at once, held until the scene scrolls on
+  const pin=ss(0.36,0.5,p);
+  if(pin>0){const fs=narrow?Math.max(15,W*0.04):Math.max(16,Math.min(23,W*0.0155)), lh=fs*1.55, mw=narrow?W*0.86:Math.min(W*0.5,fs*34);
+    const txt='Humans are strange and wonderful. We believe in things we cannot see, make promises to one another, and build entire lives on that trust. Money is one of those promises. It only works because we all believe in it.';
+    cx.font=`500 ${fs}px "Inter", sans-serif`;const L=[];let ln='';
+    txt.split(' ').forEach(w=>{const tt=ln?ln+' '+w:w;if(cx.measureText(tt).width>mw&&ln){L.push(ln);ln=w}else ln=tt});L.push(ln);
+    const y0=Math.min(H*0.40+IH*0.34, H-lh*(L.length+1.2));
+    cx.globalAlpha=pin*0.92;cx.fillStyle='#1F1D1A';
+    L.forEach((l,i)=>cx.fillText(l,W/2,y0+i*lh+(1-pin)*fs*0.8));}
   cx.globalAlpha=1;
 }
 
