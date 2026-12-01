@@ -1266,7 +1266,7 @@ function statues(c){
     else{r=Math.min(H*0.27,W*0.135);sh=Math.min(H*0.6,W*0.25/ar);sw=sh*ar;sy=cy-sh/2;scy=cy;
       // shape with the label, then the note itself (front and back, small), then the statue: the whole row is centred
       const nF=noteImg(s.n+'f_full'), na=nF&&nF.naturalWidth?nF.naturalWidth/nF.naturalHeight:0.47;
-      nh=Math.min(H*0.36,W*0.2);nw=nh*na;ng=nw*0.14;
+      nh=Math.min(H*0.26,W*0.145);nw=nh*na;ng=nw*0.14;
       const pw=nw*2+ng, ov=r*0.34, g2=W*0.03, near=side>0?s.vis[0]:s.vis[1], far=side>0?s.vis[1]:s.vis[0];
       const n0=side>0?(r-ov):-(r-ov)-pw;
       const sx0=side>0?n0+pw+g2-sw*near:n0-g2-sw*near;
