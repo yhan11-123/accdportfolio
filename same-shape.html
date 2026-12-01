@@ -584,12 +584,12 @@ hooks[SER]={enter(){ layoutRow(); introT0=performance.now(); },
       if(li<1){ N.cur.e=lerp(18,0,e); N.cur.ry=lerp(-58,0,e)+baseRy; N.cur.rx=lerp(24,0,e); N.cur.lift=lerp(-300,0,e); N.tgt={...N.cur}; }
       else {
         N.tgt.e = 0; N.tgt.lift = hov?40:0;
-        N.tgt.ry = baseRy + (hov?180:0) + rowMouse.x*14 + bob*1.5;
-        N.tgt.rx = -rowMouse.y*8;
+        N.tgt.ry = baseRy + (hov?180:0) + (RM?0:Math.sin(now/2400+i*0.45)*7);
+        N.tgt.rx = 0;
       }
       N.step(li<1?1:0.045);
     });
-    row.style.transform=`rotateX(${-rowMouse.y*3}deg) rotateY(${rowMouse.x*4}deg)`;
+    row.style.transform='';
   }};
 
 /* ---- slide 2: system ---- */
