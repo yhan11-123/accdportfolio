@@ -1137,8 +1137,8 @@ function fillPts(P){cx.beginPath();P.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.mo
 function letters(txt,x,y,ls,pin,pout,rise,spread=0.55){
   const ch=[...txt],w=ch.map(c=>cx.measureText(c).width+ls),tot=w.reduce((a,b)=>a+b,0)-ls;let px=x-tot/2;const n=ch.length,ga=cx.globalAlpha;
   cx.textAlign='left';
-  ch.forEach((c,i)=>{const d=n>1?i/(n-1)*spread:0;const ai=ss(d,d+1-spread,pin),ao=ss(d,d+1-spread,pout);
-    const a=ai*(1-ao);if(a>0.003){cx.globalAlpha=ga*a;cx.fillText(c,px,y+(1-ai)*rise-ao*rise*0.8)}px+=w[i]});
+  const a=ss(0,1,pin)*(1-ss(0,1,pout)); // whole line fades in at once, no per-letter stagger or rise
+  if(a>0.003){cx.globalAlpha=ga*a;ch.forEach((c,i)=>{cx.fillText(c,px,y);px+=w[i]})}
   cx.globalAlpha=ga;cx.textAlign='center'}
 
 function hands(t,p){
@@ -1186,7 +1186,7 @@ function sameShape(q){
     cx.globalAlpha=1; });
   const tin=ss(0.55,0.75,q);
   if(tin>0){const ts=narrow?Math.max(20,W*0.06):Math.max(26,Math.min(56,W*0.038));cx.fillStyle='#1F1D1A';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;
-    letters('SAME SHAPE,',W/2,H*0.47-cw*0.95-ts*1.25,ts*0.04,tin,0,ts*0.4,0.6);letters('EVERY SCALE',W/2,H*0.47-cw*0.95-ts*0.15,ts*0.04,ss(0.62,0.82,q),0,ts*0.4,0.6)}
+    letters('SAME SHAPE,',W/2,H*0.47-cw*0.95-ts*1.25,ts*0.04,tin,0,ts*0.4,0.6);letters('EVERY SCALE',W/2,H*0.47-cw*0.95-ts*0.15,ts*0.04,tin,0,ts*0.4,0.6)}
 }
 
 function statues(c){
@@ -1245,7 +1245,7 @@ function frame(t){
       const hs=Math.max(16,Math.min(26,W*0.018)), a=1-ss(LEAD*H*0.35,LEAD*H*0.85,cur), pin=RMo?1:ss(0,1,(t-(openT||t))/1800), y=H*0.47-cur*0.35;
       cx.fillStyle='#2A2724';cx.textAlign='center';cx.font=`600 ${hs}px "Inter Tight", sans-serif`;cx.globalAlpha=a;
       letters('HUMANS ARE NOT APART FROM NATURE;',W/2,y,hs*0.08,pin,0,hs*0.6,0.6);
-      letters('WE ARE PART OF IT.',W/2,y+hs*1.6,hs*0.08,ss(0.3,1,pin),0,hs*0.6,0.6);cx.globalAlpha=1}
+      letters('WE ARE PART OF IT.',W/2,y+hs*1.6,hs*0.08,pin,0,hs*0.6,0.6);cx.globalAlpha=1}
     const c0=Math.max(0,cur-LEAD*H), off=Math.max(0,c0-A*H);
     if(off<H){cx.save();cx.translate(0,-off);hands(t,clamp(c0/(A*H)));cx.restore()}
     const so=off-H;                                  // same-shape scene: enters from below, holds SM screens, leaves upward
