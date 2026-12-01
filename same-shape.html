@@ -55,6 +55,8 @@ p{margin:0;line-height:1.55}
 .note.spread .lay:not(.base):not(.full):not(.ov):not(.bl){outline:1px solid rgba(23,25,30,.16);outline-offset:-1px}
 .slot .note .lay,.slot .note.spread .lay{outline:none!important}
 .lay.base{background:var(--np,var(--nb))}
+.note.dis .lay:not(.full):not(.ov):not(.bl){outline:1px solid rgba(23,25,30,.2)!important;outline-offset:-1px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
+.note.dis .lay:not(.full):not(.ov):not(.bl):not(.base){background:color-mix(in srgb,var(--np,#fff) 55%,transparent)}
 .lay.bl{opacity:0}
 .note:not(.spread) .lay.full{z-index:2}.note:not(.spread) .lay.arc,.note:not(.spread) .lay.foil,.note:not(.spread) .lay.tactile{z-index:3}.note:not(.spread) .lay.ov{z-index:4}.note:not(.spread) .lay.bl{z-index:5}
 .lay.full{box-shadow:0 14px 34px rgba(30,25,15,.18)}
@@ -403,6 +405,9 @@ class Note{
       side.appendChild(el('div','edge'));
       this.sides[s]={side,L,full,ov,bl};
     }
+    if(labels){ this.grid={}; for(const s of ['f','b']){ const ids=LAYERS.map((l,i)=>i).filter(i=>this.has[s][LAYERS[i].k]); const cols=Math.ceil(ids.length/2), cw=62+13, chh=n.h+36;
+      const x=new Array(NL).fill(0), y=new Array(NL).fill(0);
+      ids.forEach((i,j)=>{ const r=j<cols?0:1, cnt=r?ids.length-cols:cols, c=r?j-cols:j; x[i]=(c-(cnt-1)/2)*cw*(s==='b'?-1:1); y[i]=(r-0.5)*chh; }); this.grid[s]={x,y}; } }
   }
   size(ppmm){ this.ppmm=ppmm; this.el.style.width=(62*ppmm)+'px'; this.el.style.height=(this.n.h*ppmm)+'px'; }
   tiltT(){ const ry=norm(this.cur.ry); const f=Math.abs(ry)<=90; const a=f?ry:norm(ry+180); return clamp((a+this.cur.rx*0.5)/32,-1,1); }
@@ -416,14 +421,14 @@ class Note{
     const c=this.cur, e=c.e*(this.ppmm||1);
     this.el.style.transform=`translateZ(${c.lift}px) rotateX(${c.rx}deg) rotateY(${c.ry}deg)`;
     const front=this.facingFront();
-    const k=clamp(c.e/3,0,1); if(this.overlay) this.el.classList.toggle('spread',c.e>2||!!this.keep3d);
+    const k=clamp(c.e/3,0,1); if(this.overlay) this.el.classList.toggle('spread',c.e>2||!!this.keep3d); if(this.grid) this.el.classList.toggle('dis',c.e>2);
     for(const s of ['f','b']){
       const S=this.sides[s]; const vis=(s==='f')===front;
       if(S.side._v!==vis){ S.side.style.visibility=vis?'visible':'hidden'; S.side.style.display=vis?'':'none'; S.side._v=vis; } if(!vis) continue;
-      const pos=(i,z)=>this.spread?`translate3d(${(-(i-(NL-1)/2)*e*0.7+this.xo[i]*(this.ppmm||1)).toFixed(2)}px,${(this.yo[i]*(this.ppmm||1)).toFixed(2)}px,${(i*e+this.zo[i]*(this.ppmm||1)+(z||0)).toFixed(2)}px)`:`translateZ(${i*e+(z||0)}px)`;
+      const pm=this.ppmm||1, kf=clamp(c.e/11,0,1), G=this.grid&&this.grid[s]; const pos=(i,z)=>this.spread?G?`translate3d(${((G.x[i]*kf+this.xo[i])*pm).toFixed(2)}px,${((G.y[i]*kf+this.yo[i])*pm).toFixed(2)}px,${(i*0.3+(z||0)).toFixed(2)}px)`:`translate3d(${(-(i-(NL-1)/2)*e*0.7+this.xo[i]*(this.ppmm||1)).toFixed(2)}px,${(this.yo[i]*(this.ppmm||1)).toFixed(2)}px,${(i*e+this.zo[i]*(this.ppmm||1)+(z||0)).toFixed(2)}px)`:`translateZ(${i*e+(z||0)}px)`;
       const tt=this.tiltT(), u=(tt+1)/2*4, f0=Math.min(3,Math.floor(u)), fw=u-f0;
       S.L.forEach((l,i)=>{ const lk=LAYERS[i].k, top=lk==='tactile'||TILTK[lk];
-        const lv=(top||k>0.002)?'visible':'hidden'; if(l._v!==lv){ l.style.visibility=lv; l._v=lv; } if(lv==='hidden') return;
+        const lv=((top||k>0.002)&&!(G&&kf>0.03&&!this.has[s][lk]))?'visible':'hidden'; if(l._v!==lv){ l.style.visibility=lv; l._v=lv; } if(lv==='hidden') return;
         l.style.transform=pos(i,lk==='tactile'?1.4:(TILTK[lk]?1.0:0)); if(i&&!top) l.style.opacity=k;
         if(l.fr) l.fr.forEach((c,j)=>{ const o=j===f0?1:(j===f0+1?fw:0); c.style.opacity=o; const d=o>0.002?'':'none'; if(c._d!==d){ c.style.display=d; c._d=d; } }); });
       const fv=k<0.998?'visible':'hidden'; if(S.full._v!==fv){ S.full.style.visibility=fv; S.full._v=fv; }
@@ -666,7 +671,7 @@ const noteSlides=NOTES.map((n,i)=>{
   st.arc=sec.querySelector('.arc'); st.knob=sec.querySelector('.knob'); st.ang=sec.querySelector('.ang'); st.sideName=sec.querySelector('.sideName'); st.state=sec.querySelector('.state');
   st.arc.setAttribute('stroke',n.acc);
   const btn=a=>sec.querySelector(`[data-a="${a}"]`);
-  st.setLayers=v=>{ st.layers=v; btn('layers').classList.toggle('on',v); if(v){ st.base.ry=norm(st.base.ry)>-90&&norm(st.base.ry)<90?-34:146; st.base.rx=16; N.tgt.e=st.EX; } else { N.tgt.e=0; st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; } };
+  st.setLayers=v=>{ st.layers=v; btn('layers').classList.toggle('on',v); if(v){ st.base.ry=norm(st.base.ry)>-90&&norm(st.base.ry)<90?0:180; st.base.rx=0; N.tgt.e=st.EX; } else { N.tgt.e=0; st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; } };
   st.setLight=v=>{ st.light=v; btn('light').classList.toggle('hold',v); st.stage.classList.toggle('lit',v); N.tgt.lit=v?1:0;
     if(v){ st.prevE=N.tgt.e; N.tgt.e=0; st.state.textContent='Transmitted light'; } else { if(st.layers) N.tgt.e=st.EX; st.state.textContent='Reflected light'; } };
   st.setTilt=v=>{ st.tilt=v; btn('tilt').classList.toggle('on',v); st.tiltT0=performance.now(); if(!v) st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; };
@@ -683,10 +688,10 @@ const noteSlides=NOTES.map((n,i)=>{
   lb.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') st.setLight(false); });
   // drag to rotate
   st.stage.addEventListener('pointerdown',e=>{ st.stage.setPointerCapture(e.pointerId); st.drag={x:e.clientX,y:e.clientY,rx:st.base.rx,ry:st.base.ry,lx:e.clientX,t:performance.now()}; st.vel=0; if(st.tilt) st.setTilt(false); });
-  st.stage.addEventListener('pointermove',e=>{ if(!st.drag) return; const d=st.drag; const c0=Math.round(d.ry/180)*180, lim=st.layers?55:36; st.base.ry=clamp(d.ry+(e.clientX-d.x)*0.2,c0-lim,c0+lim); st.base.rx=clamp(d.rx-(e.clientY-d.y)*0.14,-16,st.layers?24:16);
+  st.stage.addEventListener('pointermove',e=>{ if(!st.drag) return; const d=st.drag; const c0=Math.round(d.ry/180)*180, lim=st.layers?10:36; st.base.ry=clamp(d.ry+(e.clientX-d.x)*0.2,c0-lim,c0+lim); st.base.rx=clamp(d.rx-(e.clientY-d.y)*0.14,st.layers?-8:-16,st.layers?8:16);
     st.vel=0; });
   const end=e=>{ const d=st.drag; st.drag=null;
-    if(d&&e&&e.type==='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5&&st.layers&&N.cur.e>st.EX*0.6) pickLayer(st,e.clientX); };
+    if(d&&e&&e.type==='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5&&st.layers&&N.cur.e>st.EX*0.6) pickLayer(st,e.clientX,e.clientY); };
   st.stage.addEventListener('pointerup',end); st.stage.addEventListener('pointercancel',end);
   st.stage.addEventListener('dblclick',()=>{ st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; st.vel=0; if(st.layers) st.setLayers(false); });
   st.stage.addEventListener('wheel',e=>{ e.preventDefault(); e.stopPropagation(); const v=clamp(N.tgt.e+e.deltaY*0.03,0,st.EX*1.25); N.tgt.e=v; const on=v>1; if(on!==st.layers){ st.layers=on; btn('layers').classList.toggle('on',on); } },{passive:false});
@@ -732,7 +737,7 @@ noteSlides.forEach((st,i)=>{
         // keep the whole exploded stack (and the lifted layer) inside the stage, below the label rows
         if(pr>0.5){ const R=st.stage.getBoundingClientRect(); let t=1e9,bo=-1e9,l=1e9,r=-1e9;
           N.sides[N.facingFront()?'f':'b'].L.forEach(e=>{ const q=e.getBoundingClientRect(); if(q.width<1) return; t=Math.min(t,q.top); bo=Math.max(bo,q.bottom); l=Math.min(l,q.left); r=Math.max(r,q.right); });
-          const top=st.hudLv?124:96, bot=R.height-(st.hudLv?184:156);
+          const top=N.grid?50:(st.hudLv?124:96), bot=R.height-(N.grid?118:(st.hudLv?184:156));
           const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-28))/(R.width/2));
           st.fit=clamp((st.fit||1)*(need>0?1-Math.min(need,0.4)*0.35:(need<-0.05?1.006:1)),0.35,1); }
         st.holder.style.transform=`scale(${lerp(1,(st.spreadScale||1)*(st.fit||1),pr).toFixed(4)})`; }
@@ -747,6 +752,7 @@ function drawHud(st){
   const R=st.stage.getBoundingClientRect(); const side=N.sides[N.facingFront()?'f':'b'];
   const back=!N.facingFront(); const hs=N.has[back?'b':'f']; st.tags.forEach((t,i)=>t.style.display=hs[LAYERS[i].k]?'':'none');
   const pts=side.L.map((l,i)=>{ const b=l.anc.getBoundingClientRect(); const lb=l.getBoundingClientRect(); return {i,x:b.left-R.left,y:b.top-R.top,top:lb.top-R.top,bot:lb.bottom-R.top,cx:(lb.left+lb.right)/2-R.left}; }).filter(p=>hs[LAYERS[p.i].k]);
+  if(N.grid){ st.svg.innerHTML=''; for(const p of pts){ const t=st.tags[p.i], cwd=side.L[p.i].getBoundingClientRect().width; t.style.maxWidth=Math.max(70,cwd+8)+'px'; t.style.whiteSpace='normal'; t.style.textAlign='center'; t.style.fontSize='11.5px'; t.style.lineHeight='1.25'; const w=t.offsetWidth||120, hh=t.offsetHeight||24; t.style.left=(p.cx-w/2)+'px'; t.style.top=(p.bot+8+hh/2)+'px'; } return; }
   const nt=Math.min(...pts.map(p=>p.top)), nb=Math.max(...pts.map(p=>p.bot));
   const lvx=st.hudLv?30:0; const rowT=Math.max(56+lvx,nt-34), rowB=Math.min(R.height-118-lvx,nb+34);
   const sorted=[...pts].sort((a,b)=>a.x-b.x);
@@ -769,15 +775,15 @@ function drawHud(st){
   st.svg.innerHTML=svg;
 }
 // click a layer card in the spread: it steps forward and its neighbours slide aside to give it room
-function pickLayer(st,cx){
+function pickLayer(st,cx,cy){
   const side=st.N.sides[st.N.facingFront()?'f':'b']; let best=-1, bd=1e9;
-  side.L.forEach((l,i)=>{ const b=l.getBoundingClientRect(); const c=(b.left+b.right)/2; const d=Math.abs(cx-c); if(cx>=b.left-4&&cx<=b.right+4&&d<bd){bd=d;best=i;} });
+  side.L.forEach((l,i)=>{ const b=l.getBoundingClientRect(); const c=(b.left+b.right)/2; const d=Math.abs(cx-c); if(l._v!=='hidden'&&cx>=b.left-4&&cx<=b.right+4&&(cy===undefined||(cy>=b.top-4&&cy<=b.bottom+4))&&d<bd){bd=d;best=i;} });
   st.sel = (best===st.sel)? -1 : best;
 }
 function updatePick(st){
   const N=st.N, sel=st.layers?st.sel:-1, push=16;
   // the picked layer slides up out of the stack; the others part around it and fade back
-  for(let i=0;i<NL;i++){ const tz= sel<0?0 : i<sel?-push : i>sel?push : 0; const tx= i===sel?-6:0; const ty= i===sel?-22:0;
+  for(let i=0;i<NL;i++){ const tz= sel<0?0 : i<sel?-push : i>sel?push : 0; const tx=0; const ty= i===sel?-5:0;
     N.xo[i]+= (tx-N.xo[i])*0.14; N.zo[i]+= (tz-N.zo[i])*0.14; N.yo[i]+= (ty-N.yo[i])*0.14; }
   if(st.lastSel!==sel){ st.lastSel=sel;
     N.sides.f.L.concat(N.sides.b.L).forEach((l,j)=>{ const i=j%NL; l.classList.toggle('picked',i===sel); l.style.filter = sel>=0&&i!==sel?'grayscale(.7) opacity(.18)':''; }); }
@@ -849,7 +855,7 @@ function drawWmCard(st,now){
   if(px>70) tag('In hand',8,'left'); if(W-px>70) tag('To the sun',W-8,'right');
 }
 function layoutNote(st){ const r=st.stage.getBoundingClientRect(); st.pairGap=Math.max(28,r.width*0.05); const ppmm=Math.min((r.height*0.66)/145,(r.width*0.88-st.pairGap)/(2*62)); st.N.size(ppmm); st.N2.size(ppmm);
-  st.EX=11; st.spreadScale=0.86; if(st.layers) st.N.tgt.e=st.EX; }
+  st.EX=11; st.spreadScale=0.66; if(st.layers) st.N.tgt.e=st.EX; }
 
 // thread tiles for the Anima on the home and system rows
 Promise.all(NOTES.flatMap(n=>[0,1,2,3].map(i=>ready(n.d+'a_'+i)))).then(()=>{ [...rowNotes,...sysNotes].forEach(N=>N.lastT=null); });
