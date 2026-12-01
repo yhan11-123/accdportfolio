@@ -36,6 +36,7 @@ button{font:inherit;color:inherit}
   transition:opacity .55s ease,transform .55s ease,visibility 0s linear .55s;
   padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));
   padding-block:calc(var(--navh) + 20px + env(safe-area-inset-top,0px)) calc(22px + env(safe-area-inset-bottom,0px))}
+.slide:not(.on),.slide:not(.on) *{pointer-events:none!important}
 .slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
@@ -280,11 +281,7 @@ p{margin:0;line-height:1.55}
       <div>
         <div class="eyebrow">Oberthur Fiduciaire × ArtCenter · Banknote studio 2026</div>
         <h1>Same Shape,<br>Every Scale</h1>
-        <p class="lede">Five notes. Each pairs a structure inside the human body with a plant that grew into the same shape. Hover a note to open its layers, click to see its security features.</p>
-      </div>
-      <div class="tools">
-        <button class="btn" id="flipAll" type="button">Show backs <kbd>F</kbd></button>
-        <button class="btn" id="replay" type="button">Replay</button>
+        <p class="lede">Five notes. Each pairs a structure inside the human body with a plant that grew into the same shape. Hover a note to turn it over, click to see its security features.</p>
       </div>
     </div>
     <div class="row-stage persp" id="rowStage"><div class="row" id="row"></div></div>
@@ -558,7 +555,6 @@ const rowNotes=NOTES.map(n=>new Note(n,{overlay:true}));
 const row=$('#row'), rowStage=$('#rowStage');
 const slots=rowNotes.map((N,i)=>{ const s=el('div','slot'); s.tabIndex=0; s.setAttribute('role','button'); s.setAttribute('aria-label',`Open the ${N.n.d} note`);
   s.appendChild(N.el); s.appendChild(el('div','cap',`<b>${N.n.d}</b>${N.n.body} × ${N.n.plant}`)); row.appendChild(s);
-  s.addEventListener('pointerenter',()=>{hoverSlot=i;}); s.addEventListener('pointerleave',()=>{ if(hoverSlot===i) hoverSlot=-1; });
   s.addEventListener('click',()=>go(SER+2+i)); s.addEventListener('keydown',e=>{ if(e.key==='Enter') go(SER+2+i); });
   return s; });
 let hoverSlot=-1, rowMouse={x:0,y:0}, showBacks=false, introT0=null;
@@ -568,11 +564,9 @@ function layoutRow(){
   rowNotes.forEach((N,i)=>{ N.size(ppmm); const s=slots[i]; s.style.left=x+'px'; s.style.top=((r.height-70)-N.n.h*ppmm)/2+20+'px'; s.style.width=62*ppmm+'px'; s.style.height=N.n.h*ppmm+'px'; x+=(62+gap)*ppmm; });
   const hMax=Math.max(...rowNotes.map(N=>N.n.h)); rowNotes.forEach((N,i)=>{ slots[i].querySelector('.cap').style.top=((hMax+N.n.h)/2*ppmm+16)+'px'; });
 }
-rowStage.addEventListener('pointermove',e=>{ const r=rowStage.getBoundingClientRect(); rowMouse.x=(e.clientX-r.left)/r.width*2-1; rowMouse.y=(e.clientY-r.top)/r.height*2-1; });
-rowStage.addEventListener('pointerleave',()=>{rowMouse.x=0;rowMouse.y=0;});
-$('#flipAll').onclick=()=>{ showBacks=!showBacks; $('#flipAll').classList.toggle('on',showBacks); $('#flipAll').firstChild.textContent=showBacks?'Show fronts ':'Show backs '; };
-$('#replay').onclick=()=>{ introT0=performance.now(); };
-hooks[SER]={enter(){ layoutRow(); if(introT0===null) introT0=performance.now(); },
+rowStage.addEventListener('pointermove',e=>{ hoverSlot=slots.findIndex(s=>{ const q=s.getBoundingClientRect(); return e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom; }); const r=rowStage.getBoundingClientRect(); rowMouse.x=(e.clientX-r.left)/r.width*2-1; rowMouse.y=(e.clientY-r.top)/r.height*2-1; });
+rowStage.addEventListener('pointerleave',()=>{rowMouse.x=0;rowMouse.y=0;hoverSlot=-1;});
+hooks[SER]={enter(){ layoutRow(); introT0=performance.now(); },
   tick(now){
     const it = RM?1:clamp((now-introT0)/2600,0,1);
     rowNotes.forEach((N,i)=>{
@@ -582,9 +576,9 @@ hooks[SER]={enter(){ layoutRow(); if(introT0===null) introT0=performance.now(); 
       const baseRy = showBacks?180:0;
       if(li<1){ N.cur.e=lerp(18,0,e); N.cur.ry=lerp(-58,0,e)+baseRy; N.cur.rx=lerp(24,0,e); N.cur.lift=lerp(-300,0,e); N.tgt={...N.cur}; }
       else {
-        N.tgt.e = hov?7:0; N.tgt.lift = hov?60:0;
-        N.tgt.ry = baseRy + rowMouse.x*14 + (hov?-22:0) + bob*1.5;
-        N.tgt.rx = -rowMouse.y*8 + (hov?10:0);
+        N.tgt.e = 0; N.tgt.lift = hov?40:0;
+        N.tgt.ry = baseRy + (hov?180:0) + rowMouse.x*14 + bob*1.5;
+        N.tgt.rx = -rowMouse.y*8;
       }
       N.step(li<1?1:0.09);
     });
@@ -1046,7 +1040,7 @@ window.addEventListener('keydown',e=>{
   else if(k==='arrowleft'||k==='pageup'){ e.preventDefault(); if(hooks[cur]&&hooks[cur].step&&hooks[cur].step(-1)) return; go(cur-1); }
   else if(k==='escape'||k==='0'){ go(SER); }
   else if('12345'.includes(k)&&k.length===1){ go(SER+1+ +k); }
-  else if(k==='f'){ if(st) st.flip(); else if(cur===SER) $('#flipAll').click(); }
+  else if(k==='f'){ if(st) st.flip(); }
   else if(st&&k==='l') st.setLayers(!st.layers);
   else if(st&&k==='t') st.setTilt(!st.tilt);
   else if(st&&k==='w') st.setWm(!st.N.wm);
