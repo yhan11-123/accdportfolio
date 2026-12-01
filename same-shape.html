@@ -1077,9 +1077,12 @@ const ST=[
  {n:'20',dark:'#0c5739',field:'#9abca7',paper:'#dfe7d9',shape:'#659c6c',point:'#f7a8bb',sides:4, body:'LUNGS',  nature:'TREE',      k:'chest3',vis:[0.19,0.8],ink:'#126b47'},
  {n:'50',dark:'#20165e',field:'#a79ebe',paper:'#e1dcde',shape:'#8b80bd',point:'#f4c352',sides:5, body:'NEURON', nature:'DANDELION', k:'think2',vis:[0.128,0.792],ink:'#483a9a'},
  {n:'100',dark:'#0e263a',field:'#97a1c0',paper:'#e8eaf0',shape:'#374061',point:'#aede65',sides:6,body:'NERVES', nature:'ROOTS',     k:'back6',vis:[0.171,0.849],ink:'#162455'}];
-const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=1.2;   // LEAD: the opening line before the hands
+const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=1.2, SM=2.2;   // SM: the same-shape scene between the hands and the statues
+// same shape, every scale: the body engraving and the plant engraving from each note, with their real sizes (approximate)
+const SAME=[{d:5,a:'EYE',as:'24 mm',n:'LOTUS LEAF',ns:'60 cm'},{d:10,a:'HAND',as:'19 cm',n:'MUSHROOM',ns:'10 cm'},{d:20,a:'LUNGS',as:'30 cm',n:'TREE',ns:'15 m'},
+  {d:50,a:'NEURON',as:'0.1 mm',n:'DANDELION',ns:'4 cm'},{d:100,a:'NERVES',as:'1.7 m',n:'ROOTS',ns:'30 m'}];   // LEAD: the opening line before the hands
 const $=id=>document.getElementById(id);const box=$('ssi');
-const SCREENS=LEAD+A+1+TOP+(ST.length-1)*GAP+HOLD+2.0+EXIT;
+const SCREENS=LEAD+A+1+SM+1+TOP+(ST.length-1)*GAP+HOLD+2.0+EXIT;
 const load=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(i);i.src=src});
 const cv=$('ssiC'),cx=cv.getContext('2d');let W,H,dpr,narrow;
 function size(){dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth||innerWidth;H=box.clientHeight||innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);narrow=W<760}
@@ -1092,6 +1095,11 @@ function regrain(){const d=gg.createImageData(256,256);for(let i=0;i<d.data.leng
 let im={},ready=false;
 (async()=>{
   await Promise.all(['hand_l','hand_r'].map(async k=>{im[k]=await load(IMG[k])}));
+  await Promise.all(SAME.map(async q=>{ for(const sd of ['f','b']){ const I=await load(ASSETS[q.d+sd+'_intaglio']);
+    const c=document.createElement('canvas');c.width=I.naturalWidth;c.height=I.naturalHeight;const g=c.getContext('2d');g.drawImage(I,0,0);
+    const D=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=0,y1=0;
+    for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x+=2){if(D[(y*c.width+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+    q[sd]={I,x:x0,y:y0,w:x1-x0,h:y1-y0}; } }));
   await Promise.all(ST.map(async s=>{
     [s.photo,s.stone,s.plant,s.fieldIm]=await Promise.all([load(IMG['s_'+s.k]),load(IMG['q_'+s.k]),load(IMG['p_'+s.k]),load(IMG['f_'+s.k])]);
     const w=s.plant.naturalWidth,h=s.plant.naturalHeight;
@@ -1160,6 +1168,27 @@ function hands(t,p){
   cx.globalAlpha=1;
 }
 
+function sameShape(q){
+  const n=SAME.length, cw=narrow?W*0.17:Math.min(W*0.13,H*0.24), gap=narrow?W*0.02:cw*0.32, tot=n*cw+(n-1)*gap, x0=(W-tot)/2;
+  const m=ss(0.12,0.5,q), cyA=H*0.30, cyB=H*0.66, cy=cyA+(H*0.47-cyA)*m, cyb=cyB+(H*0.47-cyB)*m;
+  const fs=narrow?8.5:Math.max(9,Math.min(12,W*0.0085));
+  const plate=(o,cxp,cyp,a,mul)=>{ if(!o||a<=0)return; const s=Math.min(cw/o.w,cw*1.15/o.h), w=o.w*s, h=o.h*s;
+    cx.save();cx.globalAlpha=a;if(mul)cx.globalCompositeOperation='multiply';cx.drawImage(o.I,o.x,o.y,o.w,o.h,cxp-w/2,cyp-h/2,w,h);cx.restore(); };
+  const ain=ss(0,0.1,q);
+  SAME.forEach((p,i)=>{ const cxp=x0+i*(cw+gap)+cw/2;
+    plate(p.f,cxp,cy,ain,false); plate(p.b,cxp,cyb,ain*(1-m*0.25),true);
+    cx.fillStyle='#2A2724';cx.textAlign='center';cx.font=`600 ${fs}px "Inter", sans-serif`;
+    const la=ain*(1-ss(0.1,0.3,q))+ss(0.5,0.62,q);
+    if(la>0){cx.globalAlpha=Math.min(1,la)*0.85;
+      if(m<0.5){cx.fillText(`${p.a} · ${p.as}`,cxp,cyA+cw*0.7+fs*1.2);cx.fillText(`${p.n} · ${p.ns}`,cxp,cyB+cw*0.7+fs*1.2)}
+      else if(narrow){const yb=H*0.47+cw*0.7+fs*1.2;cx.fillText(p.a,cxp,yb);cx.fillText(p.n,cxp,yb+fs*1.3);cx.globalAlpha*=0.7;cx.fillText(p.as,cxp,yb+fs*2.8);cx.fillText(p.ns,cxp,yb+fs*4.1)}
+      else{cx.fillText(`${p.a} × ${p.n}`,cxp,H*0.47+cw*0.7+fs*1.2);cx.globalAlpha*=0.7;cx.fillText(`${p.as} → ${p.ns}`,cxp,H*0.47+cw*0.7+fs*2.7)}}
+    cx.globalAlpha=1; });
+  const tin=ss(0.55,0.75,q);
+  if(tin>0){const ts=narrow?Math.max(20,W*0.06):Math.max(26,Math.min(56,W*0.038));cx.fillStyle='#1F1D1A';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;
+    letters('SAME SHAPE,',W/2,H*0.47-cw*0.95-ts*1.25,ts*0.04,tin,0,ts*0.4,0.6);letters('EVERY SCALE',W/2,H*0.47-cw*0.95-ts*0.15,ts*0.04,ss(0.62,0.82,q),0,ts*0.4,0.6)}
+}
+
 function statues(c){
   const ink='#2A2724',fs=Math.max(10,Math.min(13,W*0.0095));
   const y0=H*0.5-c;
@@ -1219,7 +1248,9 @@ function frame(t){
       letters('WE ARE PART OF IT.',W/2,y+hs*1.6,hs*0.08,ss(0.3,1,pin),0,hs*0.6,0.6);cx.globalAlpha=1}
     const c0=Math.max(0,cur-LEAD*H), off=Math.max(0,c0-A*H);
     if(off<H){cx.save();cx.translate(0,-off);hands(t,clamp(c0/(A*H)));cx.restore()}
-    if(off>0)statues(off-H);
+    const so=off-H;                                  // same-shape scene: enters from below, holds SM screens, leaves upward
+    if(so>-H&&so<(SM+1)*H){const y=so<0?-so:so>SM*H?-(so-SM*H):0;cx.save();cx.translate(0,y);sameShape(clamp(so/(SM*H)));cx.restore()}
+    if(off>(1+SM)*H)statues(off-(2+SM)*H);
   }
   // after the last line, the series is revealed underneath
   const m=maxS(), x=ss(m-EXIT*H*0.75,m-2,cur);
