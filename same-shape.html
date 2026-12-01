@@ -416,9 +416,9 @@ class Note{
       this.sides[s]={side,L,full,ov,bl};
     }
     if(labels){ this.hy={}; const ZK={wm:1,serial:1,thread:1,see:1,foil:1,arc:1,tactile:1}; for(const s of ['f','b']){ const zs=[],ss=[]; LAYERS.forEach((l,i)=>{ if(!this.has[s][l.k]) return; (ZK[l.k]?zs:ss).push(i); });
-      const BS=66, cw=BS+14, ch=BS+34, cols=Math.ceil(zs.length/2), bx={}, by={}, sj={}; ss.forEach((i,j)=>sj[i]=j);
-      zs.forEach((i,j)=>{ const r=j<cols?0:1, c=r?j-cols:j; bx[i]=20+c*cw; by[i]=(r-0.5)*ch-8; this.sides[s].L[i].isBox=1; });
-      this.hy[s]={zs,ss,sj,bx,by,NS:ss.length,BS,SX:-158}; } }
+      const rows=2, cols=Math.max(2,Math.ceil(zs.length/rows)), BS=cols>3?84:92, cw=BS+14, ch=BS+58, bx={}, by={}, sj={}; ss.forEach((i,j)=>sj[i]=j);
+      zs.forEach((i,j)=>{ const r=Math.floor(j/cols), c=j%cols; bx[i]=40+c*cw; by[i]=(r-(rows-1)/2)*ch-14; this.sides[s].L[i].isBox=1; });
+      this.hy[s]={zs,ss,sj,bx,by,NS:ss.length,BS,SX:-170}; } }
   }
   mkZoom(){ this.zb=1; const ZK={wm:1,serial:1,thread:1,see:1,foil:1,arc:1,tactile:1}, n=this.n, gw=124, gh=Math.round(124*n.h/62);
     const box=m=>{ const seg=(cnt,len,gap)=>{ const S=[]; let a=-1,last=-1,ink=0; for(let i=0;i<len;i++){ if(cnt[i]>0){ if(a<0){a=i;ink=0;} else if(i-last>gap){ S.push([a,last,ink]); a=i; ink=0; } last=i; ink+=cnt[i]; } } if(a>=0) S.push([a,last,ink]); S.sort((p,q)=>q[2]-p[2]); return S[0]; };
@@ -779,7 +779,7 @@ function drawHud(st){
   const R=st.stage.getBoundingClientRect(); const side=N.sides[N.facingFront()?'f':'b'];
   const back=!N.facingFront(); const hs=N.has[back?'b':'f']; st.tags.forEach((t,i)=>t.style.display=hs[LAYERS[i].k]?'':'none');
   const pts=side.L.map((l,i)=>{ const b0=LP(st,l,l.af[0],l.af[1]), b={left:b0.x,top:b0.y}; const lb=LP(st,l); return {i,x:b.left-R.left,y:b.top-R.top,top:lb.top-R.top,bot:lb.bottom-R.top,cx:(lb.left+lb.right)/2-R.left}; }).filter(p=>hs[LAYERS[p.i].k]);
-  { const G=N.hy&&N.hy[back?'b':'f']; if(G) for(let q=pts.length-1;q>=0;q--){ const p=pts[q]; if(G.bx[p.i]===undefined) continue; const t=st.tags[p.i], lb=LP(st,side.L[p.i]), cwd=lb.width, cy=(lb.top+lb.bottom)/2-R.top; t.style.maxWidth=Math.max(70,cwd*1.04)+'px'; t.style.whiteSpace='normal'; t.style.textAlign='center'; t.style.fontSize='11.5px'; t.style.lineHeight='1.25'; const w=t.offsetWidth||120, hh=t.offsetHeight||24; t.style.left=(p.cx-w/2)+'px'; t.style.top=(cy+cwd/2+8+hh/2)+'px'; pts.splice(q,1); } }
+  { const G=N.hy&&N.hy[back?'b':'f']; if(G) for(let q=pts.length-1;q>=0;q--){ const p=pts[q]; if(G.bx[p.i]===undefined) continue; const t=st.tags[p.i], lb=LP(st,side.L[p.i]), cwd=lb.width, cy=(lb.top+lb.bottom)/2-R.top; t.style.maxWidth=Math.max(70,cwd*0.9)+'px'; t.style.whiteSpace='normal'; t.style.textAlign='center'; t.style.fontSize='11.5px'; t.style.lineHeight='1.25'; const w=t.offsetWidth||120, hh=t.offsetHeight||24; t.style.left=(p.cx-w/2)+'px'; t.style.top=(cy+cwd/2+8+hh/2)+'px'; pts.splice(q,1); } }
   if(!pts.length){ st.svg.innerHTML=''; return; }
   const nt=Math.min(...pts.map(p=>p.top)), nb=Math.max(...pts.map(p=>p.bot));
   const lvx=st.hudLv?30:0; const rowT=Math.max(56+lvx,nt-34), rowB=Math.min(R.height-118-lvx,nb+34);
