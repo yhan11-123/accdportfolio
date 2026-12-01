@@ -267,22 +267,6 @@ p{margin:0;line-height:1.55}
 
 <div class="deck" id="deck">
 
-  <section class="slide s-intro" data-name="Intro"><div class="story" id="storyA"></div></section>
-
-  <section class="slide s-idea" data-name="Story"><div class="story" id="storyB"></div></section>
-
-  <section class="slide s-rules" data-name="Rules">
-    <div>
-      <div class="eyebrow">Three rules</div>
-      <h2>What the series allows itself, and what it doesn&rsquo;t.</h2>
-    </div>
-    <div class="rules">
-      <div class="rule"><div class="no">01</div><h3>No faces.</h3><p>No single face can stand for everyone. People are present the way they are in these photos: through what they build, and through the structures every body carries.</p><div class="vis" data-v="human"><div class="strip"></div></div></div>
-      <div class="rule"><div class="no">02</div><h3>The body meets only plants and fungi.</h3><p>Branching is clearest in things that grow. And the further away the relative, the bigger the surprise that we share its shape.</p><div class="vis" data-v="nature"><div class="strip"></div></div></div>
-      <div class="rule"><div class="no">03</div><h3>Value is connection.</h3><p>Each value owns one shape, its sides rising from circle to hexagon. As the value grows, the shapes move from separate to fully connected.</p><div class="vis" data-v="shape"><canvas></canvas></div></div>
-    </div>
-  </section>
-
   <section class="slide s-series" data-name="Series">
     <div class="top">
       <div>
@@ -309,7 +293,6 @@ p{margin:0;line-height:1.55}
 <nav class="nav" aria-label="Slides">
   <div class="dots" id="dots"></div>
   <div class="navr"><span class="keys">← → slides · 1–5 notes</span>
-    <button class="btn" id="ssiOpen" type="button" onclick="window.ssIntro&&ssIntro.open(false)">Opening</button>
     <button class="btn" id="fs" type="button">Full screen</button></div>
 </nav>
 
@@ -555,7 +538,7 @@ async function buildBacklight(n,s){
 /* ================= deck ================= */
 const deck=$('#deck'); const slides=[...deck.querySelectorAll('.slide')];
 let cur=-1; const active=new Set(); const hooks=[];
-const SER=3;   // Intro, Idea, Rules come before Series
+const SER=0;   // the statue Opening is the intro; Series is the first slide
 
 /* ---- slide 1: series row ---- */
 const rowNotes=NOTES.map(n=>new Note(n,{overlay:true}));
@@ -999,27 +982,6 @@ function makeStory(root, S, slideIdx){
       const p=RM?1:clamp((now-t0)/1400,0,1); if(st.v.system) drawSystem(cv,p); else drawShapeCard(cv,st.v.shape,p); } };
   return api;
 }
-hooks[0]=makeStory($('#storyA'), STORY_A, 0);
-hooks[1]=makeStory($('#storyB'), STORY_B, 1);
-
-// Rules: photo strips for the first two, the shape layer of each note for the third
-const ruleCards=[...document.querySelectorAll('.rule')];
-ruleCards.forEach(c=>{ const v=c.querySelector('.vis').dataset.v, st=c.querySelector('.strip'); if(!st) return;
-  NOTES.forEach(n=>{ const im=new Image(); im.src=phSrc(n.d,v==='human'?'h':'n'); im.alt=PH[n.d][v==='human'?'h':'n'].t; im.title=im.alt; st.appendChild(im); }); });
-let shapeReady=false; Promise.all(NOTES.map(n=>ready(n.d+'f_shape'))).then(()=>{ shapeReady=true; });
-function drawShapeStrip(cv){ const x=cv.getContext('2d'); const W=cv.width,H=cv.height; x.clearRect(0,0,W,H);
-  const n=NOTES.length, gap=W*0.03, cw=(W-gap*(n-1))/n;
-  NOTES.forEach((q,i)=>{ const cx=i*(cw+gap); const S=img(q.d+'f_shape');
-    const sx=32, sw=S.naturalWidth-64, sy=S.naturalHeight*0.36, sh=S.naturalHeight*0.6; const sc=Math.min(cw/sw,(H-22)/sh);
-    x.drawImage(S,sx,sy,sw,sh, cx+(cw-sw*sc)/2, 0, sw*sc, sh*sc);
-    const dpr=cv.width/cv.clientWidth; x.font=`${9.5*dpr}px 'Inter',sans-serif`; x.fillStyle='#5A606C'; x.textAlign='center'; x.textBaseline='bottom';
-    x.fillText(q.link.toUpperCase(), cx+cw/2, H-2); }); }
-let rulesT=0;
-hooks[2]={enter(){ rulesT=performance.now(); ruleCards.forEach(c=>c.classList.remove('in')); },
-  tick(now){ const t=(now-rulesT)/1000; ruleCards.forEach((c,i)=>c.classList.toggle('in',RM||t>0.2+i*0.5));
-    if(!shapeReady) return; const cv=$('.rule .vis[data-v="shape"] canvas'); const w=cv.width,h=cv.height; fitCanvas(cv);
-    if(cv.width!==w||cv.height!==h||!cv.dataset.done){ drawShapeStrip(cv); cv.dataset.done=1; } }};
-
 // Close: the last lines over all five pairs, then the photo credits
 { const sec=el('section','slide s-close'); sec.dataset.name='Close';
   const credit=p=>`<a href="${p.u}" target="_blank" rel="noopener">${p.t}</a>, ${p.c} (${p.l})`;
@@ -1039,12 +1001,13 @@ hooks.closeHook={enter(){ closeT=performance.now(); closeSay.forEach(p=>p.classL
 const allSlides=[...deck.querySelectorAll('.slide')];
 hooks[allSlides.length-1]=hooks.closeHook;
 const dots=$('#dots');
+{ const b=el('button','dot','Intro'); b.type='button'; b.onclick=()=>window.ssIntro&&ssIntro.open(false); dots.appendChild(b); }
 allSlides.forEach((s,i)=>{ const b=el('button','dot',s.dataset.name); b.type='button'; b.onclick=()=>go(i); dots.appendChild(b); });
 function go(i){
   i=clamp(i,0,allSlides.length-1); if(i===cur) return; const prevSlide=cur;
   if(hooks[i]&&hooks[i].reset) hooks[i].reset(i===prevSlide-1?'end':0);
   if(cur>=0){ allSlides[cur].classList.remove('on'); const st=noteSlides[cur-SER-2]; if(st&&st.light) st.setLight(false); }
-  cur=i; allSlides[i].classList.add('on'); [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+  cur=i; allSlides[i].classList.add('on'); [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i+1));
   if(hooks[i]&&hooks[i].enter) requestAnimationFrame(()=>hooks[i].enter());
   try{ history.replaceState(null,'',i?'#'+allSlides[i].dataset.name.toLowerCase().replace(/\s+/g,'-'):'#series'); }catch(e){}
 }
