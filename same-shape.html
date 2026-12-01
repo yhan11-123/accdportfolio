@@ -418,7 +418,7 @@ class Note{
     if(labels){ this.hy={}; const ZK={wm:1,serial:1,thread:1,see:1,foil:1,arc:1,tactile:1}; for(const s of ['f','b']){ const zs=[],ss=[]; LAYERS.forEach((l,i)=>{ if(!this.has[s][l.k]) return; (ZK[l.k]?zs:ss).push(i); });
       const BS=66, cw=BS+14, ch=BS+34, cols=Math.ceil(zs.length/2), bx={}, by={}, sj={}; ss.forEach((i,j)=>sj[i]=j);
       zs.forEach((i,j)=>{ const r=j<cols?0:1, c=r?j-cols:j; bx[i]=20+c*cw; by[i]=(r-0.5)*ch-8; this.sides[s].L[i].isBox=1; });
-      this.hy[s]={zs,ss,sj,bx,by,NS:ss.length,BS,SX:-124}; } }
+      this.hy[s]={zs,ss,sj,bx,by,NS:ss.length,BS,SX:-158}; } }
   }
   mkZoom(){ this.zb=1; const ZK={wm:1,serial:1,thread:1,see:1,foil:1,arc:1,tactile:1}, n=this.n, gw=124, gh=Math.round(124*n.h/62);
     const box=m=>{ const seg=(cnt,len,gap)=>{ const S=[]; let a=-1,last=-1,ink=0; for(let i=0;i<len;i++){ if(cnt[i]>0){ if(a<0){a=i;ink=0;} else if(i-last>gap){ S.push([a,last,ink]); a=i; ink=0; } last=i; ink+=cnt[i]; } } if(a>=0) S.push([a,last,ink]); S.sort((p,q)=>q[2]-p[2]); return S[0]; };
@@ -452,7 +452,7 @@ class Note{
     for(const s of ['f','b']){
       const S=this.sides[s]; const vis=(s==='f')===front;
       if(S.side._v!==vis){ S.side.style.visibility=vis?'visible':'hidden'; S.side.style.display=vis?'':'none'; S.side._v=vis; } if(!vis) continue;
-      const pm=this.ppmm||1, kf=clamp(c.e/11,0,1), G=this.hy&&this.hy[s], th=s==='f'?norm(c.ry):norm(c.ry+180), inv=`rotateY(${(-th*kf).toFixed(3)}deg) rotateX(${(-c.rx*kf).toFixed(3)}deg)`, fwd=`rotateX(${(c.rx*kf).toFixed(3)}deg) rotateY(${(th*kf).toFixed(3)}deg)`; const pos=(i,z)=>this.spread?G?(G.bx[i]!==undefined?`${inv} translate3d(${(G.bx[i]*kf*pm).toFixed(2)}px,${((G.by[i]*kf+this.yo[i])*pm).toFixed(2)}px,${(i*0.2+(z||0)).toFixed(2)}px) scale(${lerp(1,G.BS/62,kf).toFixed(4)})`:`${inv} translate3d(${(G.SX*kf*pm).toFixed(2)}px,0,0) ${fwd} translate3d(${(-((G.sj[i]||0)-(G.NS-1)/2)*e*1.5+this.xo[i]*pm).toFixed(2)}px,${(this.yo[i]*pm).toFixed(2)}px,${((G.sj[i]||0)*e*2.1+this.zo[i]*pm+(z||0)).toFixed(2)}px)`):`translate3d(${(-(i-(NL-1)/2)*e*0.7+this.xo[i]*(this.ppmm||1)).toFixed(2)}px,${(this.yo[i]*(this.ppmm||1)).toFixed(2)}px,${(i*e+this.zo[i]*(this.ppmm||1)+(z||0)).toFixed(2)}px)`:`translateZ(${i*e+(z||0)}px)`;
+      const pm=this.ppmm||1, kf=clamp(c.e/11,0,1), G=this.hy&&this.hy[s], th=s==='f'?norm(c.ry):norm(c.ry+180), inv=`rotateY(${(-th*kf).toFixed(3)}deg) rotateX(${(-c.rx*kf).toFixed(3)}deg)`, fwd=`rotateX(${(c.rx*kf).toFixed(3)}deg) rotateY(${(th*kf).toFixed(3)}deg)`; const pos=(i,z)=>this.spread?G?(G.bx[i]!==undefined?`${inv} translate3d(${(G.bx[i]*kf*pm).toFixed(2)}px,${((G.by[i]*kf+this.yo[i])*pm).toFixed(2)}px,${(i*0.2+(z||0)).toFixed(2)}px) scale(${lerp(1,G.BS/62,kf).toFixed(4)})`:`${inv} translate3d(${(G.SX*kf*pm).toFixed(2)}px,0,0) ${fwd} translate3d(${(-((G.sj[i]||0)-(G.NS-1)/2)*e*3.1+this.xo[i]*pm).toFixed(2)}px,${(this.yo[i]*pm).toFixed(2)}px,${((G.sj[i]||0)*e*1.1+this.zo[i]*pm+(z||0)).toFixed(2)}px)`):`translate3d(${(-(i-(NL-1)/2)*e*0.7+this.xo[i]*(this.ppmm||1)).toFixed(2)}px,${(this.yo[i]*(this.ppmm||1)).toFixed(2)}px,${(i*e+this.zo[i]*(this.ppmm||1)+(z||0)).toFixed(2)}px)`:`translateZ(${i*e+(z||0)}px)`;
       const tt=this.tiltT(), u=(tt+1)/2*4, f0=Math.min(3,Math.floor(u)), fw=u-f0;
       S.L.forEach((l,i)=>{ const lk=LAYERS[i].k, top=lk==='tactile'||TILTK[lk];
         const lv=((top||k>0.002)&&!(G&&kf>0.03&&!this.has[s][lk]))?'visible':'hidden'; if(l._v!==lv){ l.style.visibility=lv; l._v=lv; } if(lv==='hidden') return;
@@ -698,7 +698,7 @@ const noteSlides=NOTES.map((n,i)=>{
   st.arc=sec.querySelector('.arc'); st.knob=sec.querySelector('.knob'); st.ang=sec.querySelector('.ang'); st.sideName=sec.querySelector('.sideName'); st.state=sec.querySelector('.state');
   st.arc.setAttribute('stroke',n.acc);
   const btn=a=>sec.querySelector(`[data-a="${a}"]`);
-  st.setLayers=v=>{ st.layers=v; btn('layers').classList.toggle('on',v); if(v){ st.base.ry=norm(st.base.ry)>-90&&norm(st.base.ry)<90?-34:146; st.base.rx=16; N.tgt.e=st.EX; } else { N.tgt.e=0; st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; } };
+  st.setLayers=v=>{ st.layers=v; btn('layers').classList.toggle('on',v); if(v){ st.base.ry=norm(st.base.ry)>-90&&norm(st.base.ry)<90?0:180; st.base.rx=0; N.tgt.e=st.EX; } else { N.tgt.e=0; st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; } };
   st.setLight=v=>{ st.light=v; btn('light').classList.toggle('hold',v); st.stage.classList.toggle('lit',v); N.tgt.lit=v?1:0;
     if(v){ st.prevE=N.tgt.e; N.tgt.e=0; st.state.textContent='Transmitted light'; } else { if(st.layers) N.tgt.e=st.EX; st.state.textContent='Reflected light'; } };
   st.setTilt=v=>{ st.tilt=v; btn('tilt').classList.toggle('on',v); st.tiltT0=performance.now(); if(!v) st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; };
@@ -715,7 +715,7 @@ const noteSlides=NOTES.map((n,i)=>{
   lb.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') st.setLight(false); });
   // drag to rotate
   st.stage.addEventListener('pointerdown',e=>{ st.stage.setPointerCapture(e.pointerId); st.drag={x:e.clientX,y:e.clientY,rx:st.base.rx,ry:st.base.ry,lx:e.clientX,t:performance.now()}; st.vel=0; if(st.tilt) st.setTilt(false); });
-  st.stage.addEventListener('pointermove',e=>{ if(!st.drag) return; const d=st.drag; const c0=Math.round(d.ry/180)*180-(st.layers?34:0), lim=st.layers?14:36; st.base.ry=clamp(d.ry+(e.clientX-d.x)*0.2,c0-lim,c0+lim); st.base.rx=clamp(d.rx-(e.clientY-d.y)*0.14,st.layers?8:-16,st.layers?24:16);
+  st.stage.addEventListener('pointermove',e=>{ if(!st.drag) return; const d=st.drag; const c0=Math.round(d.ry/180)*180, lim=st.layers?14:36; st.base.ry=clamp(d.ry+(e.clientX-d.x)*0.2,c0-lim,c0+lim); st.base.rx=clamp(d.rx-(e.clientY-d.y)*0.14,st.layers?-8:-16,st.layers?8:16);
     st.vel=0; });
   const end=e=>{ const d=st.drag; st.drag=null;
     if(d&&e&&e.type==='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5&&st.layers&&N.cur.e>st.EX*0.6) pickLayer(st,e.clientX,e.clientY); };
