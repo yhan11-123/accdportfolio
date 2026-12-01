@@ -1130,7 +1130,7 @@ const ST=[
  {n:'20',dark:'#0c5739',field:'#9abca7',paper:'#dfe7d9',shape:'#659c6c',point:'#f7a8bb',sides:4, body:'LUNGS',  nature:'TREE',      k:'chest4',vis:[0.17,0.85],eng:'chest4',ink:'#126b47'},
  {n:'50',dark:'#20165e',field:'#a79ebe',paper:'#e1dcde',shape:'#8b80bd',point:'#f4c352',sides:5, body:'NEURON', nature:'DANDELION', k:'think3',vis:[0.12,0.82],eng:'think3',ink:'#483a9a'},
  {n:'100',dark:'#0e263a',field:'#97a1c0',paper:'#e8eaf0',shape:'#374061',point:'#aede65',sides:6,body:'NERVES', nature:'ROOTS',     k:'back6',vis:[0.15,0.9],eng:'back6',ink:'#162455'}];
-const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=1.2, SM=4.6;   // SM: the same-shape scene between the hands and the statues
+const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=1.8, SM=4.6;   // SM: the same-shape scene between the hands and the statues
 // same shape, every scale: the body engraving and the plant engraving from each note, with their real sizes (approximate)
 const SAME=[{d:5,a:'EYE',as:'24 mm',n:'LOTUS LEAF',ns:'60 cm'},{d:10,a:'HAND',as:'19 cm',n:'MUSHROOM',ns:'10 cm'},{d:20,a:'LUNGS',as:'30 cm',n:'TREE',ns:'15 m'},
   {d:50,a:'NEURON',as:'0.1 mm',n:'DANDELION',ns:'4 cm'},{d:100,a:'NERVES',as:'1.7 m',n:'ROOTS',ns:'30 m'}];   // LEAD: the opening line before the hands
@@ -1211,7 +1211,7 @@ function hands(t,p){
   if(word>0){cx.font=`700 ${ms}px "Inter Tight", sans-serif`;letters('MONEY',W/2,H*0.40+ms*0.36,ms*0.22,word,0,ms*0.4,0.6)}
   // what makes us strange, and what money is to us: one paragraph, in at once, held until the scene scrolls on
   const pin=ss(0.36,0.5,p);
-  if(pin>0){const fs=narrow?Math.max(15,W*0.04):Math.max(16,Math.min(23,W*0.0155)), lh=fs*1.55, mw=narrow?W*0.86:Math.min(W*0.5,fs*34);
+  if(pin>0){const fs=narrow?Math.max(15,W*0.04):Math.max(16,Math.min(23,W*0.0155)), lh=fs*1.55, mw=narrow?W*0.8:Math.min(W*0.38,fs*25);
     const txt='Humans are strange and wonderful. We believe in things we cannot see, make promises to one another, and build entire lives on that trust. Money is one of those promises. It only works because we all believe in it.';
     cx.font=`500 ${fs}px "Inter", sans-serif`;const L=[];let ln='';
     txt.split(' ').forEach(w=>{const tt=ln?ln+' '+w:w;if(cx.measureText(tt).width>mw&&ln){L.push(ln);ln=w}else ln=tt});L.push(ln);
@@ -1402,13 +1402,13 @@ function frame(t){
   $('ssiHint').style.opacity=(0.6*(1-ss(0,H*0.15,cur))).toFixed(2);
   cx.fillStyle='#F2F0EB';cx.fillRect(0,0,W,H);
   if(ready){
-    if(cur<LEAD*H){ // the opening line: letters rise in on arrival, then drift up and fade as you scroll
-      const hs=Math.max(16,Math.min(26,W*0.018)), a=1-ss(LEAD*H*0.35,LEAD*H*0.85,cur), pin=RMo?1:ss(0,1,(t-(openT||t))/1800), y=H*0.47-cur*0.35;
+    const c0=cur, offA=Math.max(0,c0-A*H), off=Math.max(0,offA-LEAD*H);
+    if(offA>H*0.45&&offA<(LEAD+0.45)*H){ // the turn: after the money scene has scrolled away, before the atlas
+      const hs=Math.max(16,Math.min(26,W*0.018)), a=1-ss((LEAD-0.1)*H,(LEAD+0.4)*H,offA), pin=RMo?1:ss(H*0.5,H*0.95,offA), y=H*0.47-(offA-(0.5+LEAD*0.5)*H)*0.12;
       cx.fillStyle='#2A2724';cx.textAlign='center';cx.font=`600 ${hs}px "Inter Tight", sans-serif`;cx.globalAlpha=a;
       letters('HUMANS ARE NOT APART FROM NATURE;',W/2,y,hs*0.08,pin,0,hs*0.6,0.6);
       letters('WE ARE PART OF IT.',W/2,y+hs*1.6,hs*0.08,pin,0,hs*0.6,0.6);cx.globalAlpha=1}
-    const c0=Math.max(0,cur-LEAD*H), off=Math.max(0,c0-A*H);
-    if(off<H){cx.save();cx.translate(0,-off);hands(t,clamp(c0/(A*H)));cx.restore()}
+    if(offA<H){cx.save();cx.translate(0,-offA);hands(t,Math.max(clamp(c0/(A*H)),RMo?0.34:0.34*ss(0,1,(t-(openT||t))/2600)));cx.restore()}
     const so=off-H;                                  // same-shape scene: enters from below, holds SM screens, leaves upward
     if(so>-H&&so<(SM+1)*H){const y=so<0?-so:so>SM*H?-(so-SM*H):0;cx.save();cx.translate(0,y);sameShape(clamp(so/(SM*H)));cx.restore()}
     if(off>(1+SM)*H)statues(off-(2+SM)*H);
