@@ -1292,11 +1292,11 @@ function statues(c){
       cx.textAlign='center';cx.fillStyle=s.dark;cx.font=`700 ${ns}px "Inter Tight", sans-serif`;spaced(s.n,tx,ty,-ns*0.03);
       cx.font=`600 ${lf}px "Inter", sans-serif`;spaced(s.body+'  ×  '+s.nature,tx,ty+lf*2.6,lf*0.14);
       cx.globalAlpha=1}
-    // the note this pair belongs to, front and back, between its shape and its statue
-    if(nx!==null){const na_=ss(-0.3,0.12,l);if(na_>0){const up=(1-na_)*H*0.03;
-      ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const x=nx+j*(nw+ng), y=ny+up*(1+j*0.6);
-        cx.save();cx.globalAlpha=na_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.restore()})}}
-    if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=ss(0.2,HOLD*0.95,l);if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
+    // last of the three beats (shape and statue, then the growth, then this): the note itself, front first and back after
+    if(nx!==null){const nA=ss(HOLD*0.68,HOLD*0.92,l);if(nA>0){
+      ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const na_=Math.max(0,Math.min(1,nA*1.6-j*0.6));if(na_<=0)return;const e_=1-(1-na_)*(1-na_), x=nx+j*(nw+ng), y=ny+(1-e_)*H*0.05;
+        cx.save();cx.globalAlpha=e_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.restore()})}}
+    if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=ss(0.12,HOLD*0.66,l);if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
     cx.drawImage(s.photo,sx,sy,sw,sh);
     // the light on the stone settles first, evenly; then the plant grows over it from its roots
     const fade=ss(0.1,0.8,t);if(fade>0){cx.globalAlpha=fade;cx.drawImage(s.stone,sx,sy,sw,sh);cx.globalAlpha=1}
