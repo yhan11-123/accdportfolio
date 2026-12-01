@@ -44,8 +44,9 @@ p{margin:0;line-height:1.55}
 
 /* ---------- 3D note ---------- */
 .persp{perspective:1800px;perspective-origin:50% 45%}
+.stage,.stage *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 .note{position:relative;transform-style:preserve-3d;will-change:transform}
-.side{position:absolute;inset:0;transform-style:preserve-3d}
+.side{position:absolute;inset:0;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .note:not(.spread) .side{transform-style:flat}
 .side.back{transform:rotateY(180deg)}
 .lay{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
@@ -414,10 +415,10 @@ class Note{
     const c=this.cur, e=c.e*(this.ppmm||1);
     this.el.style.transform=`translateZ(${c.lift}px) rotateX(${c.rx}deg) rotateY(${c.ry}deg)`;
     const front=this.facingFront();
-    const k=clamp(c.e/3,0,1); if(this.overlay) this.el.classList.toggle('spread',c.e>2);
+    const k=clamp(c.e/3,0,1); if(this.overlay) this.el.classList.toggle('spread',c.e>2||!!this.keep3d);
     for(const s of ['f','b']){
       const S=this.sides[s]; const vis=(s==='f')===front;
-      S.side.style.visibility=vis?'visible':'hidden'; if(!vis) continue;
+      if(S.side._v!==vis){ S.side.style.visibility=vis?'visible':'hidden'; S.side.style.display=vis?'':'none'; S.side._v=vis; } if(!vis) continue;
       const pos=(i,z)=>this.spread?`translate3d(${(-(i-(NL-1)/2)*e*0.7+this.xo[i]*(this.ppmm||1)).toFixed(2)}px,${(this.yo[i]*(this.ppmm||1)).toFixed(2)}px,${(i*e+this.zo[i]*(this.ppmm||1)+(z||0)).toFixed(2)}px)`:`translateZ(${i*e+(z||0)}px)`;
       const tt=this.tiltT(), u=(tt+1)/2*4, f0=Math.min(3,Math.floor(u)), fw=u-f0;
       S.L.forEach((l,i)=>{ const lk=LAYERS[i].k, top=lk==='tactile'||TILTK[lk];
@@ -429,7 +430,7 @@ class Note{
       if(S.ov){ S.ov.style.transform=pos(LI('thread'),0.8); 
         S.bl.style.transform=pos(LI('thread'),1.6); S.bl.style.opacity=c.lit; S.ov.style.opacity=1-c.lit; }
     }
-    if(this.overlay){ const t=this.tiltT(); const key=t.toFixed(3)+'|'+this.wm+'|'+front; if(key!==this.lastT){ this.lastT=key; this.drawOverlay(t); } }
+    if(this.overlay){ const t=this.tiltT(); const key=t.toFixed(3)+'|'+this.wm+'|'+front; if(key!==this.lastT&&!(this.freezeOv&&this.lastT!==null)){ this.lastT=key; this.drawOverlay(t); } }
   }
   drawOverlay(t){
     const n=this.n;
@@ -559,16 +560,25 @@ function layoutRow(){
 }
 rowStage.addEventListener('pointermove',e=>{ hoverSlot=slots.findIndex(s=>{ const q=s.getBoundingClientRect(); return e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom; }); const r=rowStage.getBoundingClientRect(); rowMouse.x=(e.clientX-r.left)/r.width*2-1; rowMouse.y=(e.clientY-r.top)/r.height*2-1; });
 rowStage.addEventListener('pointerleave',()=>{rowMouse.x=0;rowMouse.y=0;hoverSlot=-1;});
-hooks[SER]={enter(){ layoutRow(); introT0=performance.now(); },
+// the intro waits until every layer image is decoded and the Opening has let go, then starts its clock on its own first frame:
+// no half-played start, no decoding in the middle of the motion
+let rowReady=null, rowGo=false;
+function rowDecode(){ if(!rowReady){ const im=[...row.querySelectorAll('img')].filter(i=>i.src&&i.decode); rowReady=Promise.race([Promise.all(im.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,2500))]).then(()=>{rowGo=true}); } return rowReady; }
+setTimeout(rowDecode,1200);
+hooks[SER]={enter(){ layoutRow(); if(RM){ introT0=performance.now(); return; } introT0=null; row.style.opacity=0; rowDecode();
+    rowNotes.forEach(N=>{ N.keep3d=true; N.freezeOv=true; N.cur.e=18; N.cur.ry=-58+(showBacks?180:0); N.cur.rx=24; N.cur.lift=-300; N.tgt={...N.cur}; N.render(); }); },
   tick(now){
-    const it = RM?1:clamp((now-introT0)/2600,0,1);
+    if(introT0===null){ if(!rowGo) return; introT0=now+60; }
+    const it = RM?1:clamp((now-introT0)/2900,0,1);
+    if(!RM){ const ro=clamp((now-introT0)/450,0,1); if(row._o!==ro){ row.style.opacity=ro; row._o=ro; } }
     rowNotes.forEach((N,i)=>{
-      const li=clamp((it*2600-i*170)/1700,0,1), e=ease(li);
+      const li=clamp((it*2900-i*200)/2000,0,1), e=li*li*li*(li*(li*6-15)+10);
       const hov=hoverSlot===i;
       const bob=RM?0:Math.sin(now/1400+i*1.1)*2.2;
       const baseRy = showBacks?180:0;
       if(li<1){ N.cur.e=lerp(18,0,e); N.cur.ry=lerp(-58,0,e)+baseRy; N.cur.rx=lerp(24,0,e); N.cur.lift=lerp(-300,0,e); N.tgt={...N.cur}; }
       else {
+        if(N.keep3d){ N.keep3d=false; N.freezeOv=false; N.lastT=null; }
         N.tgt.e = 0; N.tgt.lift = hov?40:0;
         N.tgt.ry = baseRy + (hov?180:0); N.tgt.rx = 0;
         // the idle sway turns the whole slot (one cheap transform) instead of re-posing every layer
@@ -672,8 +682,8 @@ const noteSlides=NOTES.map((n,i)=>{
   lb.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') st.setLight(false); });
   // drag to rotate
   st.stage.addEventListener('pointerdown',e=>{ st.stage.setPointerCapture(e.pointerId); st.drag={x:e.clientX,y:e.clientY,rx:st.base.rx,ry:st.base.ry,lx:e.clientX,t:performance.now()}; st.vel=0; if(st.tilt) st.setTilt(false); });
-  st.stage.addEventListener('pointermove',e=>{ if(!st.drag) return; const d=st.drag; st.base.ry=d.ry+(e.clientX-d.x)*0.45; st.base.rx=clamp(d.rx-(e.clientY-d.y)*0.3,-50,50);
-    const now=performance.now(); st.vel=clamp((e.clientX-d.lx)*0.45/Math.max(8,now-d.t)*16,-2.5,2.5); d.lx=e.clientX; d.t=now; });
+  st.stage.addEventListener('pointermove',e=>{ if(!st.drag) return; const d=st.drag; const c0=Math.round(d.ry/180)*180, lim=st.layers?55:36; st.base.ry=clamp(d.ry+(e.clientX-d.x)*0.2,c0-lim,c0+lim); st.base.rx=clamp(d.rx-(e.clientY-d.y)*0.14,-16,st.layers?24:16);
+    st.vel=0; });
   const end=e=>{ const d=st.drag; st.drag=null;
     if(d&&e&&e.type==='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5&&st.layers&&N.cur.e>st.EX*0.6) pickLayer(st,e.clientX); };
   st.stage.addEventListener('pointerup',end); st.stage.addEventListener('pointercancel',end);
@@ -688,7 +698,7 @@ noteSlides.forEach((st,i)=>{
       // arrival: one note, then its back peels away to the right
       if(!st.layers&&!RM){ st.pairT=0; st.N2.cur.ry=N.cur.ry; st.N2.cur.rx=N.cur.rx; N.cur.lift=-120; st.introT0=performance.now(); }
       if(!st.blReady){ st.blReady=true;
-        Promise.all([buildBacklight(N.n,'f'),buildBacklight(N.n,'b')]).then(([f,b])=>{
+        new Promise(r=>setTimeout(r,1400)).then(()=>Promise.all([buildBacklight(N.n,'f'),buildBacklight(N.n,'b')])).then(([f,b])=>{
           for(const [s,c] of [['f',f],['b',b]]){ c.style.cssText='position:absolute;inset:0;width:100%;height:100%'; N.sides[s].bl.appendChild(c);
             const c2=canvas(c.width,c.height); c2.getContext('2d').drawImage(c,0,0); c2.style.cssText=c.style.cssText; st.N2.sides[s].bl.appendChild(c2); }
           st.blF=f; ready(N.n.d+'f_nowm').then(()=>{ st.wmReady=true; });
@@ -701,12 +711,12 @@ noteSlides.forEach((st,i)=>{
       }
       if(st.light){ const c=Math.abs(norm(st.base.ry))<=90?0:180; N.tgt.ry=st.base.ry-norm(st.base.ry-c)*0.9; N.tgt.rx=st.base.rx*0.1; }
       else { N.tgt.ry=st.base.ry; N.tgt.rx=st.base.rx; }
-      updatePick(st); N.lastT=N.lastT; N.step(st.drag?0.35:0.12); if(st.sel>=0||N.xo.some(v=>Math.abs(v)>0.05)) N.render();
+      updatePick(st); N.lastT=N.lastT; N.step(st.drag?0.16:0.12); if(st.sel>=0||N.xo.some(v=>Math.abs(v)>0.05)) N.render();
       // front and back side by side; the pair closes into one note for the layer view
       const N2=st.N2, wantPair=!st.layers&&!(st.introT0&&now-st.introT0<420);
       st.pairT+=((wantPair?1:0)-st.pairT)*0.085; const pt=ease(clamp(st.pairT,0,1));
       N2.tgt.ry=N.tgt.ry+180; N2.tgt.rx=N.tgt.rx; N2.tgt.lit=N.tgt.lit; N2.tgt.e=0; N2.tgt.lift=0; N.tgt.lift=0;
-      N2.step(st.drag?0.35:(pt<0.98?0.09:0.12));
+      N2.step(st.drag?0.16:(pt<0.98?0.09:0.12));
       const off=(31*N.ppmm+st.pairGap/2)*pt;
       st.slotA.style.transform=`translateX(${(-off).toFixed(1)}px)`; st.slotB.style.transform=`translateX(${off.toFixed(1)}px)`;
       st.slotB.style.opacity=clamp(pt*1.6,0,1); st.slotB.style.visibility=pt<0.02?'hidden':'visible';
@@ -1008,7 +1018,13 @@ hooks[allSlides.length-1]=hooks.closeHook;
 const dots=$('#dots');
 { const b=el('button','dot','Intro'); b.type='button'; b.onclick=()=>window.ssIntro&&ssIntro.open(false); dots.appendChild(b); }
 allSlides.forEach((s,i)=>{ const b=el('button','dot',s.dataset.name); b.type='button'; b.onclick=()=>go(i); dots.appendChild(b); });
-function go(i){
+const warmed={};
+function warm(i,now){ const sl=allSlides[i]; if(!sl||warmed[i]) return Promise.resolve(); warmed[i]=1;
+  const im=[...sl.querySelectorAll('.lay.full img,.lay.arc img,.lay.foil img')].filter(x=>x.src&&x.decode);
+  if(now) return Promise.all(im.map(x=>x.decode().catch(()=>{})));
+  return im.reduce((p,x)=>p.then(()=>x.decode().catch(()=>{})).then(()=>new Promise(r=>setTimeout(r,12))),Promise.resolve()); }
+function warmAround(i){ warm(i,true); setTimeout(()=>{ warm(i+1).then(()=>warm(i-1)).then(()=>warm(i+2)); },900); }
+function go(i){ try{ warmAround(Math.max(0,Math.min(allSlides.length-1,i))); }catch(e){}
   i=clamp(i,0,allSlides.length-1); if(i===cur) return; const prevSlide=cur;
   if(hooks[i]&&hooks[i].reset) hooks[i].reset(i===prevSlide-1?'end':0);
   if(cur>=0){ allSlides[cur].classList.remove('on'); const st=noteSlides[cur-SER-2]; if(st&&st.light) st.setLight(false); }
@@ -1287,10 +1303,10 @@ function statues(c){
     // label in the middle of the shape
     const la=ss(-0.3,-0.05,l)*(1-ss(HOLD+0.2,HOLD+0.4,l));
     if(la>0){cx.globalAlpha=la;
-      const ns=Math.min(s.sides===3?r*0.36:r*0.46,r*0.95/(s.n.length*0.62)), lf=Math.max(10,Math.min(15,r*0.04));
+      const ns=Math.min(s.sides===3?r*0.36:r*0.46,r*0.95/(s.n.length*0.62)), lf=Math.max(14,Math.min(26,r*0.074));
       const tx=scx-side*r*0.2, ty=scy+(s.sides===3?r*0.22:ns*0.3);
       cx.textAlign='center';cx.fillStyle=s.dark;cx.font=`700 ${ns}px "Inter Tight", sans-serif`;spaced(s.n,tx,ty,-ns*0.03);
-      cx.font=`600 ${lf}px "Inter", sans-serif`;spaced(s.body+'  ×  '+s.nature,tx,ty+lf*2.6,lf*0.14);
+      cx.font=`600 ${lf}px "Inter", sans-serif`;spaced(s.body+'  ×  '+s.nature,tx,ty+lf*2.2,lf*0.12);
       cx.globalAlpha=1}
     // last of the three beats (shape and statue, then the growth, then this): the note itself, front first and back after
     if(nx!==null){const nA=ss(HOLD*0.68,HOLD*0.92,l);if(nA>0){
