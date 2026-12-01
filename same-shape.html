@@ -584,8 +584,8 @@ hooks[SER]={enter(){ layoutRow(); introT0=performance.now(); },
       if(li<1){ N.cur.e=lerp(18,0,e); N.cur.ry=lerp(-58,0,e)+baseRy; N.cur.rx=lerp(24,0,e); N.cur.lift=lerp(-300,0,e); N.tgt={...N.cur}; }
       else {
         N.tgt.e = 0; N.tgt.lift = hov?40:0;
-        N.tgt.ry = baseRy + (hov?180:0) + (RM||hoverSlot>=0?0:Math.sin(now/850+i*0.45)*3.5);
-        N.tgt.rx = 0;
+        N.tgt.ry = baseRy + (hov?180:0) + (RM||hoverSlot>=0?0:Math.sin(now/1100+i*0.45)*10);
+        N.tgt.rx = RM||hoverSlot>=0?0:Math.sin(now/1500+i*0.6)*2.5;
       }
       N.step(li<1?1:0.065);
     });
