@@ -85,6 +85,13 @@ p{margin:0;line-height:1.55}
 .btn.on{background:var(--acc);border-color:var(--acc);color:#14161C}
 .btn:focus-visible,.dot:focus-visible,.slot:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .btn kbd{font-family:var(--mono);font-size:10px;opacity:.7;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+.btn-ic{padding:8px 12px;font-size:15px;line-height:1}
+.more{border-top:1px solid var(--rule);padding-top:10px}
+.more>summary{cursor:pointer;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:' +'}
+.more[open]>summary::after{content:' −'}
+.more[open]{display:grid;gap:14px}
 .btn.hold{background:#FFF4DA;color:#2B2418;border-color:#FFF4DA}
 
 /* ---------- slide 2: system ---------- */
@@ -615,12 +622,13 @@ const noteSlides=NOTES.map((n,i)=>{
     </div>
     <div><h2>${n.body} × ${n.plant}</h2><p class="concept" style="margin-top:10px">${n.text}</p></div>
     <div class="ctrl">
-      <button class="btn" data-a="layers" type="button">Layers <kbd>L</kbd></button>
-      <button class="btn" data-a="light" type="button">Hold for light <kbd>B</kbd></button>
-      <button class="btn" data-a="tilt" type="button">Tilt <kbd>T</kbd></button>
-      <button class="btn" data-a="flip" type="button">Turn over <kbd>F</kbd></button>
-      <button class="btn" data-a="wm" type="button">Show locations <kbd>W</kbd></button>
+      <button class="btn" data-a="layers" type="button">Layers</button>
+      <button class="btn" data-a="light" type="button">Light</button>
+      <button class="btn" data-a="tilt" type="button">Tilt</button>
+      <button class="btn btn-ic" data-a="flip" type="button" aria-label="Turn over" title="Turn over">↻</button>
+      <button class="btn" data-a="wm" type="button" style="display:none">Show locations</button>
     </div>
+    <details class="more"><summary>Details</summary>
     <div class="threadcard"><canvas aria-label="Security thread, magnified: the ${n.anima} Anima at the current tilt"></canvas>
       <div class="tc-row"><span><b>Security thread · Anima</b><br>Tilt the note, or drag across to step through it.</span><span class="tc-stage">Stage <i>1</i> / 4</span></div></div>
     <div class="wmcard"><canvas width="240" height="240" aria-label="Watermark: in the hand and held up to the light"></canvas>
@@ -639,18 +647,19 @@ const noteSlides=NOTES.map((n,i)=>{
       ${n.d===100?`<div class="spec"><dt>Anima foil</dt><dd>The vertical 100 on the front is a 16 mm metallic foil, used on the highest value only. Tilt it and the light and colour sweep across it.</dd></div>`:''}
       <div class="spec"><dt>Inks</dt><dd class="chips">${[n.base,...n.ink].map(c=>`<span class="chip"><i style="background:${c}"></i>${c}</span>`).join('')}</dd></div>
     </dl>
+    </details>
   </div>
   <div class="stage persp">
     <div class="glow"></div>
     <div class="holder"></div>
     <div class="side-tag">Viewing <b class="sideName">front · ${n.body}</b></div>
-    <div class="hint">drag to rotate · scroll for layers · double-click to reset</div>
+    <div class="hint">drag to rotate</div>
     <div class="hud">
       <div class="gauge"><svg viewBox="-46 -8 92 16"><path d="M-40 0 H40" fill="none" stroke="#DDD8CE" stroke-width="4" stroke-linecap="round"/>
         <path d="M0 -5 V5" stroke="#B9B3A6" stroke-width="1.5"/>
         <path class="arc" d="M-40 0 H40" fill="none" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
         <circle class="knob" r="5" cx="0" cy="0" fill="#17191E"/></svg>
-        <div><div class="ang">0°</div><div>Tilt · Anima, foil, Arc-en-Ciel</div></div></div>
+        <div><div class="ang">0°</div><div>Tilt</div></div></div>
       <div class="state">Reflected light</div>
     </div>
   </div>`;
