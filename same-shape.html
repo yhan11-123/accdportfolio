@@ -566,6 +566,7 @@ function layoutRow(){
   const r=rowStage.getBoundingClientRect(); const gap=18; const tot=5*62+4*gap; const ppmm=Math.min(r.width/(tot+80), (r.height-110)/165);
   let x=(r.width-tot*ppmm)/2;
   rowNotes.forEach((N,i)=>{ N.size(ppmm); const s=slots[i]; s.style.left=x+'px'; s.style.top=((r.height-70)-N.n.h*ppmm)/2+20+'px'; s.style.width=62*ppmm+'px'; s.style.height=N.n.h*ppmm+'px'; x+=(62+gap)*ppmm; });
+  const hMax=Math.max(...rowNotes.map(N=>N.n.h)); rowNotes.forEach((N,i)=>{ slots[i].querySelector('.cap').style.top=((hMax+N.n.h)/2*ppmm+16)+'px'; });
 }
 rowStage.addEventListener('pointermove',e=>{ const r=rowStage.getBoundingClientRect(); rowMouse.x=(e.clientX-r.left)/r.width*2-1; rowMouse.y=(e.clientY-r.top)/r.height*2-1; });
 rowStage.addEventListener('pointerleave',()=>{rowMouse.x=0;rowMouse.y=0;});
