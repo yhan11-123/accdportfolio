@@ -773,7 +773,7 @@ noteSlides.forEach((st,i)=>{
         if(pr>0.5){ const R=st.stage.getBoundingClientRect(); let t=1e9,bo=-1e9,l=1e9,r=-1e9;
           N.sides[N.facingFront()?'f':'b'].L.forEach(e=>{ if(e._v==='hidden') return; const q=LP(st,e); if(q.width<1) return; t=Math.min(t,q.top); bo=Math.max(bo,q.bottom); l=Math.min(l,q.left); r=Math.max(r,q.right); });
           const top=st.hudLv?124:96, bot=R.height-(st.hudLv?184:156);
-          const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-(N.hy?266:28)))/(R.width/2));
+          const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-(N.hy?296:28)))/(R.width/2));
           st.fit=clamp((st.fit||1)*(need>0?1-Math.min(need,0.4)*0.35:(need<-0.05?1.006:1)),0.35,1); }
         st.holder.style.transform=`scale(${lerp(1,(st.spreadScale||1)*(st.fit||1),pr).toFixed(4)})`; }
       drawHud(st,now); drawThreadCard(st); drawZoomCards(st);
