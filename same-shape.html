@@ -64,7 +64,9 @@ p{margin:0;line-height:1.55}
 .note.dis .lay.ov.zb{background:none}.note.dis .lay.ov.zb::after{display:none}
 .note.dis .lay.zb>img,.note.dis .lay.zb>canvas,.note.dis .lay.zb>.zw{transform:var(--zt)}
 .lay .loc,.lay .mag{display:none}
-.note.dis .lay.zb.thm .mag,.note.dis .lay.zb.thm .loc{display:none!important}.note.dis .lay.zb.thm{cursor:pointer}
+.note.dis .lay.zb{transition:opacity .32s ease}.note.dis .lay.zb.zoff{opacity:0!important}.note.dis .lay.zb .loc{display:none!important}
+.lhud .lnav{position:absolute;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.08);background:#fff}.lhud .lnav img{display:block;width:100%;height:100%}
+.lhud .tag.on{background:var(--acc);border-color:var(--acc);color:#0D0F14;font-weight:600}.lhud .tag.on b{color:#0D0F14}
 .lhud .tag.mini{padding:1px 4px;border-radius:4px;box-shadow:none}.lhud .tag.mini b{font-size:9.5px;margin:0}
 .note.dis .lay.zb .mag{font-size:calc(40px / var(--ks,1.5))!important}
 .note.dis .lay.zb::after{border-width:calc(5px / var(--ks,1.5))!important}
@@ -420,9 +422,9 @@ class Note{
       this.sides[s]={side,L,full,ov,bl};
     }
     if(labels){ this.hy={}; const ZK={wm:1,serial:1,thread:1,see:1,foil:1,arc:1,tactile:1}; for(const s of ['f','b']){ const zs=[],ss=[]; LAYERS.forEach((l,i)=>{ if(!this.has[s][l.k]) return; (ZK[l.k]?zs:ss).push(i); });
-      const cols=2, rows=Math.ceil(zs.length/cols), BIG=204, TH=52, cw=TH+8, ch=TH+8, bx={}, by={}, sj={}; ss.forEach((i,j)=>sj[i]=j);
+      const cols=2, rows=Math.ceil(zs.length/cols), BIG=126, TH=52, cw=TH+8, ch=TH+8, bx={}, by={}, sj={}; ss.forEach((i,j)=>sj[i]=j);
       zs.forEach((i,j)=>{ const r=Math.floor(j/cols), c=j%cols; bx[i]=-4+BIG+14+TH/2+c*cw; by[i]=(r-(rows-1)/2)*ch-14; this.sides[s].L[i].isBox=1; });
-      const G=this.hy[s]={zs,ss,sj,bx,by,NS:ss.length,BIG,TH,SX:-170,big:zs[0],cx:{},cy:{},cs:{}}; G.tg=i=>i===G.big?[-4+BIG/2,-14,BIG]:[bx[i],by[i],TH]; zs.forEach(i=>{ const t=G.tg(i); G.cx[i]=t[0]; G.cy[i]=t[1]; G.cs[i]=t[2]; }); } }
+      const G=this.hy[s]={zs,ss,sj,bx,by,NS:ss.length,BIG,TH,SX:-150,big:zs[0],cx:{},cy:{},cs:{}}; G.tg=i=>[72+BIG/2,0,BIG]; zs.forEach(i=>{ const t=G.tg(i); G.cx[i]=t[0]; G.cy[i]=t[1]; G.cs[i]=t[2]; }); } }
   }
   mkZoom(){ this.zb=1; const ZK={wm:1,serial:1,thread:1,see:1,foil:1,arc:1,tactile:1}, n=this.n, gw=124, gh=Math.round(124*n.h/62);
     const box=m=>{ const seg=(cnt,len,gap)=>{ const S=[]; let a=-1,last=-1,ink=0; for(let i=0;i<len;i++){ if(cnt[i]>0){ if(a<0){a=i;ink=0;} else if(i-last>gap){ S.push([a,last,ink]); a=i; ink=0; } last=i; ink+=cnt[i]; } } if(a>=0) S.push([a,last,ink]); S.sort((p,q)=>q[2]-p[2]); return S[0]; };
@@ -432,7 +434,7 @@ class Note{
       return [C[0]/gw,R2[0]/gh,(C[1]+1)/gw,(R2[1]+1)/gh]; };
     const apply=(d,b,o)=>{ if(!b) return; let [x0,y0,x1,y1]=b; if(x1-x0>0.6&&(y1-y0)*n.h<14) x1=x0+(x1-x0)*0.36; const pad=0.2*Math.max((x1-x0)*62,(y1-y0)*n.h)+2.5; x0-=pad/62; x1+=pad/62; y0-=pad/n.h; y1+=pad/n.h;
       const k=Math.max(1,Math.min(1/(x1-x0),62/((y1-y0)*n.h),5.5)); const cx=(x0+x1)/2, cy=(y0+y1)/2, tx=50-k*cx*100, ty=50-k*cy*100;
-      d.style.setProperty('--zt',`translate(${tx.toFixed(2)}%,${ty.toFixed(2)}%) scale(${k.toFixed(3)})`); d.classList.add('zb'); d.style.setProperty('--sq',((n.h-62)/2/n.h*100).toFixed(3)+'%'); if(o){ o.style.setProperty('--sq',d.style.getPropertyValue('--sq')); o.style.setProperty('--zt',d.style.getPropertyValue('--zt')); o.classList.add('zb'); }
+      d.zr=[cx-0.5/k,cy-31/(k*n.h),cx+0.5/k,cy+31/(k*n.h)]; d.style.setProperty('--zt',`translate(${tx.toFixed(2)}%,${ty.toFixed(2)}%) scale(${k.toFixed(3)})`); d.classList.add('zb'); d.style.setProperty('--sq',((n.h-62)/2/n.h*100).toFixed(3)+'%'); if(o){ o.style.setProperty('--sq',d.style.getPropertyValue('--sq')); o.style.setProperty('--zt',d.style.getPropertyValue('--zt')); o.classList.add('zb'); }
       const lo=el('i','loc'); lo.style.aspectRatio=`62/${n.h}`; const bb=el('b'); bb.style.cssText=`left:${(-tx/k).toFixed(1)}%;top:${(-ty/k).toFixed(1)}%;width:${(100/k).toFixed(1)}%;height:${(100/k).toFixed(1)}%`; lo.appendChild(bb); d.appendChild(lo);
       const mg=el('i','mag'); mg.textContent='×'+(k>=3?Math.round(k):k.toFixed(1)); d.appendChild(mg); };
     for(const s of ['f','b']){ const L=this.sides[s].L; LAYERS.forEach((ly,i)=>{ if(!ZK[ly.k]||!this.has[s][ly.k]) return; const d=L[i];
@@ -695,7 +697,7 @@ const noteSlides=NOTES.map((n,i)=>{
   sec.querySelector('.holder').append(slotA,slotB);
   const hud=el('div','lhud'); hud.innerHTML='<svg></svg>'; sec.querySelector('.stage').appendChild(hud);
   const tags=LAYERS.map((ly,i)=>{ const t=el('div','tag',`<b>${String(i+1).padStart(2,'0')}</b>${ly.name}`); hud.appendChild(t);
-    t.addEventListener('pointerdown',e=>e.stopPropagation()); t.addEventListener('click',()=>{ const G=N.hy&&N.hy[N.facingFront()?'f':'b']; if(G&&G.bx[i]!==undefined){ G.big=i; return; } st.sel=st.sel===i?-1:i; }); return t; });
+    t.addEventListener('pointerdown',e=>e.stopPropagation()); const zpick=()=>{ const G=N.hy&&N.hy[N.facingFront()?'f':'b']; if(G&&G.bx[i]!==undefined){ G.big=i; return true; } }; t.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch'&&st.layers) zpick(); }); t.addEventListener('click',()=>{ if(zpick()) return; st.sel=st.sel===i?-1:i; }); return t; });
   const st={sel:-1,N,sec,stage:sec.querySelector('.stage'),layers:false,light:0,tilt:false,drag:null,base:{rx:0,ry:0},vel:0,tiltT0:0,blReady:false};
   st.N2=N2; st.slotA=slotA; st.slotB=slotB; st.capA=capA; st.capB=capB; st.pairT=0;
   st.hud=hud; st.tags=tags; st.holder=sec.querySelector('.holder'); st.svg=hud.querySelector('svg');
@@ -724,7 +726,7 @@ const noteSlides=NOTES.map((n,i)=>{
   const end=e=>{ const d=st.drag; st.drag=null;
     if(d&&e&&e.type==='pointerup'&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<5&&st.layers&&N.cur.e>st.EX*0.6) pickLayer(st,e.clientX,e.clientY); };
   st.stage.addEventListener('pointermove',e=>{ if(st.drag||!st.layers||e.pointerType==='touch') return; const sd=N.facingFront()?'f':'b', G=N.hy&&N.hy[sd]; if(!G) return;
-    for(const i of G.zs){ if(i===G.big) continue; const l=N.sides[sd].L[i]; if(l._v==='hidden') continue; const b=LP(st,l), h=b.width/2, mx=(b.left+b.right)/2, my=(b.top+b.bottom)/2; if(Math.abs(e.clientX-mx)<=h+2&&Math.abs(e.clientY-my)<=h+2){ G.big=i; break; } } });
+    const h=navHit(st,e.clientX,e.clientY); if(h>=0) G.big=h; });
   st.stage.addEventListener('pointerup',end); st.stage.addEventListener('pointercancel',end);
   st.stage.addEventListener('dblclick',()=>{ st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; st.vel=0; if(st.layers) st.setLayers(false); });
   st.stage.addEventListener('wheel',e=>{ e.preventDefault(); e.stopPropagation(); const v=clamp(N.tgt.e+e.deltaY*0.03,0,st.EX*1.25); N.tgt.e=v; const on=v>1; if(on!==st.layers){ st.layers=on; btn('layers').classList.toggle('on',on); } },{passive:false});
@@ -771,7 +773,7 @@ noteSlides.forEach((st,i)=>{
         if(pr>0.5){ const R=st.stage.getBoundingClientRect(); let t=1e9,bo=-1e9,l=1e9,r=-1e9;
           N.sides[N.facingFront()?'f':'b'].L.forEach(e=>{ if(e._v==='hidden') return; const q=LP(st,e); if(q.width<1) return; t=Math.min(t,q.top); bo=Math.max(bo,q.bottom); l=Math.min(l,q.left); r=Math.max(r,q.right); });
           const top=st.hudLv?124:96, bot=R.height-(st.hudLv?184:156);
-          const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-28))/(R.width/2));
+          const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-(N.hy?266:28)))/(R.width/2));
           st.fit=clamp((st.fit||1)*(need>0?1-Math.min(need,0.4)*0.35:(need<-0.05?1.006:1)),0.35,1); }
         st.holder.style.transform=`scale(${lerp(1,(st.spreadScale||1)*(st.fit||1),pr).toFixed(4)})`; }
       drawHud(st,now); drawThreadCard(st); drawZoomCards(st);
@@ -785,8 +787,21 @@ function drawHud(st){
   const R=st.stage.getBoundingClientRect(); const side=N.sides[N.facingFront()?'f':'b'];
   const back=!N.facingFront(); const hs=N.has[back?'b':'f']; st.tags.forEach((t,i)=>t.style.display=hs[LAYERS[i].k]?'':'none');
   const pts=side.L.map((l,i)=>{ const b0=LP(st,l,l.af[0],l.af[1]), b={left:b0.x,top:b0.y}; const lb=LP(st,l); return {i,x:b.left-R.left,y:b.top-R.top,top:lb.top-R.top,bot:lb.bottom-R.top,cx:(lb.left+lb.right)/2-R.left}; }).filter(p=>hs[LAYERS[p.i].k]);
-  { const G=N.hy&&N.hy[back?'b':'f']; if(G) for(let q=pts.length-1;q>=0;q--){ const p=pts[q]; if(G.bx[p.i]===undefined) continue; const t=st.tags[p.i], lb=LP(st,side.L[p.i]), cwd=lb.width, cy=(lb.top+lb.bottom)/2-R.top; const bg=p.i===G.big; t.classList.toggle('mini',!bg); t.style.maxWidth=Math.max(bg?70:20,cwd*0.9)+'px'; t.style.whiteSpace=bg?'nowrap':'normal'; t.style.textAlign='center'; t.style.fontSize=bg?'13px':'0px'; t.style.lineHeight='1.25'; const w=t.offsetWidth||120, hh=t.offsetHeight||24; t.style.left=(p.cx-w/2)+'px'; t.style.top=(bg?cy+cwd/2+10+hh/2:cy-cwd/2+hh/2+3)+'px'; if(!bg) t.style.left=(p.cx-cwd/2+3)+'px'; pts.splice(q,1); } }
-  if(!pts.length){ st.svg.innerHTML=''; return; }
+  st.navSvg=''; st.navRects=[];
+  { const sdk=back?'b':'f', G=N.hy&&N.hy[sdk]; if(!st.nav){ st.nav=el('div','lnav'); st.nav.appendChild(new Image()); st.hud.insertBefore(st.nav,st.hud.firstChild); }
+    st.nav.style.display=G?'':'none';
+    if(G){ const acc=getComputedStyle(st.sec).getPropertyValue('--acc'), bl=side.L[G.big], lb=LP(st,bl), u=lb.width/G.BIG, bcx=(lb.left+lb.right)/2-R.left, bcy=(lb.top+lb.bottom)/2-R.top, hb=lb.width/2;
+      const nw=62*u, nh=N.n.h*u, nx=bcx-hb-34*u-nw, ny=bcy-nh/2, im=st.nav.firstChild, src=N.sides[sdk].full.querySelector('img').src; if(im.src!==src) im.src=src;
+      st.nav.style.cssText=`left:${nx.toFixed(1)}px;top:${ny.toFixed(1)}px;width:${nw.toFixed(1)}px;height:${nh.toFixed(1)}px`;
+      const rc=i=>{ const z=side.L[i].zr; return z?[nx+clamp(z[0],0,1)*nw,ny+clamp(z[1],0,1)*nh,nx+clamp(z[2],0,1)*nw,ny+clamp(z[3],0,1)*nh]:null; };
+      G.zs.forEach(i=>{ const q=rc(i); if(!q) return; st.navRects.push({i,l:q[0]+R.left,t:q[1]+R.top,r:q[2]+R.left,b:q[3]+R.top});
+        if(i!==G.big) st.navSvg+=`<rect x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" width="${(q[2]-q[0]).toFixed(1)}" height="${(q[3]-q[1]).toFixed(1)}" fill="none" stroke="${acc}" stroke-width="1" stroke-dasharray="3 3" opacity=".75"/>`; });
+      const tq=rc(G.big); if(tq){ const a=st.navA&&st.navK===N.n.d+sdk?st.navA:tq.slice(); for(let k=0;k<4;k++) a[k]+=(tq[k]-a[k])*0.22; st.navA=a; st.navK=N.n.d+sdk;
+        const bx0=bcx-hb, by0=bcy-hb, by1=bcy+hb;
+        st.navSvg+=`<polygon points="${a[2].toFixed(1)},${a[1].toFixed(1)} ${bx0.toFixed(1)},${by0.toFixed(1)} ${bx0.toFixed(1)},${by1.toFixed(1)} ${a[2].toFixed(1)},${a[3].toFixed(1)}" fill="${acc}" opacity=".13"/><path d="M${a[2].toFixed(1)},${a[1].toFixed(1)}L${bx0.toFixed(1)},${by0.toFixed(1)}M${a[2].toFixed(1)},${a[3].toFixed(1)}L${bx0.toFixed(1)},${by1.toFixed(1)}" stroke="${acc}" stroke-width="1.2" fill="none"/><rect x="${a[0].toFixed(1)}" y="${a[1].toFixed(1)}" width="${(a[2]-a[0]).toFixed(1)}" height="${(a[3]-a[1]).toFixed(1)}" fill="${acc}" fill-opacity=".28" stroke="${acc}" stroke-width="2.5"/><rect x="${bx0.toFixed(1)}" y="${by0.toFixed(1)}" width="${(2*hb).toFixed(1)}" height="${(2*hb).toFixed(1)}" fill="none" stroke="${acc}" stroke-width="2.5"/>`; }
+      const zl=G.zs.filter(i=>hs[LAYERS[i].k]); zl.forEach((i,k)=>{ const t=st.tags[i]; t.classList.remove('mini'); t.classList.toggle('on',i===G.big); t.style.maxWidth='none'; t.style.whiteSpace='nowrap'; t.style.textAlign='left'; t.style.fontSize='12.5px'; t.style.lineHeight='1.25'; t.style.padding='5px 10px'; t.style.left=(bcx+hb+18)+'px'; t.style.top=(bcy+(k-(zl.length-1)/2)*34)+'px'; });
+      for(let q=pts.length-1;q>=0;q--) if(G.bx[pts[q].i]!==undefined) pts.splice(q,1); } }
+  if(!pts.length){ st.svg.innerHTML=st.navSvg||''; return; }
   const nt=Math.min(...pts.map(p=>p.top)), nb=Math.max(...pts.map(p=>p.bot));
   const lvx=st.hudLv?30:0; const rowT=Math.max(56+lvx,nt-34), rowB=Math.min(R.height-118-lvx,nb+34);
   const sorted=[...pts].sort((a,b)=>a.x-b.x);
@@ -806,7 +821,7 @@ function drawHud(st){
   for(const p of pts){ const t=st.tags[p.i]; const ty=p.up?rowT-(p.lv?30:0):rowB+(p.lv?30:0); t.style.left=p.lx+'px'; t.style.top=ty+'px';
     const tx=p.lx+p.w/2, ey=p.up?ty+12:ty-12;
     svg+=`<polyline points="${p.x.toFixed(1)},${p.y.toFixed(1)} ${p.x.toFixed(1)},${(p.up?Math.min(p.y,ey+14):Math.max(p.y,ey-14)).toFixed(1)} ${tx.toFixed(1)},${ey.toFixed(1)}" fill="none" stroke="${acc}" stroke-width="1" opacity=".85"/><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${acc}" stroke="#FFFFFF" stroke-width="1.5"/>`; }
-  st.svg.innerHTML=svg;
+  st.svg.innerHTML=svg+(st.navSvg||'');
 }
 // click a layer card in the spread: it steps forward and its neighbours slide aside to give it room
 function LP(st,l,fx,fy){ const N=st.N, e=N.el, w=e.offsetWidth, h=e.offsetHeight, Hd=st.holder, hw=Hd.offsetWidth, hh=Hd.offsetHeight;
@@ -818,15 +833,16 @@ function LP(st,l,fx,fy){ const N=st.N, e=N.el, w=e.offsetWidth, h=e.offsetHeight
   const one=(ax,ay)=>{ const q=T.transformPoint(new DOMPoint((ax-0.5)*w,(ay-0.5)*h,0)); return {x:ox+q.x/q.w, y:oy+q.y/q.w}; };
   if(fx!==undefined) return one(fx,fy);
   const c=[one(0,0),one(1,0),one(0,1),one(1,1)], xs=c.map(q=>q.x), ys=c.map(q=>q.y), r={left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)}; r.width=r.right-r.left; r.height=r.bottom-r.top; return r; }
+function navHit(st,x,y){ let b=-1, ba=1e12; for(const q of (st.navRects||[])){ if(x>=q.l-3&&x<=q.r+3&&y>=q.t-3&&y<=q.b+3){ const a=(q.r-q.l)*(q.b-q.t); if(a<ba){ ba=a; b=q.i; } } } return b; }
 function pickLayer(st,cx,cy){
   const side=st.N.sides[st.N.facingFront()?'f':'b']; let best=-1, bd=1e9;
   side.L.forEach((l,i)=>{ const b=LP(st,l); const c=(b.left+b.right)/2; const d=Math.abs(cx-c); const bm=(b.top+b.bottom)/2, bh=l.isBox?b.width/2:(b.bottom-b.top)/2; if(l._v!=='hidden'&&cx>=b.left-4&&cx<=b.right+4&&(cy===undefined||(cy>=bm-bh-4&&cy<=bm+bh+4))&&(d<bd||l.isBox)){bd=l.isBox?-1:d;best=i;} });
-  { const G=st.N.hy&&st.N.hy[st.N.facingFront()?'f':'b']; if(best>=0&&G&&G.bx[best]!==undefined){ G.big=best; st.sel=-1; return; } }
+  { const G=st.N.hy&&st.N.hy[st.N.facingFront()?'f':'b']; if(G){ const h=navHit(st,cx,cy); if(h>=0){ G.big=h; st.sel=-1; return; } if(best>=0&&G.bx[best]!==undefined) return; } }
   st.sel = (best===st.sel)? -1 : best;
 }
 function updatePick(st){
   const N=st.N, sel=st.layers?st.sel:-1, push=16;
-  { const sd=N.facingFront()?'f':'b', G=N.hy&&N.hy[sd]; if(G) G.zs.forEach(i=>{ const t=G.tg(i); G.cx[i]+=(t[0]-G.cx[i])*0.2; G.cy[i]+=(t[1]-G.cy[i])*0.2; G.cs[i]+=(t[2]-G.cs[i])*0.2; const l=N.sides[sd].L[i]; l.style.setProperty('--ks',(G.cs[i]/62).toFixed(3)); l.classList.toggle('thm',i!==G.big); }); }
+  { const sd=N.facingFront()?'f':'b', G=N.hy&&N.hy[sd]; if(G) G.zs.forEach(i=>{ const t=G.tg(i); G.cx[i]+=(t[0]-G.cx[i])*0.2; G.cy[i]+=(t[1]-G.cy[i])*0.2; G.cs[i]+=(t[2]-G.cs[i])*0.2; const l=N.sides[sd].L[i]; l.style.setProperty('--ks',(G.cs[i]/62).toFixed(3)); l.classList.toggle('zoff',i!==G.big); if(LAYERS[i].k==='thread'&&N.sides[sd].ov) N.sides[sd].ov.classList.toggle('zoff',i!==G.big); }); }
   // the picked layer slides up out of the stack; the others part around it and fade back
   for(let i=0;i<NL;i++){ const bxs=N.hy&&N.hy[N.facingFront()?'f':'b'].bx, isB=q=>!!bxs&&bxs[q]!==undefined; const tz= (sel<0||isB(sel)||isB(i))?0 : i<sel?-push : i>sel?push : 0; const tx= (i===sel&&!isB(i))?-6:0; const ty= (i===sel&&!isB(i))?-22:0;
     N.xo[i]+= (tx-N.xo[i])*0.14; N.zo[i]+= (tz-N.zo[i])*0.14; N.yo[i]+= (ty-N.yo[i])*0.14; }
@@ -900,7 +916,7 @@ function drawWmCard(st,now){
   if(px>70) tag('In hand',8,'left'); if(W-px>70) tag('To the sun',W-8,'right');
 }
 function layoutNote(st){ const r=st.stage.getBoundingClientRect(); st.pairGap=Math.max(28,r.width*0.05); const ppmm=Math.min((r.height*0.66)/145,(r.width*0.88-st.pairGap)/(2*62)); st.N.size(ppmm); st.N2.size(ppmm);
-  st.EX=11; st.spreadScale=0.8; if(st.layers) st.N.tgt.e=st.EX; }
+  st.EX=11; st.spreadScale=1.3; if(st.layers) st.N.tgt.e=st.EX; }
 
 // thread tiles for the Anima on the home and system rows
 Promise.all(NOTES.flatMap(n=>[0,1,2,3].map(i=>ready(n.d+'a_'+i)))).then(()=>{ [...rowNotes,...sysNotes].forEach(N=>N.lastT=null); });
