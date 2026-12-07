@@ -1168,7 +1168,7 @@ const ST=[
  {n:'20',dark:'#0c5739',field:'#9abca7',paper:'#dfe7d9',shape:'#659c6c',point:'#f7a8bb',sides:4, body:'LUNGS',  nature:'TREE',      k:'chest4',vis:[0.17,0.85],eng:'chest4',ink:'#126b47'},
  {n:'50',dark:'#20165e',field:'#a79ebe',paper:'#e1dcde',shape:'#8b80bd',point:'#f4c352',sides:5, body:'NEURON', nature:'DANDELION', k:'think3',vis:[0.12,0.82],eng:'think3',ink:'#483a9a'},
  {n:'100',dark:'#0e263a',field:'#97a1c0',paper:'#e8eaf0',shape:'#374061',point:'#aede65',sides:6,body:'NERVES', nature:'ROOTS',     k:'back6',vis:[0.15,0.9],eng:'back6',ink:'#162455'}];
-const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=2.5, SM=4.6;   // SM: the same-shape scene between the hands and the statues
+const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=2.5, SM=1.1;   // SM: the same-shape scene between the hands and the statues
 // same shape, every scale: the body engraving and the plant engraving from each note, with their real sizes (approximate)
 const SAME=[{d:5,a:'EYE',as:'24 mm',n:'LOTUS LEAF',ns:'60 cm'},{d:10,a:'HAND',as:'19 cm',n:'MUSHROOM',ns:'10 cm'},{d:20,a:'LUNGS',as:'30 cm',n:'TREE',ns:'15 m'},
   {d:50,a:'NEURON',as:'0.1 mm',n:'DANDELION',ns:'4 cm'},{d:100,a:'NERVES',as:'1.7 m',n:'ROOTS',ns:'30 m'}];   // LEAD: the opening line before the hands
@@ -1251,7 +1251,7 @@ function hands(t,p,offA,fadeA){
   // what makes us strange, and what money is to us: one paragraph, in at once, held until the scene scrolls on
   const pin=ss(0.36,0.5,p);
   if(pin>0){const fs=narrow?Math.max(15,W*0.04):Math.max(14,Math.min(19,W*0.013,H*0.025)), lh=fs*1.55, mw=narrow?W*0.8:Math.min(W*0.36,fs*27);
-    const txt='Money is something we made, like cities and clocks. It is easy to feel that we live in a world of our own. But the hands that pass a banknote were shaped by nature, long before we made anything.';
+    const txt='Leaves, branches and roots all grow by a few simple patterns. Look closely at any plant and you will see them repeat, from a single blade of grass to a whole forest.';
     cx.font=`500 ${fs}px "Inter", sans-serif`;const L=[];let ln='';
     txt.split(' ').forEach(w=>{const tt=ln?ln+' '+w:w;if(cx.measureText(tt).width>mw&&ln){L.push(ln);ln=w}else ln=tt});L.push(ln);
     const y0=narrow?H*0.27:H*0.20+ms*1.05;
@@ -1262,11 +1262,11 @@ function hands(t,p,offA,fadeA){
 
 let ATL=null;load(window.__SSI_IMG.atlas).then(i=>{ATL=i});
 const ATB=[{b:[0.2351,0.2294,0.0308,0.0285],sd:-1,ry:0.255},{b:[0.0,0.28,0.108,0.162],sd:-1,ry:0.525},{b:[0.1945,0.3845,0.1945,0.2184],sd:-1,ry:0.795},{b:[0.7351,0.0332,0.0791,0.0736],sd:1,ry:0.33},{b:[0.6422,0.182,0.2576,0.3718],sd:1,ry:0.70}];
-function sameShape(q){
+function sameShape(q,fa=1){
   if(narrow||!ATL||!ATL.naturalWidth) return sameShapeOld(q);
   const fh=H*0.72, fw=fh*ATL.naturalWidth/ATL.naturalHeight, fx=W/2-fw/2, fy=H*0.555-fh/2;
   const ain=ss(0,0.05,q), ink='#2A2724';
-  cx.save();cx.globalAlpha=ain;cx.globalCompositeOperation='multiply';cx.drawImage(ATL,fx,fy,fw,fh);cx.restore();
+  cx.save();cx.globalAlpha=fa;cx.globalCompositeOperation='multiply';cx.drawImage(ATL,fx,fy,fw,fh);cx.restore();return; // stage 2 shows the figure only; the pairs are introduced with each note
   const pw=Math.min(W*0.088,H*0.148), ph=pw*1.15, pg=pw*0.34, fs=Math.max(10,Math.min(13,W*0.009));
   const off=fw*0.5+W*0.03+pw+pg/2, T0=0.07, DT=0.168;
   SAME.forEach((p,i)=>{ const B=ATB[i], u=clamp((q-(T0+i*DT))/DT); if(u<=0) return;
@@ -1398,7 +1398,7 @@ function statues(c){
       const sx0=side>0?(r-ov)-sw*near:-(r-ov)-sw*near;
       const nc=-side*(r*1.08+W*0.07+pw/2);
       const left=side>0?nc-pw/2:sx0+sw*far, right=side>0?sx0+sw*far:nc+pw/2, off=W/2-(left+right)/2;
-      scx=off;sx=sx0+off;nx=nc-pw/2+off;ny=scy-nh/2}
+      scx=off;sx=sx0+off;nx=nc-pw/2+off;ny=scy-nh/2-nh*0.24}
     const t=ss(0.06,HOLD*0.9,l);
     const d=ss(-0.75,-0.1,l), f=ss(-0.4,0.15,l), rot=(1-f)*-0.4;
     if(d>0){cx.save();
@@ -1419,6 +1419,16 @@ function statues(c){
       cx.textAlign='center';cx.fillStyle=s.dark;cx.font=`700 ${ns}px "Inter Tight", sans-serif`;spaced(s.n,tx,ty,-ns*0.03);
       cx.font=`600 ${lf}px "Inter", sans-serif`;spaced(s.body,tx,ty+lf*2.0,lf*0.12);cx.save();cx.globalAlpha*=0.7;cx.font=`500 ${lf*0.9}px "Inter", sans-serif`;cx.fillText('×',tx,ty+lf*3.25);cx.restore();spaced(s.nature,tx,ty+lf*4.6,lf*0.12);
       cx.globalAlpha=1}
+    // the pair this note is built on: the body part and the plant, as engraved on the note, with their names and real sizes
+    if(nx!==null){const P=SAME[i], pa=ss(0.06,0.3,l)*(1-ss(HOLD+0.2,HOLD+0.4,l));
+      if(pa>0&&P.f&&P.b){const ph=nh*0.27, pw2=ph*0.9, gx=pw2*0.72, mx=nx+(nw*2+ng)/2, py=ny+nh+nh*0.1+ph/2, pf=Math.max(10,Math.min(13,W*0.009));
+        cx.save();cx.textAlign='center';
+        [[P.f,P.a,P.as,-1],[P.b,P.n,P.ns,1]].forEach(([o,nm,sz,sd2],j)=>{const a2=clamp(pa*1.5-j*0.5);if(a2<=0)return;const k2=Math.min(pw2/o.w,ph/o.h), w=o.w*k2, h=o.h*k2, x=mx+sd2*(gx+pw2)/2;
+          cx.globalAlpha=a2;cx.drawImage(o.I,o.x,o.y,o.w,o.h,x-w/2,py-h/2,w,h);
+          if(j===0){cx.strokeStyle=s.point;cx.lineWidth=1.6;cx.strokeRect(x-pw2*0.56,py-ph*0.55,pw2*1.12,ph*1.1)}
+          cx.fillStyle=ink;cx.globalAlpha=a2*0.9;cx.font=`600 ${pf}px "Inter", sans-serif`;spaced(nm,x,py+ph*0.55+pf*1.7,pf*0.08);
+          cx.globalAlpha=a2*0.6;cx.font=`500 ${pf}px "Inter", sans-serif`;cx.fillText(sz,x,py+ph*0.55+pf*3.15)});
+        cx.globalAlpha=pa*0.6;cx.fillStyle=ink;cx.font=`500 ${pf*1.5}px "Inter", sans-serif`;cx.fillText('×',mx,py+pf*0.5);cx.restore()}}
     // last of the three beats (shape and statue, then the growth, then this): the note itself, front first and back after
     if(nx!==null){const nA=ss(HOLD*0.68,HOLD*0.92,l);if(nA>0){
       ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const na_=Math.max(0,Math.min(1,nA*1.6-j*0.6));if(na_<=0)return;const e_=1-(1-na_)*(1-na_), x=nx+j*(nw+ng), y=ny+(1-e_)*H*0.05;
@@ -1442,15 +1452,15 @@ function frame(t){
   cx.fillStyle='#F2F0EB';cx.fillRect(0,0,W,H);
   if(ready){
     const c0=cur, offA=Math.max(0,c0-A*H), off=Math.max(0,offA-LEAD*H);
-    if(offA<(LEAD+0.45)*H){hands(t,Math.max(clamp(c0/(A*H)),RMo?0.34:0.34*ss(0,1,(t-(openT||t))/2600)),offA,1-ss((LEAD-0.1)*H,(LEAD+0.4)*H,offA))}
-    if(offA>H*0.45&&offA<(LEAD+0.45)*H){ // the turn: after the money scene has scrolled away, before the atlas
-      const hs=Math.max(16,Math.min(26,W*0.018)), a=1-ss((LEAD-0.1)*H,(LEAD+0.4)*H,offA), pin=RMo?1:ss(H*1.05,H*1.5,offA), y=H*0.47-(offA-(0.5+LEAD*0.5)*H)*0.12;
+    if(offA<(LEAD+1+SM+0.6)*H){hands(t,Math.max(clamp(c0/(A*H)),RMo?0.34:0.34*ss(0,1,(t-(openT||t))/2600)),offA,1-ss((LEAD+1+SM)*H,(LEAD+1+SM+0.5)*H,offA))}
+    if(offA>H*0.45&&offA<(LEAD+1+SM+0.5)*H){ // the turn: after the money scene has scrolled away, before the atlas
+      const hs=Math.max(16,Math.min(26,W*0.018)), a=narrow?1-ss((LEAD-0.1)*H,(LEAD+0.4)*H,offA):1-ss((LEAD+1+SM)*H,(LEAD+1+SM+0.4)*H,offA), pin=RMo?1:ss(H*1.05,H*1.5,offA), y=narrow?H*0.47-(offA-(0.5+LEAD*0.5)*H)*0.12:lerp(H*0.47-(Math.min(offA,(LEAD+0.1)*H)-(0.5+LEAD*0.5)*H)*0.12,H*0.085,ss((LEAD+0.1)*H,(LEAD+0.85)*H,offA));
       cx.fillStyle='#2A2724';cx.textAlign='center';cx.font=`600 ${hs}px "Inter Tight", sans-serif`;cx.globalAlpha=a;
       letters('WE CAME FROM NATURE,',W/2,y,hs*0.08,pin,0,hs*0.6,0.6);
       letters('AND WE SHOULD NOT FORGET IT.',W/2,y+hs*1.6,hs*0.08,pin,0,hs*0.6,0.6);cx.globalAlpha=1}
     
     const so=off-H;                                  // same-shape scene: enters from below, holds SM screens, leaves upward
-    if(so>-H&&so<(SM+1)*H){const y=so<0?-so:so>SM*H?-(so-SM*H):0;cx.save();cx.translate(0,y);sameShape(clamp(so/(SM*H)));cx.restore()}
+    if(so>-H&&so<(SM+1)*H){const y=so<0?(narrow?-so:0):so>SM*H?-(so-SM*H):0;cx.save();cx.translate(0,y);sameShape(clamp(so/(SM*H)),ss(-0.6*H,-0.05*H,so));cx.restore()}
     if(off>(1+SM)*H)statues(off-(2+SM)*H);
   }
   // after the last line, the series is revealed underneath
