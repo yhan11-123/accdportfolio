@@ -1250,7 +1250,7 @@ function hands(t,p){
   // what makes us strange, and what money is to us: one paragraph, in at once, held until the scene scrolls on
   const pin=ss(0.36,0.5,p);
   if(pin>0){const fs=narrow?Math.max(15,W*0.04):Math.max(16,Math.min(23,W*0.0155)), lh=fs*1.55, mw=narrow?W*0.8:Math.min(W*0.38,fs*25);
-    const txt='Humans are strange and wonderful. We believe in things we cannot see, make promises to one another, and build entire lives on that trust. Money is one of those promises. It only works because we all believe in it.';
+    const txt='Money is an idea we invented. A banknote is only paper; it is worth something because we all agree to believe it is. It may be the most human thing we have ever made.';
     cx.font=`500 ${fs}px "Inter", sans-serif`;const L=[];let ln='';
     txt.split(' ').forEach(w=>{const tt=ln?ln+' '+w:w;if(cx.measureText(tt).width>mw&&ln){L.push(ln);ln=w}else ln=tt});L.push(ln);
     const y0=Math.min(H*0.40+IH*0.34, H-lh*(L.length+1.2));
@@ -1444,8 +1444,8 @@ function frame(t){
     if(offA>H*0.45&&offA<(LEAD+0.45)*H){ // the turn: after the money scene has scrolled away, before the atlas
       const hs=Math.max(16,Math.min(26,W*0.018)), a=1-ss((LEAD-0.1)*H,(LEAD+0.4)*H,offA), pin=RMo?1:ss(H*0.5,H*0.95,offA), y=H*0.47-(offA-(0.5+LEAD*0.5)*H)*0.12;
       cx.fillStyle='#2A2724';cx.textAlign='center';cx.font=`600 ${hs}px "Inter Tight", sans-serif`;cx.globalAlpha=a;
-      letters('HUMANS ARE NOT APART FROM NATURE;',W/2,y,hs*0.08,pin,0,hs*0.6,0.6);
-      letters('WE ARE PART OF IT.',W/2,y+hs*1.6,hs*0.08,pin,0,hs*0.6,0.6);cx.globalAlpha=1}
+      letters('WE RUN THE WORLD BY RULES OF OUR OWN,',W/2,y,hs*0.08,pin,0,hs*0.6,0.6);
+      letters('BUT WE ARE STILL PART OF NATURE.',W/2,y+hs*1.6,hs*0.08,pin,0,hs*0.6,0.6);cx.globalAlpha=1}
     if(offA<H){cx.save();cx.translate(0,-offA);hands(t,Math.max(clamp(c0/(A*H)),RMo?0.34:0.34*ss(0,1,(t-(openT||t))/2600)));cx.restore()}
     const so=off-H;                                  // same-shape scene: enters from below, holds SM screens, leaves upward
     if(so>-H&&so<(SM+1)*H){const y=so<0?-so:so>SM*H?-(so-SM*H):0;cx.save();cx.translate(0,y);sameShape(clamp(so/(SM*H)));cx.restore()}
