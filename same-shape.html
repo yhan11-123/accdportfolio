@@ -1269,9 +1269,8 @@ function sameShape(q,fa=1){
   cx.save();cx.globalAlpha=fa;cx.globalCompositeOperation='multiply';cx.drawImage(ATL,fx,fy,fw,fh);cx.restore();
   { const hs=Math.max(16,Math.min(26,W*0.018)), cy0=H*0.085, cap=(l1,l2,a)=>{ if(a<=0.003) return; cx.save(); cx.globalAlpha=a*fa; cx.fillStyle='#2A2724'; cx.textAlign='center'; cx.font=`600 ${hs}px "Inter Tight", sans-serif`; letters(l1,W/2,cy0,hs*0.08,1,0,hs*0.6,0.6); letters(l2,W/2,cy0+hs*1.6,hs*0.08,1,0,hs*0.6,0.6); cx.restore() };
     cap('THE PATTERNS THAT SHAPE A PLANT','ALSO SHAPED OUR BODY.', ss(0.13,0.2,q)*(1-ss(0.36,0.42,q)));
-    cap('THEY OPEN, FAN OUT, BRANCH,','SCATTER AND SPREAD.', ss(0.42,0.48,q)*(1-ss(0.72,0.78,q)));
-    cap('FIVE NOTES, FROM 5 TO 100,','EACH FOLLOW ONE OF THEM.', ss(0.78,0.84,q));
-    ATB.forEach((B,i)=>{ const u=ss(0.45+i*0.05,0.5+i*0.05,q); if(u<=0) return; const bx=fx+B.b[0]*fw, by=fy+B.b[1]*fh, bw=B.b[2]*fw, bh=B.b[3]*fh;
+    cap('THEY OPEN, FAN OUT, BRANCH,','SCATTER AND SPREAD.', ss(0.48,0.56,q));
+    ATB.forEach((B,i)=>{ return; const bx=fx+B.b[0]*fw, by=fy+B.b[1]*fh, bw=B.b[2]*fw, bh=B.b[3]*fh;
       cx.save(); cx.strokeStyle=ST[i].point; cx.lineWidth=2.5; cx.lineJoin='miter'; cx.globalAlpha=fa; tracePart([[bx,by],[bx+bw,by],[bx+bw,by+bh],[bx,by+bh],[bx,by]],u); cx.stroke(); cx.restore() }); }
   return;
   const pw=Math.min(W*0.088,H*0.148), ph=pw*1.15, pg=pw*0.34, fs=Math.max(10,Math.min(13,W*0.009));
@@ -1427,7 +1426,7 @@ function statues(c){
       cx.font=`600 ${lf}px "Inter", sans-serif`;spaced(s.body,tx,ty+lf*2.0,lf*0.12);cx.save();cx.globalAlpha*=0.7;cx.font=`500 ${lf*0.9}px "Inter", sans-serif`;cx.fillText('×',tx,ty+lf*3.25);cx.restore();spaced(s.nature,tx,ty+lf*4.6,lf*0.12);
       cx.globalAlpha=1}
     // last of the three beats (shape and statue, then the growth, then this): the note itself, front first and back after
-    if(nx!==null){const nA=ss(HOLD*0.68,HOLD*0.92,l);if(nA>0){
+    if(nx!==null){const nA=ss(-0.35,0.08,l);if(nA>0){
       ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const na_=Math.max(0,Math.min(1,nA*1.6-j*0.6));if(na_<=0)return;const e_=1-(1-na_)*(1-na_), x=nx+j*(nw+ng), y=ny+(1-e_)*H*0.05;
         cx.save();cx.globalAlpha=e_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.shadowColor='transparent';if(sd==='f'){const A_=noteImg(s.n+'f_arc3');if(A_&&A_.naturalWidth)cx.drawImage(A_,x,y,nw,nh)}cx.restore()})}}
     if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=ss(0.12,HOLD*0.66,l);if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
@@ -1449,7 +1448,7 @@ function frame(t){
   cx.fillStyle='#F2F0EB';cx.fillRect(0,0,W,H);
   if(ready){
     const c0=cur, offA=Math.max(0,c0-A*H), off=Math.max(0,offA-LEAD*H);
-    if(offA<(LEAD+1+SM+0.6)*H){hands(t,Math.max(clamp(c0/(A*H)),RMo?0.34:0.34*ss(0,1,(t-(openT||t))/2600)),offA,1-ss((LEAD+1+SM)*H,(LEAD+1+SM+0.5)*H,offA))}
+    if(offA<(LEAD+1+SM+0.6)*H){hands(t,Math.max(clamp(c0/(A*H)),RMo?0.34:0.34*ss(0,1,(t-(openT||t))/2600)),offA,1-ss((LEAD+0.25)*H,(LEAD+0.9)*H,offA))}
     if(offA>H*0.45&&offA<(LEAD+1+SM+0.5)*H){ // the turn: after the money scene has scrolled away, before the atlas
       const hs=Math.max(16,Math.min(26,W*0.018)), a=narrow?1-ss((LEAD-0.1)*H,(LEAD+0.4)*H,offA):1-ss((LEAD+1+SM*0.07)*H,(LEAD+1+SM*0.12)*H,offA), pin=RMo?1:ss(H*1.05,H*1.5,offA), y=narrow?H*0.47-(offA-(0.5+LEAD*0.5)*H)*0.12:lerp(H*0.47-(Math.min(offA,(LEAD+0.1)*H)-(0.5+LEAD*0.5)*H)*0.12,H*0.085,ss((LEAD+0.1)*H,(LEAD+0.85)*H,offA));
       cx.fillStyle='#2A2724';cx.textAlign='center';cx.font=`600 ${hs}px "Inter Tight", sans-serif`;cx.globalAlpha=a;
