@@ -1237,16 +1237,14 @@ function hands(t,p){
   const IW=narrow?W*1.9:Math.min(W*1.02,H*1.75), k=IW/1536, IH=864*k;
   const gx=771*k, gy=418*k;                       // the gap between the fingertips, in image px
   const ox=W/2-gx, oy=H*0.40-gy;
-  const come=ss(0.0,0.16,p), word=ss(0.18,0.32,p);
+  const come=ss(0.0,0.16,p), word=ss(0.02,0.22,p);
   const sep=(1-come)*W*0.55 + W*(narrow?0.02:0.03) + word*W*(narrow?0.09:0.075);
   const bob=Math.sin(t*0.0011)*1.5;
   cx.globalAlpha=ss(0.0,0.1,p);
-  cx.drawImage(im.hand_l,ox-sep,oy+bob,IW,IH);
-  cx.drawImage(im.hand_r,ox+sep,oy-bob,IW,IH);
   cx.globalAlpha=1;cx.fillStyle='#1F1D1A';cx.textAlign='center';
   // MONEY, letter by letter, in the space between the hands
-  const ms=narrow?Math.max(18,W*0.06):Math.max(22,Math.min(54,W*0.034));
-  if(word>0){cx.font=`700 ${ms}px "Inter Tight", sans-serif`;letters('MONEY',W/2,H*0.40+ms*0.36,ms*0.22,word,0,ms*0.4,0.6)}
+  const ms=narrow?Math.max(30,W*0.1):Math.max(44,Math.min(104,W*0.066));
+  if(word>0){cx.font=`700 ${ms}px "Inter Tight", sans-serif`;letters('INNER NATURE',W/2,H*0.40+ms*0.36,ms*0.06,word,0,ms*0.4,0.6)}
   // what makes us strange, and what money is to us: one paragraph, in at once, held until the scene scrolls on
   const pin=ss(0.36,0.5,p);
   if(pin>0){const fs=narrow?Math.max(15,W*0.04):Math.max(16,Math.min(23,W*0.0155)), lh=fs*1.55, mw=narrow?W*0.8:Math.min(W*0.38,fs*25);
