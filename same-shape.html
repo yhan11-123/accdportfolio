@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta content="initial-scale=1.0,width=device-width" name="viewport">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-<title>Same Shape, Every Scale — Younhee Han (work in progress)</title>
+<title>Inner Nature — Younhee Han (work in progress)</title>
 <script>
 /* Password gate, part 1: decide before anything paints, so the deck never flashes. */
 try{ if(sessionStorage.getItem('ss-unlocked')!=='1') document.documentElement.classList.add('pw-locked'); }
@@ -293,8 +293,8 @@ p{margin:0;line-height:1.55}
     <div class="top">
       <div>
         <div class="eyebrow">Oberthur Fiduciaire × ArtCenter · Banknote studio 2026</div>
-        <h1>Same Shape,<br>Every Scale</h1>
-        <p class="lede">Five notes. Each pairs a structure inside the human body with a plant that grew into the same shape. Hover a note to turn it over, click to see its security features.</p>
+        <h1>Inner<br>Nature</h1>
+        <p class="lede">Five denominations, five patterns the body shares with nature. Hover a note to turn it over, click to see its security features.</p>
       </div>
     </div>
     <div class="row-stage persp" id="rowStage"><div class="row" id="row"></div></div>
@@ -959,7 +959,7 @@ const STORY_A={chapters:[{k:'p',label:'Prologue'}], steps:[
   {c:'p', v:'ai_market', cap:AI, t:'Out of that trust we build markets, streets and cities. It is one of the most <em>remarkable</em> things humans do.'},
   {c:'p', v:'h100', cap:credit(100,'h'), t:'Seen from space, our trade lights up whole continents as one connected network.'},
   {c:'p', v:'n100', cap:credit(100,'n'), t:'But we did not invent the network. Long before money, life was already exchanging, connecting and sharing.'},
-  {c:'p', v:{notes:[5,10,20,50,100]}, cap:'Same Shape, Every Scale · five notes', t:'Five notes follow one shape at every scale: from what we are, to what grows, to what we build.', big:'Same Shape, Every Scale'}]};
+  {c:'p', v:{notes:[5,10,20,50,100]}, cap:'Inner Nature · five notes', t:'Five notes follow one shape at every scale: from what we are, to what grows, to what we build.', big:'Inner Nature'}]};
 const NT={5:'Eye × Lotus leaf',10:'Hand × Mushroom',20:'Lungs × Tree',50:'Neuron × Dandelion',100:'Nervous system × Roots'};
 const STORY_B={chapters:[...NOTES.map(n=>({k:n.d,label:String(n.d)})),{k:'e',label:'Epilogue'}], steps:[
   {c:5, v:'ai_eye', cap:AI, t:'It starts with a look. Before we choose, trade or trust anyone, we <em>see</em>.'},
@@ -999,7 +999,7 @@ const STORY_B={chapters:[...NOTES.map(n=>({k:n.d,label:String(n.d)})),{k:'e',lab
 
   {c:'e', v:'ai_market', cap:AI, t:'Our economy is one of the most interesting things we have ever made. It runs on eyes, hands, breath and ideas.'},
   {c:'e', v:'n100', cap:credit(100,'n'), t:'And it was never separate from nature. It grew in the same shapes.'},
-  {c:'e', v:{notes:[5,10,20,50,100]}, cap:'Same Shape, Every Scale', t:'Each time one of these notes changes hands, it can remind us of what we forgot: <em>we come from here</em>, and we still belong to it.'}]};
+  {c:'e', v:{notes:[5,10,20,50,100]}, cap:'Inner Nature', t:'Each time one of these notes changes hands, it can remind us of what we forgot: <em>we come from here</em>, and we still belong to it.'}]};
 
 // shape diagrams: each value owns one shape, and the shapes connect more as the value grows
 function poly(x,cx,cy,r,n,rot){ x.beginPath(); if(!n){ x.arc(cx,cy,r,0,Math.PI*2); return; }
@@ -1071,7 +1071,7 @@ function makeStory(root, S, slideIdx){
 // Close: the last lines over all five pairs, then the photo credits
 { const sec=el('section','slide s-close'); sec.dataset.name='Close';
   const credit=p=>`<a href="${p.u}" target="_blank" rel="noopener">${p.t}</a>, ${p.c} (${p.l})`;
-  sec.innerHTML=`<div class="say" id="closeSay"><div class="eyebrow">Same Shape, Every Scale</div>
+  sec.innerHTML=`<div class="say" id="closeSay"><div class="eyebrow">Inner Nature</div>
     <p>From the eye to the roots, every note carries the same message. We are not set apart from nature; we grew from it, and we follow its rules.</p>
     <p class="soft">Each time one of these notes changes hands, it carries its value, and a quiet reminder that our world and the natural world have always been one.</p>
     <p>Thank you.</p></div>
@@ -1293,7 +1293,7 @@ function sameShape(q){
     const lb=ss(0.78,0.94,u); if(lb>0){ cx.globalAlpha=lb*0.9; cx.font=`600 ${fs}px "Inter", sans-serif`; spaced(p.n,cB,ly,fs*0.08); cx.globalAlpha=lb*0.6; cx.font=`500 ${fs}px "Inter", sans-serif`; cx.fillText(p.ns,cB,ly+fs*1.45); }
     cx.restore(); });
   const tin=ss(T0+5*DT,T0+5*DT+0.06,q);
-  if(tin>0){ const ts=Math.max(18,Math.min(30,W*0.021)); cx.fillStyle='#1F1D1A'; cx.textAlign='center'; cx.font=`700 ${ts}px "Inter Tight", sans-serif`; letters('SAME SHAPE, EVERY SCALE',W/2,H*0.125,ts*0.06,tin,0,ts*0.4,0.6); }
+  if(tin>0){ const ts=Math.max(18,Math.min(30,W*0.021)); cx.fillStyle='#1F1D1A'; cx.textAlign='center'; cx.font=`700 ${ts}px "Inter Tight", sans-serif`; letters('INNER NATURE',W/2,H*0.125,ts*0.06,tin,0,ts*0.4,0.6); }
 }
 function sameShapeOld(q){
   const n=SAME.length, cw=narrow?W*0.17:Math.min(W*0.13,H*0.24), gap=narrow?W*0.02:cw*0.32, tot=n*cw+(n-1)*gap, x0=(W-tot)/2;
@@ -1313,7 +1313,7 @@ function sameShapeOld(q){
     cx.globalAlpha=1; });
   const tin=ss(0.55,0.75,q);
   if(tin>0){const ts=narrow?Math.max(20,W*0.06):Math.max(26,Math.min(56,W*0.038));cx.fillStyle='#1F1D1A';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;
-    letters('SAME SHAPE,',W/2,H*0.47-cw*0.95-ts*1.25,ts*0.04,tin,0,ts*0.4,0.6);letters('EVERY SCALE',W/2,H*0.47-cw*0.95-ts*0.15,ts*0.04,tin,0,ts*0.4,0.6)}
+    letters('INNER',W/2,H*0.47-cw*0.95-ts*1.25,ts*0.04,tin,0,ts*0.4,0.6);letters('NATURE',W/2,H*0.47-cw*0.95-ts*0.15,ts*0.04,tin,0,ts*0.4,0.6)}
 }
 
 // ---- intaglio statues: form-following engraved lines drawn stroke by stroke, then the plant grows in the same line language
@@ -1429,7 +1429,7 @@ function statues(c){
     const gt=ss(0.02,1,t);if(gt>0){grow(s,gt);cx.drawImage(s.out,sx,sy,sw,sh)}
   });
   const ey=H*(TOP+(ST.length-1)*GAP+HOLD+1.5)-c;
-  if(ey<H+60){const ts=Math.max(18,Math.min(34,W*0.026));cx.fillStyle=ink;cx.textAlign='center';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;spaced('SAME SHAPE, EVERY SCALE.',W/2,ey,ts*0.12)}
+  if(ey<H+60){const ts=Math.max(18,Math.min(34,W*0.026));cx.fillStyle=ink;cx.textAlign='center';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;spaced('INNER NATURE.',W/2,ey,ts*0.12)}
 }
 
 let cur=0,raf=0,on=false;
@@ -1529,7 +1529,7 @@ html.pw-locked .pw-gate{position:fixed;inset:var(--pf-bar) 0 0 0;z-index:9998;di
 </style>
 <div class="pw-gate" id="pwGate">
   <form class="pw-form" id="pwForm" novalidate>
-    <h1 class="pw-title">Same Shape, Every Scale</h1>
+    <h1 class="pw-title">Inner Nature</h1>
     <p class="pw-note">This project is still in progress, so it is password protected.</p>
     <label class="pw-label" for="pwInput">Password</label>
     <div class="pw-row">
