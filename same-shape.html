@@ -1504,7 +1504,7 @@ function go(dir){const S=stops(),p=anim?anim.to:box.scrollTop;let to=null;
   if(anim&&Math.sign(anim.to-anim.from)===dir){anim={from:box.scrollTop,to:anim.to,t0:performance.now(),dur:Math.min(420,anim.dur)};return}
   if(to===null)return;
   const from=box.scrollTop,d=Math.abs(to-from)/H;
-  anim={from,to,t0:performance.now(),dur:RMo?0:dir>0?(d>1.6?3400:1100):900}}
+  anim={from,to,t0:performance.now(),dur:RMo?0:dir>0?(d>1.6?1500:1000):900}}
 const maxS=()=>Math.max(1,box.scrollHeight-box.clientHeight);
 function frame(t){
   raf=0;if(!on)return;if(!openT)openT=t;
