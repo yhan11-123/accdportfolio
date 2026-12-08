@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#F3F1EC">
+<title>Inner Nature · in your hand</title>
+<meta name="claude:search" content="A phone viewer for five portrait banknotes from the Inner Nature series. Pick a note, tilt the phone to watch the security thread, colour-shifting outline and foil change, then hold the phone up to see the note as if against the light, with watermark and see-through print.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--paper:#F3F1EC;--ink:#1B1E27;--lit:0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#glow{position:fixed;inset:0;pointer-events:none;opacity:var(--lit);
+  background:radial-gradient(120% 70% at 50% 42%,#fff 0%,#fff 38%,#F4F4F2 70%,#E6E5E1 100%)}
+.top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 18px) 22px 0;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.ttl{font:600 13px/1 'Inter Tight',sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.ib{width:40px;height:40px;border:0;background:none;padding:8px;color:inherit;display:grid;place-items:center}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* pick */
+#pick{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .5s}
+#pick .row{display:flex;align-items:flex-end;gap:10px;margin-top:-10px}
+#pick .pn{display:flex;flex-direction:column;align-items:center;gap:12px;border:0;background:none;padding:0;color:inherit}
+#pick .pn img{display:block;width:calc((100vw - 84px)/5);max-width:96px;height:auto;border-radius:2px;box-shadow:0 1px 2px rgba(20,20,30,.12),0 8px 18px rgba(20,20,30,.10);transition:transform .35s}
+#pick .pn:active img{transform:translateY(-6px)}
+#pick .pn b{font:600 13px/1 'Inter Tight',sans-serif}
+#pick .hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 34px);font:500 12px/1 'Inter Tight',sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
+
+
+/* layout A: carousel */
+body.pkA #pick .row{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;width:100vw;padding:0 21vw;align-items:center;scrollbar-width:none;touch-action:pan-x;margin-top:0}
+body.pkA #pick .row::-webkit-scrollbar{display:none}
+body.pkA #pick .pn{flex:0 0 58vw;scroll-snap-align:center;gap:18px;transition:transform .3s,opacity .3s}
+body.pkA #pick .pn img{width:auto;max-width:none;height:min(58vh,calc(58vw*145/62));}
+body.pkA #pick .pn b{font-size:15px}
+/* layout B: 3 + 2 grid */
+body.pkB #pick .row{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 14px;width:calc(100vw - 36px);align-items:end;margin-top:20px}
+body.pkB #pick .pn{grid-column:span 2}
+body.pkB #pick .pn:nth-child(4){grid-column:2/span 2} body.pkB #pick .pn:nth-child(5){grid-column:4/span 2}
+body.pkB #pick .pn img{width:100%;max-width:none}
+/* viewer */
+#view{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}
+body.v #view{opacity:1;pointer-events:auto} body.v #pick{opacity:0;pointer-events:none}
+#stage{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 66px);bottom:calc(env(safe-area-inset-bottom) + 112px);perspective:1100px;display:grid;place-items:center}
+#card{position:relative;transform-style:preserve-3d;will-change:transform}
+#card canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:2px}
+#lc{opacity:var(--lit)}
+#shadow{position:absolute;left:6%;right:6%;bottom:-3%;height:6%;border-radius:50%;background:rgba(20,22,30,.22);filter:blur(14px);transform:translateZ(-40px)}
+.dn{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 26px);display:flex;justify-content:center;gap:26px;z-index:5}
+.dn button{border:0;background:none;padding:6px 2px;font:500 15px/1 'Inter Tight',sans-serif;color:inherit;opacity:.38}
+.dn button.on{opacity:1;font-weight:700}
+#hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 70px);display:flex;justify-content:center;gap:34px;transition:opacity .8s;z-index:4}
+#hint div{display:flex;align-items:center;gap:8px;font:500 11px/1 'Inter Tight',sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+#hint svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#hint .g{transition:opacity .4s}
+body.used #hint{opacity:0}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<section id="pick">
+  <div class="top"><span class="ttl">Inner Nature</span></div>
+  <div class="row" id="prow"></div>
+  <div class="hint" id="phint">Choose a note</div>
+</section>
+
+<section id="view">
+  <div class="top">
+    <button class="ib" id="back" aria-label="All notes"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="ttl" id="vt">Inner Nature</span>
+    <button class="ib" id="flip" aria-label="Flip"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg></button>
+  </div>
+  <div id="stage"><div id="card"><div id="shadow"></div><canvas id="nc"></canvas><canvas id="lc"></canvas></div></div>
+  <div id="hint">
+    <div class="g" id="h1"><svg viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="1.6" transform="rotate(-18 12 12)"/><path d="M3.5 9.5c-1 1.6-1 3.4 0 5M20.5 9.5c1 1.6 1 3.4 0 5"/></svg>Tilt</div>
+    <div class="g" id="h2"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 .5v1M7.5 3l.8.6M16.5 3l-.8.6"/><rect x="8.5" y="9" width="7" height="13" rx="1.4"/></svg>Hold up to the light</div>
+  </div>
+  <nav class="dn" id="dn"></nav>
+</section>
+
+<script>
+const ASSETS = {"5f_full": "assets/inner-nature-mobile/5f_full.webp", "5f_nowm": "assets/inner-nature-mobile/5f_nowm.webp", "5f_wm": "assets/inner-nature-mobile/5f_wm.webp", "5b_full": "assets/inner-nature-mobile/5b_full.webp", "5b_nowm": "assets/inner-nature-mobile/5b_nowm.webp", "5b_wm": "assets/inner-nature-mobile/5b_wm.webp", "5a_0": "assets/inner-nature-mobile/5a_0.webp", "5a_1": "assets/inner-nature-mobile/5a_1.webp", "5a_2": "assets/inner-nature-mobile/5a_2.webp", "5a_3": "assets/inner-nature-mobile/5a_3.webp", "5f_arc1": "assets/inner-nature-mobile/5f_arc1.webp", "5f_arc2": "assets/inner-nature-mobile/5f_arc2.webp", "5f_arc3": "assets/inner-nature-mobile/5f_arc3.webp", "5f_arc4": "assets/inner-nature-mobile/5f_arc4.webp", "5f_arc5": "assets/inner-nature-mobile/5f_arc5.webp", "10f_full": "assets/inner-nature-mobile/10f_full.webp", "10f_nowm": "assets/inner-nature-mobile/10f_nowm.webp", "10f_wm": "assets/inner-nature-mobile/10f_wm.webp", "10b_full": "assets/inner-nature-mobile/10b_full.webp", "10b_nowm": "assets/inner-nature-mobile/10b_nowm.webp", "10b_wm": "assets/inner-nature-mobile/10b_wm.webp", "10a_0": "assets/inner-nature-mobile/10a_0.webp", "10a_1": "assets/inner-nature-mobile/10a_1.webp", "10a_2": "assets/inner-nature-mobile/10a_2.webp", "10a_3": "assets/inner-nature-mobile/10a_3.webp", "10f_arc1": "assets/inner-nature-mobile/10f_arc1.webp", "10f_arc2": "assets/inner-nature-mobile/10f_arc2.webp", "10f_arc3": "assets/inner-nature-mobile/10f_arc3.webp", "10f_arc4": "assets/inner-nature-mobile/10f_arc4.webp", "10f_arc5": "assets/inner-nature-mobile/10f_arc5.webp", "20f_full": "assets/inner-nature-mobile/20f_full.webp", "20f_nowm": "assets/inner-nature-mobile/20f_nowm.webp", "20f_wm": "assets/inner-nature-mobile/20f_wm.webp", "20b_full": "assets/inner-nature-mobile/20b_full.webp", "20b_nowm": "assets/inner-nature-mobile/20b_nowm.webp", "20b_wm": "assets/inner-nature-mobile/20b_wm.webp", "20a_0": "assets/inner-nature-mobile/20a_0.webp", "20a_1": "assets/inner-nature-mobile/20a_1.webp", "20a_2": "assets/inner-nature-mobile/20a_2.webp", "20a_3": "assets/inner-nature-mobile/20a_3.webp", "20f_arc1": "assets/inner-nature-mobile/20f_arc1.webp", "20f_arc2": "assets/inner-nature-mobile/20f_arc2.webp", "20f_arc3": "assets/inner-nature-mobile/20f_arc3.webp", "20f_arc4": "assets/inner-nature-mobile/20f_arc4.webp", "20f_arc5": "assets/inner-nature-mobile/20f_arc5.webp", "50f_full": "assets/inner-nature-mobile/50f_full.webp", "50f_nowm": "assets/inner-nature-mobile/50f_nowm.webp", "50f_wm": "assets/inner-nature-mobile/50f_wm.webp", "50b_full": "assets/inner-nature-mobile/50b_full.webp", "50b_nowm": "assets/inner-nature-mobile/50b_nowm.webp", "50b_wm": "assets/inner-nature-mobile/50b_wm.webp", "50a_0": "assets/inner-nature-mobile/50a_0.webp", "50a_1": "assets/inner-nature-mobile/50a_1.webp", "50a_2": "assets/inner-nature-mobile/50a_2.webp", "50a_3": "assets/inner-nature-mobile/50a_3.webp", "50f_arc1": "assets/inner-nature-mobile/50f_arc1.webp", "50f_arc2": "assets/inner-nature-mobile/50f_arc2.webp", "50f_arc3": "assets/inner-nature-mobile/50f_arc3.webp", "50f_arc4": "assets/inner-nature-mobile/50f_arc4.webp", "50f_arc5": "assets/inner-nature-mobile/50f_arc5.webp", "100f_full": "assets/inner-nature-mobile/100f_full.webp", "100f_nowm": "assets/inner-nature-mobile/100f_nowm.webp", "100f_wm": "assets/inner-nature-mobile/100f_wm.webp", "100b_full": "assets/inner-nature-mobile/100b_full.webp", "100b_nowm": "assets/inner-nature-mobile/100b_nowm.webp", "100b_wm": "assets/inner-nature-mobile/100b_wm.webp", "100a_0": "assets/inner-nature-mobile/100a_0.webp", "100a_1": "assets/inner-nature-mobile/100a_1.webp", "100a_2": "assets/inner-nature-mobile/100a_2.webp", "100a_3": "assets/inner-nature-mobile/100a_3.webp", "100f_arc1": "assets/inner-nature-mobile/100f_arc1.webp", "100f_arc2": "assets/inner-nature-mobile/100f_arc2.webp", "100f_arc3": "assets/inner-nature-mobile/100f_arc3.webp", "100f_arc4": "assets/inner-nature-mobile/100f_arc4.webp", "100f_arc5": "assets/inner-nature-mobile/100f_arc5.webp", "100f_foil1": "assets/inner-nature-mobile/100f_foil1.webp", "100f_foil2": "assets/inner-nature-mobile/100f_foil2.webp", "100f_foil3": "assets/inner-nature-mobile/100f_foil3.webp", "100f_foil4": "assets/inner-nature-mobile/100f_foil4.webp", "100f_foil5": "assets/inner-nature-mobile/100f_foil5.webp"};
+const NOTES = [
+ {d:5, serial:'EL 05184726 A', anima:'lotus leaf unfurling',  h:121, sides:0, shape:'Circle',   link:'Separate',    linkLong:'the shapes stay separate',
+  body:'Eye', plant:'Lotus leaf', base:'#E3C3C0', acc:'#F29AA8',
+  thread:['#5B2A35','#F08C9E','#7FD0BA','#FFF1F1'], ink:['#C2546A','#F6B0B1','#7FD0BA'],
+  ilF:'engraved iris', ilB:'engraved lotus leaf',
+  text:'The blood vessels of the retina spread out from a single point, the same way veins spread across a lotus leaf.'},
+ {d:10, serial:'HM 10392517 B', anima:'oyster mushroom growing', h:127, sides:3, shape:'Triangle', link:'Touching',    linkLong:'the shapes touch',
+  body:'Hand', plant:'Mushroom', base:'#DCC3B3', acc:'#EBA07C',
+  thread:['#4A2A1C','#E08A62','#79B0E2','#FFF2E8'], ink:['#B85E3B','#DEA085','#8EC1E8'],
+  ilF:'engraved hand with veins', ilB:'engraved oyster mushroom',
+  text:'The veins on the back of a hand fan out like the gills under an oyster mushroom cap.'},
+ {d:20, serial:'LT 20761438 C', anima:'tree leafing out', h:133, sides:4, shape:'Square',   link:'Overlapping', linkLong:'the shapes begin to overlap',
+  body:'Lungs', plant:'Tree', base:'#9ABCA7', acc:'#7CC791',
+  thread:['#123B27','#4FA36B','#F09CC0','#EFFFF4'], ink:['#2F6E45','#649C6C','#F2A7C3'],
+  ilF:'engraved lungs', ilB:'engraved canopy tree',
+  text:'The airways in the lungs split again and again, the way a trunk divides into branches and twigs.'},
+ {d:50, serial:'ND 50247193 D', anima:'dandelion from bud to seed', h:139, sides:5, shape:'Pentagon', link:'Chained',     linkLong:'the shapes link into a chain',
+  body:'Neuron', plant:'Dandelion', base:'#A79EBE', acc:'#B3A6F5',
+  thread:['#221B45','#7A6CD0','#F2C230','#FFF8DD'], ink:['#4B3F8F','#8C80BD','#F2C230'],
+  ilF:'engraved neuron', ilB:'engraved dandelion seed',
+  text:'A neuron reaches out from its cell body the same way a dandelion seed head radiates from its centre.'},
+ {d:100, serial:'NR 01835264 E', anima:'seed sprouting roots',h:145, sides:6, shape:'Hexagon',  link:'Connected',   linkLong:'every shape is connected',
+  body:'Nervous system', plant:'Roots', base:'#CBD0DE', acc:'#B4DE6E',
+  thread:['#1D2440','#5C6A9E','#A8D65A','#F4FFE6'], ink:['#374061','#97A2C0','#A8D65A'],
+  ilF:'nervous system, #374061 duotone', ilB:'root network, #374061',
+  text:'Nerves run through the whole body the way roots run through soil, so the top value is the one where everything connects.'},
+];
+// security-feature geometry in mm, front coordinates (origin top-left of the front)
+// taken from the Figma 'web deck' layer rows: watermark = her icon in the top band, thread = her 3 windows
+const GEO = {"5f": {"paper": "#F7F5F0", "wm": [37.2, 4.55, 20.05, 20.15], "win": [[3.1, 26.45, 16.08, 4.07], [22.96, 26.45, 16.08, 4.07], [42.82, 26.45, 16.08, 4.07]], "tac": [[4.07, 0.0, 2.13, 2.13], [4.07, 118.87, 2.13, 2.13]], "anc": {"base": [58.12, 117.12], "cont": [57.64, 115.09], "shape": [32.07, 73.24], "intaglio": [42.62, 81.86], "number": [8.82, 11.58], "wm": [47.18, 14.58], "serial": [6.3, 49.7], "thread": [55.9, 28.43], "see": [9.3, 109.95], "arc": [20.63, 52.51], "tactile": [5.13, 1.06], "foil": [31.0, 60.5]}, "zones": {"serial": [5.42, 41.46, 1.84, 16.37], "see": [8.23, 108.6, 2.23, 3.0], "arc": [12.59, 50.67, 14.63, 14.63]}}, "5b": {"paper": "#F7F5F0", "wm": [4.65, 4.55, 20.05, 20.15], "tac": [[55.51, 0.0, 2.13, 2.13], [55.51, 118.87, 2.13, 2.13]], "anc": {"base": [58.12, 117.12], "cont": [57.64, 115.09], "shape": [31.19, 74.3], "intaglio": [18.99, 83.02], "number": [51.92, 11.58], "wm": [14.63, 14.58], "see": [48.63, 110.15], "tactile": [56.57, 1.06], "serial": [31.0, 60.5], "thread": [31.0, 60.5], "foil": [31.0, 60.5], "arc": [31.0, 60.5]}, "zones": {"see": [47.76, 105.11, 9.69, 9.78]}, "win": []}, "10f": {"paper": "#ECE2D9", "wm": [39.91, 5.23, 18.79, 19.57], "win": [[2.91, 26.54, 16.18, 4.07], [22.77, 26.54, 16.18, 4.07], [42.62, 26.54, 16.18, 4.07]], "tac": [[4.26, 0.0, 2.23, 2.13], [4.26, 124.87, 2.23, 2.13], [55.22, 0.0, 2.23, 2.13], [55.22, 124.87, 2.23, 2.13]], "anc": {"base": [58.12, 123.13], "cont": [57.64, 121.09], "shape": [31.87, 79.92], "intaglio": [40.78, 78.76], "number": [11.72, 11.58], "wm": [49.26, 14.97], "serial": [6.3, 49.41], "thread": [55.8, 28.53], "see": [10.46, 117.9], "arc": [13.27, 68.2], "tactile": [5.38, 1.06], "foil": [31.0, 63.5]}, "zones": {"serial": [5.52, 40.98, 1.84, 16.86], "see": [8.23, 116.44, 4.26, 3.2], "arc": [6.97, 66.46, 12.5, 10.85]}}, "10b": {"paper": "#ECE2D9", "wm": [3.2, 5.23, 18.89, 19.57], "tac": [[4.07, 0.0, 2.13, 2.13], [4.46, 124.87, 2.13, 2.13], [55.41, 0.0, 2.13, 2.13], [55.41, 124.87, 2.13, 2.13]], "anc": {"base": [58.12, 123.13], "cont": [57.64, 121.09], "shape": [29.93, 70.33], "intaglio": [20.05, 76.82], "number": [49.94, 11.58], "wm": [12.59, 14.97], "see": [52.02, 119.93], "tactile": [5.13, 1.06], "serial": [31.0, 63.5], "thread": [31.0, 63.5], "foil": [31.0, 63.5], "arc": [31.0, 63.5]}, "zones": {"see": [46.5, 111.12, 11.24, 9.78]}, "win": []}, "20f": {"paper": "#DFE7D9", "wm": [33.91, 5.33, 21.12, 19.28], "win": [[2.91, 26.45, 16.18, 3.97], [22.77, 26.45, 16.18, 3.97], [42.62, 26.45, 16.18, 3.97]], "tac": [[29.55, 130.78, 2.13, 2.23], [29.74, 0.0, 2.23, 2.13]], "anc": {"base": [58.12, 129.13], "cont": [57.64, 127.1], "shape": [35.26, 81.28], "intaglio": [42.43, 91.84], "number": [12.88, 11.58], "wm": [44.42, 14.92], "serial": [5.81, 49.5], "thread": [55.8, 28.38], "see": [9.2, 122.93], "arc": [17.92, 59.87], "tactile": [30.62, 131.9], "foil": [31.0, 66.5]}, "zones": {"serial": [4.94, 41.56, 1.84, 16.27], "see": [6.78, 121.38, 4.84, 3.1], "arc": [12.01, 58.12, 11.92, 12.01]}}, "20b": {"paper": "#DFE7D9", "wm": [6.97, 5.33, 21.02, 19.28], "tac": [[29.74, 0.0, 2.23, 2.13], [29.74, 130.78, 2.23, 2.23]], "anc": {"base": [58.12, 129.13], "cont": [57.64, 127.1], "shape": [27.9, 81.08], "intaglio": [20.93, 92.22], "number": [49.12, 11.58], "wm": [17.44, 14.92], "see": [52.6, 119.35], "tactile": [30.85, 1.06], "serial": [31.0, 66.5], "thread": [31.0, 66.5], "foil": [31.0, 66.5], "arc": [31.0, 66.5]}, "zones": {"see": [48.15, 118.48, 8.91, 8.91]}, "win": []}, "50f": {"paper": "#E1DCDE", "wm": [44.47, 4.36, 14.43, 20.73], "win": [[2.91, 26.45, 16.18, 3.97], [22.77, 26.45, 16.18, 3.97], [42.62, 26.45, 16.18, 3.97]], "tac": [[4.46, 0.0, 2.13, 2.13], [4.46, 136.79, 2.13, 2.13], [29.93, 0.0, 2.13, 2.13], [29.93, 136.79, 2.13, 2.13]], "anc": {"base": [58.12, 135.14], "cont": [57.64, 133.11], "shape": [34.49, 81.67], "intaglio": [41.37, 87.09], "number": [12.55, 11.58], "wm": [51.63, 14.68], "serial": [6.01, 49.5], "thread": [55.8, 28.38], "see": [9.69, 129.23], "arc": [18.12, 63.07], "tactile": [5.53, 1.06], "foil": [31.0, 69.51]}, "zones": {"serial": [5.04, 40.88, 1.84, 16.95], "see": [7.27, 127.68, 4.84, 3.2], "arc": [9.11, 59.58, 13.37, 12.79]}}, "50b": {"paper": "#E1DCDE", "wm": [2.81, 4.36, 14.53, 20.73], "tac": [[30.23, 0.0, 2.13, 2.13], [30.23, 136.79, 2.13, 2.13], [55.7, 0.0, 2.13, 2.13], [55.7, 136.79, 2.13, 2.13]], "anc": {"base": [58.12, 135.14], "cont": [57.64, 133.11], "shape": [29.74, 81.38], "intaglio": [13.18, 84.47], "number": [48.97, 11.58], "wm": [10.03, 14.68], "see": [55.51, 130.1], "tactile": [31.3, 1.06], "serial": [31.0, 69.51], "thread": [31.0, 69.51], "foil": [31.0, 69.51], "arc": [31.0, 69.51]}, "zones": {"see": [47.86, 124.19, 9.4, 9.2]}, "win": []}, "100f": {"paper": "#E8EAF0", "wm": [32.16, 5.42, 26.45, 18.12], "win": [[2.91, 26.45, 16.18, 3.97], [22.77, 26.45, 16.18, 3.97], [42.62, 26.45, 16.18, 3.97]], "tac": [[4.36, 0.0, 2.13, 2.13], [4.36, 142.79, 2.13, 2.23], [29.84, 0.0, 2.13, 2.13], [29.84, 142.79, 2.13, 2.23], [55.41, 0.0, 2.13, 2.13], [55.41, 142.79, 2.13, 2.23]], "anc": {"base": [58.12, 141.15], "cont": [57.64, 139.11], "shape": [33.52, 88.25], "intaglio": [41.85, 103.17], "number": [15.98, 11.58], "wm": [45.34, 14.43], "serial": [5.81, 49.6], "thread": [55.8, 28.38], "see": [9.98, 134.56], "foil": [53.48, 41.08], "arc": [21.31, 71.88], "tactile": [5.43, 1.06]}, "zones": {"serial": [4.94, 41.17, 1.84, 16.66], "see": [7.17, 133.4, 5.33, 2.42], "foil": [50.18, 33.91, 6.97, 15.21], "arc": [13.66, 69.07, 11.43, 13.18]}}, "100b": {"paper": "#E8EAF0", "wm": [3.49, 5.42, 26.45, 18.12], "tac": [[4.65, 0.0, 2.23, 2.13], [4.65, 142.79, 2.23, 2.23], [30.13, 0.0, 2.13, 2.13], [30.13, 142.79, 2.13, 2.23], [55.7, 0.0, 2.23, 2.13], [55.7, 142.79, 2.23, 2.23]], "anc": {"base": [58.12, 141.15], "cont": [57.64, 139.11], "shape": [28.77, 86.41], "intaglio": [14.05, 92.71], "number": [45.34, 11.58], "wm": [16.66, 14.43], "see": [52.12, 130.88], "tactile": [5.77, 1.06], "serial": [31.0, 72.51], "thread": [31.0, 72.51], "foil": [31.0, 72.51], "arc": [31.0, 72.51]}, "zones": {"see": [47.08, 130.01, 10.17, 8.82]}, "win": []}};   // {"5f":{wm:[x,y,w,h], win:[[x,y,w,h]x3]}, ...} in mm
+const wmOf  = (n,s) => { const g=GEO[n.d+s].wm; return {x:g[0],y:g[1],w:g[2],h:g[3]}; };
+const winOf = (n,s) => GEO[n.d+s].win.map(r=>({x:r[0],y:r[1],w:r[2],h:r[3]}));
+const bandOf = (n,s) => { const W=winOf(n,GEO[n.d+s].win.length?s:'f'); return {y:W[0].y, h:W[0].h}; };
+
+const $=s=>document.querySelector(s);
+const el=(tag,cls,html)=>{const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const norm=a=>((a+180)%360+360)%360-180;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>1-Math.pow(1-t,3);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function hex(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(a,b,t){const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')})`;}
+function shade(c,k){const A=Array.isArray(c)?c:hex(c);return `rgb(${A.map(v=>Math.round(k>0?v+(255-v)*k:v*(1+k))).join(',')})`;}
+function mixArr(a,b,t){const A=hex(a),B=hex(b);return A.map((v,i)=>lerp(v,B[i],t));}
+function polyPath(ctx,cx,cy,r,sides,rot){ ctx.beginPath(); if(!sides){ctx.arc(cx,cy,r,0,Math.PI*2);return;}
+  const a0 = rot!=null?rot:(sides===4?Math.PI/4:-Math.PI/2);
+  for(let i=0;i<sides;i++){const a=a0+i*2*Math.PI/sides; const x=cx+r*Math.cos(a), y=cy+r*Math.sin(a); i?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.closePath(); }
+function shapeSVG(s,c){ if(!s) return `<svg viewBox="-12 -12 24 24"><circle r="10" fill="none" stroke="${c}" stroke-width="2"/></svg>`;
+  const a0=s===4?Math.PI/4:-Math.PI/2; const pts=[...Array(s)].map((_,i)=>{const a=a0+i*2*Math.PI/s;return (10*Math.cos(a)).toFixed(2)+','+(10*Math.sin(a)).toFixed(2)}).join(' ');
+  return `<svg viewBox="-12 -12 24 24"><polygon points="${pts}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/></svg>`; }
+const imgCache={};
+function img(key){ if(!imgCache[key]){ const i=new Image(); i.decoding='async'; i.src=ASSETS[key]; imgCache[key]=i; } return imgCache[key]; }
+const ready = k => { const i=img(k); return i.complete&&i.naturalWidth? Promise.resolve(i) : new Promise((r,j)=>{ i.addEventListener('load',()=>r(i),{once:true}); i.addEventListener('error',j,{once:true}); }); };
+function canvas(w,h){const c=document.createElement('canvas'); c.width=w; c.height=h; return c;}
+
+// Anima: her 4-frame growth sequence, turned to run along the horizontal thread.
+// Frames repeat along the thread; tilting the note steps through the 4 stages.
+function drawThread(x,n,s,t){
+  const W=winOf(n,s); const y0=W[0].y, h=W[0].h;
+  const u=(t+1)/2, sp=u*3, k0=Math.min(2,Math.floor(sp)), f=sp-k0;
+  const w1=clamp((f-0.3)/0.4,0,1);                 // hold each stage, short crossfade between
+  const tiles=[0,1,2,3].map(i=>img(n.d+'a_'+i));
+  const tw=h*tiles[0].naturalWidth/Math.max(1,tiles[0].naturalHeight) || h*2.1;
+  const slide=t*tw*0.35;                           // the strip shifts slightly against the tilt
+  x.save(); x.beginPath(); for(const w of W) x.rect(w.x,w.y,w.w,w.h); x.clip();
+  x.fillStyle=n.base; x.fillRect(0,y0,62,h);
+  const drawStage=(i,a)=>{ if(a<=0) return; const im=tiles[i]; if(!im.naturalWidth) return; x.globalAlpha=a;
+    for(let xx=-tw*2+((slide%tw)+tw)%tw; xx<62+tw; xx+=tw) x.drawImage(im,xx,y0,tw,h); };
+  drawStage(k0,1); drawStage(k0+1,w1); x.globalAlpha=1;
+  // metallic sheen sweeping with the tilt
+  const sx=31-t*36; const sg=x.createLinearGradient(sx-9,0,sx+9,0); sg.addColorStop(0,'rgba(255,255,255,0)'); sg.addColorStop(.5,'rgba(255,255,255,.45)'); sg.addColorStop(1,'rgba(255,255,255,0)');
+  x.globalCompositeOperation='screen'; x.fillStyle=sg; x.fillRect(sx-9,y0,18,h); x.globalCompositeOperation='source-over';
+  const gv=x.createLinearGradient(0,y0,0,y0+h); gv.addColorStop(0,'rgba(0,0,0,.16)'); gv.addColorStop(.18,'rgba(0,0,0,0)'); gv.addColorStop(.82,'rgba(0,0,0,0)'); gv.addColorStop(1,'rgba(0,0,0,.16)');
+  x.fillStyle=gv; x.fillRect(0,y0,62,h);
+  x.restore();
+  x.save(); x.strokeStyle='rgba(0,0,0,.28)'; x.lineWidth=0.12; for(const w of W) x.strokeRect(w.x,w.y,w.w,w.h); x.restore();
+}
+
+/* ============ backlight (transmitted light) render ============ */
+const wmCache={};
+async function wmMask(n,s){
+  const key=n.d+s; if(wmCache[key]) return wmCache[key];
+  const im=await ready(n.d+s+'_wm'); const W=im.naturalWidth,H=im.naturalHeight;
+  const c=canvas(W,H), x=c.getContext('2d'); x.drawImage(im,0,0);
+  const D=x.getImageData(0,0,W,H), p=D.data;
+  // multitone: dark ink -> thicker paper (shadow), light ink -> thinner paper (glow)
+  const L=x.createImageData(W,H), q=L.data;
+  for(let k=0;k<p.length;k+=4){ const a=p[k+3]; const lum=(p[k]*.3+p[k+1]*.59+p[k+2]*.11)/255;
+    q[k]=255; q[k+1]=252; q[k+2]=240; q[k+3]=a*(0.25+0.75*lum);
+    p[k]=70; p[k+1]=56; p[k+2]=42; p[k+3]=a*(0.2+0.8*(1-lum)); }
+  x.putImageData(D,0,0); const l=canvas(W,H); l.getContext('2d').putImageData(L,0,0);
+  return wmCache[key]={dark:c,light:l};
+}
+function softRect(ctx,x,y,w,h,col,sc,feather){
+  // feathered rectangle without ctx.filter (works in Safari): draw tiny, scale up smoothly
+  const f=feather||2, k=1/f; const pad=3;
+  const c=canvas(Math.ceil((w+pad*2*f)*k),Math.ceil((h+pad*2*f)*k)), cx=c.getContext('2d');
+  cx.fillStyle=col; cx.fillRect(pad,pad,w*k,h*k);
+  ctx.save(); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.drawImage(c,(x-pad*f)*sc,(y-pad*f)*sc,c.width*f*sc,c.height*f*sc); ctx.restore();
+}
+function blurDraw(ctx,src,dx,dy,dw,dh,steps){ // cheap blur by down/up sampling
+  let c=src; for(let i=0;i<steps;i++){ const t=canvas(Math.max(2,c.width>>1),Math.max(2,c.height>>1)); t.getContext('2d').drawImage(c,0,0,t.width,t.height); c=t; }
+  ctx.save(); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(c,dx,dy,dw,dh); ctx.restore();
+}
+async function buildBacklight(n,s){
+  // the watermark is in the paper, not printed: start from the print without the motif
+  const me=await ready(n.d+s+'_nowm'), other=await ready(n.d+(s==='f'?'b':'f')+'_nowm');
+  const W=me.naturalWidth, H=me.naturalHeight, sc=W/62;
+  // both sides of the print, seen through the sheet: this side + the other side mirrored
+  const p=canvas(W,H), px=p.getContext('2d');
+  px.fillStyle='#fff'; px.fillRect(0,0,W,H);
+  px.globalCompositeOperation='multiply';
+  px.globalAlpha=.55; px.drawImage(me,0,0,W,H);
+  // seen from the back, the front's thread windows are left out: the back shows no security thread
+  let oth=other;
+  if(s==='b'){ const g=GEO[n.d+'f']; const t=canvas(W,H), tx=t.getContext('2d'); tx.drawImage(other,0,0,W,H);
+    tx.fillStyle=g.paper||'#fff'; (g.win||[]).forEach(([wx,wy,ww,wh])=>tx.fillRect((wx-.4)*sc,(wy-.4)*sc,(ww+.8)*sc,(wh+.8)*sc)); oth=t; }
+  px.save(); px.translate(W,0); px.scale(-1,1); px.globalAlpha=.38; px.drawImage(oth,0,0,W,H); px.restore();
+  const c=canvas(W,H), x=c.getContext('2d');
+  x.fillStyle='#FBFBFA'; x.fillRect(0,0,W,H);
+  x.globalCompositeOperation='multiply'; x.drawImage(p,0,0);
+  // watermark: her top-band motif, multitone (darker where the paper is thicker), soft-edged
+  const z=wmOf(n,s); softRect(x,z.x-1,z.y-1,z.w+2,z.h+2,'#FFFFFF',sc,3);
+  const m=await wmMask(n,s);
+  x.globalCompositeOperation='multiply'; x.globalAlpha=.75; blurDraw(x,m.dark,0,0,W,H,2); x.globalAlpha=.5; blurDraw(x,m.dark,0,0,W,H,1);
+  x.globalCompositeOperation='screen'; x.globalAlpha=.9; blurDraw(x,m.light,0,0,W,H,2); x.globalAlpha=1; x.globalCompositeOperation='multiply';
+  // security thread: embedded in the paper, so it reads as one continuous dark band across the note
+  // front only: the back has no security thread
+  if(s==='f'){ const b=bandOf(n,s), y0=(b.y+0.6)*sc, hh=(b.h-1.2)*sc, g=x.createLinearGradient(0,y0-hh*0.35,0,y0+hh*1.35); g.addColorStop(0,'rgba(70,72,80,0)'); g.addColorStop(0.25,'rgba(70,72,80,.26)'); g.addColorStop(0.75,'rgba(70,72,80,.26)'); g.addColorStop(1,'rgba(70,72,80,0)'); x.fillStyle=g; x.fillRect(0,y0-hh*0.35,W,hh*1.7); }
+  // light falloff
+  const v=x.createRadialGradient(W/2,H*.45,W*.2,W/2,H*.5,H*.75); v.addColorStop(0,'rgba(255,255,255,1)'); v.addColorStop(1,'rgba(214,214,212,1)');
+  x.fillStyle=v; x.fillRect(0,0,W,H);
+  return c;
+}
+
+window.onerror=(m)=>{document.title="ERR "+m}; window.addEventListener("unhandledrejection",e=>{document.title="REJ "+(e.reason&&e.reason.message||e.reason)});
+const Q=new URLSearchParams(location.search);
+const PAPER='#F3F1EC';
+const st={i:0,side:'f',t:0,rx:0,ry:0,trx:0,try_:0,lit:0,tlit:0,sensor:false,b0:null,hiT:0,used1:false,used2:false};
+
+/* ---- pick screen ---- */
+const prow=$('#prow');
+NOTES.forEach((n,i)=>{ const b=el('button','pn'); const im=new Image(); im.src=ASSETS[n.d+'f_full']; im.alt=n.d+' note';
+  b.appendChild(im); b.appendChild(el('b',null,String(n.d))); b.onclick=()=>open(i,true); prow.appendChild(b); });
+
+const PK=(Q.get('pk')||'A').toUpperCase(); document.body.classList.add('pk'+PK);
+if(PK==='A'){ const sc=()=>{ const r=prow.getBoundingClientRect(), cx=r.left+r.width/2;
+    [...prow.children].forEach(b=>{ const q=b.getBoundingClientRect(), d=Math.min(1,Math.abs(q.left+q.width/2-cx)/q.width); b.style.transform=`scale(${1-0.22*d})`; b.style.opacity=1-0.45*d; }); };
+  prow.addEventListener('scroll',sc,{passive:true}); requestAnimationFrame(()=>{ const i=+(Q.get('pi')||0); prow.scrollLeft=i*prow.children[0].offsetWidth; sc(); });
+  [...prow.children].forEach((b,i)=>{ b.onclick=()=>{ const q=b.getBoundingClientRect(); if(Math.abs(q.left+q.width/2-innerWidth/2)>20){ prow.scrollTo({left:i*b.offsetWidth,behavior:'smooth'}); } else open(i,true); }; }); }
+const dn=$('#dn'); NOTES.forEach((n,i)=>{ const b=el('button',null,String(n.d)); b.onclick=()=>show(i); dn.appendChild(b); });
+
+async function askSensor(){
+  try{ if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){ const r=await DeviceOrientationEvent.requestPermission(); if(r!=='granted') return; }
+    window.addEventListener('deviceorientation',onOri); }catch(e){}
+}
+function open(i,gesture){ if(gesture&&!st.asked){ st.asked=true; askSensor(); } document.body.classList.add('v'); show(i); }
+$('#back').onclick=()=>{ document.body.classList.remove('v'); st.tlit=0; };
+$('#flip').onclick=()=>flip();
+function flip(){ st.flipA=performance.now(); st.flipFrom=st.side; }
+
+/* ---- note rendering ---- */
+const nc=$('#nc'), lc=$('#lc'); const BL={};
+function layout(){ const n=NOTES[st.i], r=$('#stage').getBoundingClientRect();
+  const k=Math.min(r.height*0.94/n.h, r.width*0.70/62); const c=$('#card'); c.style.width=62*k+'px'; c.style.height=n.h*k+'px'; }
+function show(i){ st.i=i; const n=NOTES[i]; [...dn.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  nc.width=640; nc.height=Math.round(640*n.h/62); lc.width=nc.width; lc.height=nc.height; st.key=null; layout();
+  const keys=[n.d+'f_full',n.d+'b_full',...[0,1,2,3].map(j=>n.d+'a_'+j),...[1,2,3,4,5].map(j=>n.d+'f_arc'+j)]; if(n.d===100) keys.push(...[1,2,3,4,5].map(j=>'100f_foil'+j));
+  Promise.all(keys.map(ready)).then(()=>{ st.key=null; });
+  for(const s of ['f','b']){ const k=n.d+s; if(!BL[k]) BL[k]=buildBacklight(n,s).then(c=>BL[k]=c); }
+}
+function drawNote(){
+  const n=NOTES[st.i], s=st.side, t=st.t, key=[st.i,s,t.toFixed(3),st.lit>0.01?BL[n.d+s] instanceof HTMLCanvasElement:0].join('|');
+  if(key===st.key) return; st.key=key;
+  const x=nc.getContext('2d'), W=nc.width, H=nc.height; x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; x.globalCompositeOperation='source-over';
+  const full=img(n.d+s+'_full'); if(!full.naturalWidth){ st.key=null; return; }
+  x.drawImage(full,0,0,W,H);
+  const u=(t+1)/2*4, f0=Math.min(3,Math.floor(u)), fw=u-f0;
+  const seq=k=>{ const fr=[1,2,3,4,5].map(j=>img(k+j)); if(fr.some(im=>!im.naturalWidth)) return; x.globalAlpha=1; x.drawImage(fr[f0],0,0,W,H); if(fw>0.002){ x.globalAlpha=fw; x.drawImage(fr[f0+1],0,0,W,H); } x.globalAlpha=1; };
+  if(s==='f'){ if(ASSETS[n.d+'f_arc1']) seq(n.d+'f_arc'); if(ASSETS[n.d+'f_foil1']) seq(n.d+'f_foil');
+    const sc=W/62; x.save(); x.scale(sc,sc); drawThread(x,n,'f',t); x.restore(); }
+  // reflected light gliding over the sheet with the tilt
+  const p=0.5-t*0.75; const g=x.createLinearGradient(W*(p-0.45),0,W*(p+0.45),H*0.35);
+  g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.5,'rgba(255,255,255,.22)'); g.addColorStop(1,'rgba(255,255,255,0)');
+  x.globalCompositeOperation='screen'; x.fillStyle=g; x.fillRect(0,0,W,H); x.globalCompositeOperation='source-over';
+  const b=BL[n.d+s]; const lx=lc.getContext('2d'); if(b instanceof HTMLCanvasElement){ lx.drawImage(b,0,0,lc.width,lc.height); }
+}
+
+/* ---- sensors ---- */
+let hiSince=0;
+function onOri(e){ if(e.beta==null) return; st.sensor=true; const b=e.beta, g=clamp(e.gamma||0,-60,60);
+  if(st.b0==null) st.b0=clamp(b,20,60);
+  st.try_=clamp(g,-34,34); st.trx=clamp(-(b-st.b0)*0.45,-14,14);
+  if(Math.abs(g)>10) mark(1);
+  const now=performance.now();
+  if(b>=76&&b<=125){ if(!hiSince) hiSince=now; if(now-hiSince>350){ st.tlit=1; mark(2); } }
+  else { hiSince=0; if(b<66||b>135){ st.tlit=0; if(b<55) st.b0=lerp(st.b0,clamp(b,20,60),0.02); } }
+}
+function mark(k){ st['used'+k]=true; const h=$('#h'+k); if(h) h.style.opacity=.15; if(st.used1&&st.used2) setTimeout(()=>document.body.classList.add('used'),1200); }
+
+/* touch: swipe = next note, tap = flip (with sensor); drag = tilt, long press = light (without) */
+let pd=null;
+$('#stage').addEventListener('pointerdown',e=>{ pd={x:e.clientX,y:e.clientY,t:performance.now(),moved:false};
+  pd.lp=setTimeout(()=>{ if(pd&&!pd.moved){ pd.long=true; st.tlit=1; mark(2); } },480); });
+window.addEventListener('pointermove',e=>{ if(!pd) return; const dx=e.clientX-pd.x, dy=e.clientY-pd.y; if(Math.hypot(dx,dy)>8){ pd.moved=true; clearTimeout(pd.lp); }
+  if(!st.sensor&&pd.moved){ st.try_=clamp(dx*0.25,-34,34); st.trx=clamp(-dy*0.12,-14,14); mark(1); } });
+window.addEventListener('pointerup',e=>{ if(!pd) return; clearTimeout(pd.lp); const dx=e.clientX-pd.x, dt=performance.now()-pd.t;
+  if(pd.long){ st.tlit=0; }
+  else if(!pd.moved&&dt<300) flip();
+  else if(st.sensor&&Math.abs(dx)>60&&dt<600) show((st.i+(dx<0?1:4))%5);
+  if(!st.sensor){ st.try_=0; st.trx=0; }
+  pd=null; });
+window.addEventListener('resize',layout);
+
+/* ---- loop ---- */
+function frame(now){
+  st.ry=lerp(st.ry,st.tlit?0:st.try_,0.16); st.rx=lerp(st.rx,st.tlit?0:st.trx,0.16); st.lit=lerp(st.lit,st.tlit,0.12); if(Math.abs(st.lit-st.tlit)<0.003) st.lit=st.tlit;
+  let fy=0; if(st.flipA){ const k=clamp((now-st.flipA)/650,0,1), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; fy=180*e; if(k>=.5&&st.side===st.flipFrom){ st.side=st.side==='f'?'b':'f'; st.key=null; } if(k>=1){ st.flipA=0; fy=0; } }
+  const rot=fy>90?fy-180:fy;
+  st.t=clamp((st.ry+st.rx*0.5)/30,-1,1);
+  $('#card').style.transform=`rotateX(${st.rx.toFixed(2)}deg) rotateY(${(st.ry+rot).toFixed(2)}deg) scale(${(1+st.lit*0.04).toFixed(3)})`;
+  document.documentElement.style.setProperty('--lit',st.lit.toFixed(3));
+  if(document.body.classList.contains('v')) drawNote();
+  requestAnimationFrame(frame);
+}
+/* screenshot / review hooks: ?s=view&n=100&ry=20&rx=0&side=b&lit=1 */
+if(Q.get('s')==='view'){ const i=Math.max(0,NOTES.findIndex(n=>n.d===+Q.get('n'))); open(i,false);
+  st.try_=+Q.get('ry')||0; st.trx=+Q.get('rx')||0; st.ry=st.try_; st.rx=st.trx; if(Q.get('side')) st.side=Q.get('side'); if(Q.get('lit')){ st.tlit=st.lit=1; } if(Q.get('used')) document.body.classList.add('used'); }
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
