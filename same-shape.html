@@ -313,6 +313,7 @@ p{margin:0;line-height:1.55}
 </div>
 
 <nav class="nav" aria-label="Slides">
+  <button class="navbtn" id="navbtn" type="button" aria-haspopup="true" aria-expanded="false"><span id="navcur">Intro</span><i></i></button>
   <div class="dots" id="dots"></div>
   <div class="navr"><span class="keys">← → slides · 1–5 notes</span>
     <button class="btn" id="fs" type="button">Full screen</button></div>
@@ -1110,6 +1111,14 @@ function go(i){ try{ warmAround(Math.max(0,Math.min(allSlides.length-1,i))); }ca
   if(hooks[i]&&hooks[i].enter) requestAnimationFrame(()=>hooks[i].enter());
   try{ history.replaceState(null,'',i?'#'+allSlides[i].dataset.name.toLowerCase().replace(/\s+/g,'-'):'#series'); }catch(e){}
 }
+const navBtn=$('#navbtn'), navCur=$('#navcur'), navEl=document.querySelector('.nav');
+function navLabel(){ const intro=!!window.ssIntroOn; const t=intro?'Intro':(allSlides[cur]?allSlides[cur].dataset.name:''); if(navCur.textContent!==t) navCur.textContent=t; [...dots.children].forEach((d,k)=>d.classList.toggle('on',intro?k===0:k===cur+1)); }
+setInterval(navLabel,200);
+const navShut=()=>{ navEl.classList.remove('open'); navBtn.setAttribute('aria-expanded','false'); };
+navBtn.onclick=e=>{ e.stopPropagation(); const o=!navEl.classList.contains('open'); navEl.classList.toggle('open',o); navBtn.setAttribute('aria-expanded',String(o)); };
+dots.addEventListener('click',()=>{ navShut(); setTimeout(navLabel,30); });
+document.addEventListener('pointerdown',e=>{ if(!navEl.contains(e.target)) navShut(); });
+window.addEventListener('keydown',e=>{ if(e.key==='Escape') navShut(); });
 let wheelLock=0;
 window.addEventListener('wheel',e=>{ const now=performance.now(); if(now<wheelLock||Math.abs(e.deltaY)<30) return; wheelLock=now+900; const dir=e.deltaY>0?1:-1; if(hooks[cur]&&hooks[cur].step&&hooks[cur].step(dir)) return; go(cur+dir); },{passive:true});
 window.addEventListener('keydown',e=>{
@@ -1619,5 +1628,20 @@ html.pw-locked .pw-gate{position:fixed;inset:var(--pf-bar) 0 0 0;z-index:9998;di
   });
 })();
 </script>
+<style>
+:root{--navh:0px}
+.nav{left:auto!important;right:max(24px,env(safe-area-inset-right,0px))!important;top:calc(var(--pf-bar,44px) + 14px)!important;height:auto!important;padding:0!important;background:none!important;border:0!important;display:block!important;z-index:9500!important}
+.navbtn{display:inline-flex;align-items:center;gap:10px;background:none;border:0;border-bottom:1.5px solid var(--paper);border-radius:0;padding:4px 0 5px;font:600 13px/1 var(--body);letter-spacing:.01em;color:var(--paper);cursor:pointer;box-shadow:none}
+.navbtn:hover{opacity:.6}
+.navbtn i{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.nav.open .navbtn i{transform:translateY(1px) rotate(-135deg)}
+.nav .dots{position:absolute;right:0;top:calc(100% + 10px);display:flex;flex-direction:column;align-items:flex-end;gap:0;min-width:0;padding:0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility 0s linear .18s}
+.nav.open .dots{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.nav .dot{text-align:right;font-family:var(--body);font-size:13px;padding:6px 0;border-radius:0;background:none!important;color:var(--mute);font-weight:500}
+.nav .dot:hover{color:var(--paper)}
+.nav .dots .dot:last-child{display:none}
+.nav .dot.on{background:none!important;color:var(--paper);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.hint{display:none!important}
+</style>
 </body>
 </html>
