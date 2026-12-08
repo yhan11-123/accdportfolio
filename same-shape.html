@@ -1168,7 +1168,7 @@ const ST=[
  {n:'20',dark:'#0c5739',field:'#9abca7',paper:'#dfe7d9',shape:'#659c6c',point:'#f7a8bb',sides:4, body:'LUNGS',  nature:'TREE',      k:'chest4',vis:[0.17,0.85],eng:'chest4',ink:'#126b47'},
  {n:'50',dark:'#20165e',field:'#a79ebe',paper:'#e1dcde',shape:'#8b80bd',point:'#f4c352',sides:5, body:'NEURON', nature:'DANDELION', k:'think3',vis:[0.12,0.82],eng:'think3',ink:'#483a9a'},
  {n:'100',dark:'#0e263a',field:'#97a1c0',paper:'#e8eaf0',shape:'#374061',point:'#aede65',sides:6,body:'NERVES', nature:'ROOTS',     k:'back6',vis:[0.15,0.9],eng:'back6',ink:'#162455'}];
-const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=0, SM=1.75;   // SM: the same-shape scene between the hands and the statues
+const HOLD=1.3, GAP=1+HOLD, TOP=0.6, EXIT=1.3, LEAD=0, SM=2.75;   // SM: the same-shape scene between the hands and the statues
 // same shape, every scale: the body engraving and the plant engraving from each note, with their real sizes (approximate)
 const SAME=[{d:5,a:'EYE',as:'24 mm',n:'LOTUS LEAF',ns:'60 cm'},{d:10,a:'HAND',as:'19 cm',n:'MUSHROOM',ns:'10 cm'},{d:20,a:'LUNGS',as:'30 cm',n:'TREE',ns:'15 m'},
   {d:50,a:'NEURON',as:'0.1 mm',n:'DANDELION',ns:'4 cm'},{d:100,a:'NERVES',as:'1.7 m',n:'ROOTS',ns:'30 m'}];   // LEAD: the opening line before the hands
@@ -1235,7 +1235,7 @@ function letters(txt,x,y,ls,pin,pout,rise,spread=0.55){
 let LAND=null,LANDE=null;load(window.__SSI_IMG.land).then(i=>{LAND=i});load(window.__SSI_IMG.land_eng).then(i=>{LANDE=i});
 const F5={};Object.keys(window.__SSI_F5||{}).forEach(k=>load(window.__SSI_F5[k]).then(i=>{F5[k]=i}));
 function intro5(c,t){
-  if(c>5.2*H) return;
+  if(c>6.2*H) return;
   const ink='#1F1D1A', cover=(I,x,y,w,h,mul)=>{ if(!I||!I.naturalWidth||y>H||y+h<0) return; const ar=I.naturalWidth/I.naturalHeight, r=w/h; let sw=I.naturalWidth, sh=I.naturalHeight, sx=0, sy=0; if(ar>r){sw=sh*r;sx=(I.naturalWidth-sw)/2}else{sh=sw/r;sy=(I.naturalHeight-sh)/2} cx.save(); if(mul) cx.globalCompositeOperation='multiply'; cx.drawImage(I,sx,sy,sw,sh,x,y,w,h); cx.restore() };
   const fs=narrow?Math.max(15,W*0.042):Math.max(15,Math.min(22,W*0.0145)), lh=fs*1.5;
   const para=(txt,x,yc,mw)=>{ cx.save(); const ga=cx.globalAlpha; cx.fillStyle=ink; cx.textAlign='center'; cx.font=`500 ${fs}px "Inter", sans-serif`; const L=[]; let ln=''; txt.split(' ').forEach(w=>{const tt=ln?ln+' '+w:w; if(cx.measureText(tt).width>mw&&ln){L.push(ln);ln=w}else ln=tt}); L.push(ln); L.forEach((l,i)=>cx.fillText(l,x,yc-(L.length-1)*lh/2+i*lh+fs*0.35)); cx.restore() };
@@ -1248,7 +1248,7 @@ function intro5(c,t){
   cover(F5.rings,cx0,y1,cw,hA,0);
   para('Everything that grows carries a pattern.',W/2,H*1.62-c,narrow?W*0.8:Math.min(W*0.4,fs*30));
   // frames 3 to 5 (her idea, 2026-12-07): a nature pen drawing fills the whole frame, and one clean square holds the body that carries the same pattern
-  const T=['Nature repeats its patterns in everything it makes.','We came from it too, and we still carry those patterns.','Inner Nature is a series of banknotes that keeps them in our hands.'];
+  const T=['Nature repeats its patterns in everything it makes.','We came from it too, and we still carry those patterns.','Inner Nature is a series of banknotes that keeps them in our hands.','Five notes. Each pairs one part of the body with the nature it mirrors.'];
   // her layout (2026-12-07): a big square of pen drawing at the left, a small clean square inside it at top-left / centre / bottom-right, the line of text on bare paper at the right
   const Q=narrow?W*0.9:Math.min(H*0.8,W*0.5), S=Q*0.4, m=Q*0.065, qx=narrow?W*0.05:W*0.05, f=c/H-2;
   [['tr','finger'],['net','skin'],['grass','hair']].forEach((k,i)=>{ const fy=(2+i)*H-c; if(fy>H||fy<-H) return;
@@ -1256,6 +1256,12 @@ function intro5(c,t){
     cx.save(); cx.globalAlpha=a0*0.9; cover(F5[k[0]],qx,qy,Q,Q,1); cx.restore();
     const o=[m,(Q-S)/2,Q-S-m][i], bx=qx+o, by=qy+o;
     cx.fillStyle='#F2F0EB'; cx.fillRect(bx,by,S,S); cover(F5[k[1]],bx,by,S,S,0); });
+  // bridge into the statues: the same square, now holding five squares in the five notes' colours, stepping down the diagonal the body square travelled
+  { const fy=5*H-c; if(fy<H&&fy>-H){ const qy=fy+(narrow?H*0.1:H*0.53-Q/2), b=Q*0.3, st=(Q-b)/4, p=RMo?1:1-fy/H;
+      cx.save(); cx.globalAlpha=a0; cx.fillStyle='#E9E6DF'; cx.fillRect(qx,qy,Q,Q);
+      ST.forEach((n,i)=>{ const a=RMo?1:ss(0.3+i*0.12,0.48+i*0.12,p); if(a<=0.003) return; const e=1-(1-a)*(1-a), x=qx+i*st, y=qy+i*st+(1-e)*b*0.18;
+        cx.globalAlpha=a0*e; cx.fillStyle=n.shape; cx.fillRect(x,y,b,b); cx.fillStyle=n.paper; cx.textAlign='left'; cx.font=`700 ${b*0.2}px "Inter Tight", sans-serif`; cx.fillText(n.n,x+b*0.09,y+b*0.26); });
+      cx.restore(); } }
   { const tx=narrow?W/2:(qx+Q+W)/2, ty=narrow?H*0.1+Q+H*0.12:H*0.53, mw=narrow?W*0.8:Math.min(W-qx-Q-W*0.1,fs*18);
     T.forEach((tt,i)=>{ const d=Math.abs(f-i), a=(i===0&&f<0)?ss(-0.55,-0.2,f):(i===T.length-1&&f>i)?1-ss(0.3,0.6,f-i):1-ss(0.3,0.5,d); if(a<=0.003) return; cx.save(); cx.globalAlpha=a0*a; para(tt,tx,ty,mw); cx.restore(); }); }
   cx.restore();
