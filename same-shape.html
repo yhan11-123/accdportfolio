@@ -1463,7 +1463,7 @@ function statues(c){
       const nc=-side*(r*1.08+W*0.07+pw/2);
       const left=side>0?nc-pw/2:sx0+sw*far, right=side>0?sx0+sw*far:nc+pw/2, off=W/2-(left+right)/2;
       scx=off;sx=sx0+off;nx=nc-pw/2+off;ny=scy-nh/2}
-    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null} else if(s._g0==null){ s._g0=l>0.5?_now-1e7:_now+500; } const t=RMo?ss(0.06,HOLD*0.9,l):ss(0,1,(_now-s._g0)/4500);
+    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null;s._in=0} else { if(!s._in){s._in=1;s._dn=l>HOLD} if(s._g0==null){ if(s._dn) s._g0=_now-1e7; else if(!anim&&l>-0.05) s._g0=_now+1800; } } const t=RMo?ss(0.06,HOLD*0.9,l):(s._g0==null?0:ss(0,1,(_now-s._g0)/7500));
     const d=ss(-0.75,-0.1,l), f=ss(-0.4,0.15,l), rot=(1-f)*-0.4;
     if(d>0){cx.save();
       // a second, paler field of the same shape behind the statue: together the shapes become the section's ground
@@ -1497,7 +1497,7 @@ function statues(c){
     if(nx!==null){const nA=ss(-0.35,0.08,l);if(nA>0){
       ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const na_=Math.max(0,Math.min(1,nA*1.6-j*0.6));if(na_<=0)return;const e_=1-(1-na_)*(1-na_), x=nx+j*(nw+ng), y=ny+(1-e_)*H*0.05;
         cx.save();cx.globalAlpha=e_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.shadowColor='transparent';if(sd==='f'){const A_=noteImg(s.n+'f_arc3');if(A_&&A_.naturalWidth)cx.drawImage(A_,x,y,nw,nh)}cx.restore()})}}
-    if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=ss(0.12,HOLD*0.66,l);if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
+    if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=t;if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
     cx.drawImage(s.photo,sx,sy,sw,sh);
     // the light on the stone settles first, evenly; then the plant grows over it from its roots
     const fade=ss(0.1,0.8,t);if(fade>0){cx.globalAlpha=fade;cx.drawImage(s.stone,sx,sy,sw,sh);cx.globalAlpha=1}
