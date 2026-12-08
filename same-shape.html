@@ -1248,7 +1248,7 @@ function intro5(c,t){
   cover(F5.rings,cx0,y1,cw,hA,0);
   para('Everything that grows carries a pattern.',W/2,H*1.62-c,narrow?W*0.8:Math.min(W*0.4,fs*30));
   // frames 3 to 5 (her idea, 2026-12-07): a nature pen drawing fills the whole frame, and one clean square holds the body that carries the same pattern
-  const T=['Nature repeats its patterns in everything it makes.','We came from it too, and we still carry those patterns.','Inner Nature is a series of banknotes that keeps them in our hands.','Five notes. Each pairs one part of the body with the nature it mirrors.'];
+  const T=['Nature repeats its patterns in everything it makes.','We came from it too, and we still carry those patterns.','Inner Nature is a series of banknotes that keeps them in our hands.','We are not apart from nature. We carry it inside.'];
   // her layout (2026-12-07): a big square of pen drawing at the left, a small clean square inside it at top-left / centre / bottom-right, the line of text on bare paper at the right
   const Q=narrow?W*0.9:Math.min(H*0.8,W*0.5), S=Q*0.4, m=Q*0.065, qx=narrow?W*0.05:W*0.05, f=c/H-2;
   [['tr','finger'],['net','skin'],['grass','hair']].forEach((k,i)=>{ const fy=(2+i)*H-c; if(fy>H||fy<-H) return;
@@ -1256,12 +1256,9 @@ function intro5(c,t){
     cx.save(); cx.globalAlpha=a0*0.9; cover(F5[k[0]],qx,qy,Q,Q,1); cx.restore();
     const o=[m,(Q-S)/2,Q-S-m][i], bx=qx+o, by=qy+o;
     cx.fillStyle='#F2F0EB'; cx.fillRect(bx,by,S,S); cover(F5[k[1]],bx,by,S,S,0); });
-  // bridge into the statues: the same square, now holding five squares in the five notes' colours, stepping down the diagonal the body square travelled
-  { const fy=5*H-c; if(fy<H&&fy>-H){ const qy=fy+(narrow?H*0.1:H*0.53-Q/2), b=Q*0.3, st=(Q-b)/4, p=RMo?1:1-fy/H;
-      cx.save(); cx.globalAlpha=a0; cx.fillStyle='#E9E6DF'; cx.fillRect(qx,qy,Q,Q);
-      ST.forEach((n,i)=>{ const a=RMo?1:ss(0.3+i*0.12,0.48+i*0.12,p); if(a<=0.003) return; const e=1-(1-a)*(1-a), x=qx+i*st, y=qy+i*st+(1-e)*b*0.18;
-        cx.globalAlpha=a0*e; cx.fillStyle=n.shape; cx.fillRect(x,y,b,b); cx.fillStyle=n.paper; cx.textAlign='left'; cx.font=`700 ${b*0.2}px "Inter Tight", sans-serif`; cx.fillText(n.n,x+b*0.09,y+b*0.26); });
-      cx.restore(); } }
+  // closing frame of the intro (her pick, 2026-12-07): inside and outside swap. The big square is now the body (skin), and the small square in its centre holds nature (the leaf pen drawing): nature inside us
+  { const fy=5*H-c; if(fy<H&&fy>-H){ const qy=fy+(narrow?H*0.1:H*0.53-Q/2), o=(Q-S)/2;
+      cx.save(); cx.globalAlpha=a0; cover(F5.skin,qx,qy,Q,Q,0); cx.fillStyle='#F2F0EB'; cx.fillRect(qx+o,qy+o,S,S); cx.globalAlpha=a0*0.9; cx.beginPath(); cx.rect(qx+o,qy+o,S,S); cx.clip(); cover(F5.net,qx+o-S*0.55,qy+o-S*0.55,S*2.1,S*2.1,1); cx.restore(); } }
   { const tx=narrow?W/2:(qx+Q+W)/2, ty=narrow?H*0.1+Q+H*0.12:H*0.53, mw=narrow?W*0.8:Math.min(W-qx-Q-W*0.1,fs*18);
     T.forEach((tt,i)=>{ const d=Math.abs(f-i), a=(i===0&&f<0)?ss(-0.55,-0.2,f):(i===T.length-1&&f>i)?1-ss(0.3,0.6,f-i):1-ss(0.3,0.5,d); if(a<=0.003) return; cx.save(); cx.globalAlpha=a0*a; para(tt,tx,ty,mw); cx.restore(); }); }
   cx.restore();
