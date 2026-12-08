@@ -1238,7 +1238,7 @@ function intro5(c,t){
   if(c>6.2*H) return;
   const ink='#1F1D1A', cover=(I,x,y,w,h,mul)=>{ if(!I||!I.naturalWidth||y>H||y+h<0) return; const ar=I.naturalWidth/I.naturalHeight, r=w/h; let sw=I.naturalWidth, sh=I.naturalHeight, sx=0, sy=0; if(ar>r){sw=sh*r;sx=(I.naturalWidth-sw)/2}else{sh=sw/r;sy=(I.naturalHeight-sh)/2} cx.save(); if(mul) cx.globalCompositeOperation='multiply'; cx.drawImage(I,sx,sy,sw,sh,x,y,w,h); cx.restore() };
   const fs=narrow?Math.max(15,W*0.042):Math.max(15,Math.min(22,W*0.0145)), lh=fs*1.5;
-  const para=(txt,x,yc,mw,col)=>{ cx.save(); const ga=cx.globalAlpha; cx.fillStyle=col||ink; cx.textAlign='center'; cx.font=`500 ${fs}px "Inter", sans-serif`; const L=[]; let ln=''; txt.split(' ').forEach(w=>{const tt=ln?ln+' '+w:w; if(cx.measureText(tt).width>mw&&ln){L.push(ln);ln=w}else ln=tt}); L.push(ln); L.forEach((l,i)=>cx.fillText(l,x,yc-(L.length-1)*lh/2+i*lh+fs*0.35)); cx.restore() };
+  const para=(txt,x,yc,mw,col)=>{ cx.save(); const ga=cx.globalAlpha; cx.fillStyle=col||ink; cx.textAlign='center'; cx.font=`500 ${fs}px "Inter", sans-serif`; const L=[]; txt.split('|').forEach(sg=>{ let ln=''; sg.split(' ').forEach(w=>{const tt=ln?ln+' '+w:w; if(cx.measureText(tt).width>mw&&ln){L.push(ln);ln=w}else ln=tt}); L.push(ln); }); L.forEach((l,i)=>cx.fillText(l,x,yc-(L.length-1)*lh/2+i*lh+fs*0.35)); cx.restore() };
   const a0=RMo?1:ss(0,1,(t-(openT||t))/1400);
   cx.save(); cx.globalAlpha=a0;
   // frame 1 and 2: the title, then one column where a tree's rings run straight into a fingertip
@@ -1248,7 +1248,7 @@ function intro5(c,t){
   cover(F5.rings,cx0,y1,cw,hA,0);
   para('Look closely.',W/2,H*1.62-c,narrow?W*0.8:Math.min(W*0.4,fs*30));
   // frames 3 to 5 (her idea, 2026-12-07): a nature pen drawing fills the whole frame, and one clean square holds the body that carries the same pattern
-  const T=['Rings of a tree. Ridges of a fingertip.','The surface of a leaf. The surface of us.','Grass in the wind. Hair in the wind.'];
+  const T=['Rings of a tree.|Ridges of a fingertip.','The surface of a leaf.|The surface of us.','Grass in the wind.|Hair in the wind.'];
   // her layout (2026-12-07): a big square of pen drawing at the left, a small clean square inside it at top-left / centre / bottom-right, the line of text on bare paper at the right
   const Q=narrow?W*0.9:Math.min(H*0.8,W*0.5), S=Q*0.4, m=Q*0.065, qx=narrow?W*0.05:W*0.05, f=c/H-2;
   [['tr','finger'],['net','skin'],['grass','hair']].forEach((k,i)=>{ const fy=(2+i)*H-c; if(fy>H||fy<-H) return;
