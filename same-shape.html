@@ -1261,9 +1261,10 @@ function intro5(c,t){
   const ms=narrow?Math.max(30,W*0.1):Math.max(40,Math.min(88,W*0.054));
   cx.fillStyle=ink; cx.textAlign='center'; cx.font=`700 ${ms}px "Inter Tight", sans-serif`; spaced('INNER NATURE',W/2,H*0.22-c+ms*0.36,ms*0.06);
   // her idea: one column cut in half, the leaf on top and a palm directly under it, so scrolling down reveals the human half
-  const cw=narrow?W*0.86:Math.min(W*0.46,H*0.66), cx0=W/2-cw/2, y1=H*0.42-c, hL=cw*0.6, hP=cw*0.6;
+  // her layout (2026-12-08): frame 1 = title + leaf only; one scroll glides down the same column to the palm, with "Look closely." under it
+  const cw=narrow?W*0.86:Math.min(W*0.7,H*1.066), cx0=W/2-cw/2, hL=cw*0.6, hP=cw*0.6, y1=H-hL-c;
   cover(F5.rings,cx0,y1,cw,hL,0); cover(F5.palm,cx0,y1+hL,cw,hP,0);
-  para('Look closely.',W/2,H*1.62-c,narrow?W*0.8:Math.min(W*0.4,fs*30));
+  para('Look closely.',W/2,y1+hL+hP+H*0.1,narrow?W*0.8:Math.min(W*0.4,fs*30));
   // frames 3 to 5 (her idea, 2026-12-07): a nature pen drawing fills the whole frame, and one clean square holds the body that carries the same pattern
   const T=['Rings of a tree.|Ridges of a fingertip.','The surface of a leaf.|The surface of us.','Grass in the wind.|Hair in the wind.'];
   // her layout (2026-12-07): a big square of pen drawing at the left, a small clean square inside it at top-left / centre / bottom-right, the line of text on bare paper at the right
@@ -1497,7 +1498,7 @@ function statues(c){
 }
 
 let cur=0,raf=0,on=false,anim=null,lastW=0,ty0=null;
-function stops(){const m=maxS(),a=[0,0.4,1,2,3,4,5,7.4,9.7,12,14.3,16.6,17.85].map(v=>v*H).filter(v=>v<m-EXIT*H*0.8);a.push(m);return a}
+function stops(){const m=maxS(),a=[0,0.9,2,3,4,5,7.4,9.7,12,14.3,16.6,17.85].map(v=>v*H).filter(v=>v<m-EXIT*H*0.8);a.push(m);return a}
 function go(dir){const S=stops(),p=anim?anim.to:box.scrollTop;let to=null;
   if(dir>0){for(const v of S)if(v>p+2){to=v;break}}else{for(const v of S)if(v<p-2)to=v}
   if(anim&&Math.sign(anim.to-anim.from)===dir){anim={from:box.scrollTop,to:anim.to,t0:performance.now(),dur:Math.min(420,anim.dur)};return}
