@@ -1460,19 +1460,24 @@ function statues(c){
       nh=Math.min(H*0.46,W*0.24);nw=nh*na;ng=nw*0.12;
       const pw=nw*2+ng, ov=r*0.38, near=side>0?s.vis[0]:s.vis[1], far=side>0?s.vis[1]:s.vis[0];
       const sx0=side>0?(r-ov)-sw*near:-(r-ov)-sw*near;
-      const nc=-side*(r*1.08+W*0.07+pw/2);
+      const nc=-side*(r*1.53+W*0.07+pw/2);
       const left=side>0?nc-pw/2:sx0+sw*far, right=side>0?sx0+sw*far:nc+pw/2, off=W/2-(left+right)/2;
       scx=off;sx=sx0+off;nx=nc-pw/2+off;ny=scy-nh/2}
-    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null} else if(s._g0==null){ s._g0=l>0.5?_now-1e7:_now+500; } const t=RMo?ss(0.06,HOLD*0.9,l):ss(0,1,(_now-s._g0)/4500);
+    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null;s._in=0} else { if(!s._in){s._in=1;s._dn=l>HOLD} if(s._g0==null){ if(s._dn) s._g0=_now-1e7; else if(!anim&&l>-0.05) s._g0=_now+1000; } } const t=RMo?ss(0.06,HOLD*0.9,l):(s._g0==null?0:ss(0,1,(_now-s._g0)/2300));
     const d=ss(-0.75,-0.1,l), f=ss(-0.4,0.15,l), rot=(1-f)*-0.4;
     if(d>0){cx.save();
       // a second, paler field of the same shape behind the statue: together the shapes become the section's ground
       if(f>0){const sb=r*0.82*(0.9+0.1*f), bx=narrow?scx+W*0.18:sx+sw/2+side*sw*0.12, by=narrow?sy+sh*0.55:scy+H*0.16;
         cx.globalAlpha=f*0.4;cx.fillStyle=s.field;fillPts(shapePts(s.sides,bx,by-(s.sides===3?sb*0.3:0),sb,rot+(s.sides===3?Math.PI:0)))}
       // a smaller outline of the same shape, same angle, sitting up and out behind the flat shape
-      const dir=side?-side:1, orr=r*0.55;
+      const dir=side?-side:1, orr=r*0.4;
       cx.globalAlpha=1;cx.strokeStyle=s.point;cx.lineWidth=Math.max(4,r*0.085);cx.lineJoin='miter';
-      tracePart(shapePts(s.sides,scx+dir*r*0.5,scy-r*0.42,orr,rot),d);if(d>=1)cx.closePath();cx.stroke();
+      (()=>{const lw=Math.max(4,r*0.085),kk=r+'|'+dir;if(s._ok!==kk){const M=shapePts(s.sides,0,0,r,rot),ux=dir*1,uy=-0.6,un=Math.hypot(ux,uy),gap=r*0.1+lw;
+  const dseg=(px,py,a,b)=>{const vx=b[0]-a[0],vy=b[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*vx+(py-a[1])*vy)/(vx*vx+vy*vy)));return Math.hypot(px-a[0]-t*vx,py-a[1]-t*vy)};
+  const inM=(x,y)=>{let c=false;for(let a=0,b=M.length-1;a<M.length;b=a++){const xa=M[a][0],ya=M[a][1],xb=M[b][0],yb=M[b][1];if(((ya>y)!==(yb>y))&&(x<(xb-xa)*(y-ya)/(yb-ya)+xa))c=!c}return c};
+  const clear=D=>{const O=shapePts(s.sides,ux/un*D,uy/un*D,orr,rot);for(let e=0;e<O.length;e++){const a=O[e],b=O[(e+1)%O.length];for(let q=0;q<=24;q++){const x=a[0]+(b[0]-a[0])*q/24,y=a[1]+(b[1]-a[1])*q/24;if(inM(x,y))return false;let md=1e9;for(let f=0;f<M.length;f++)md=Math.min(md,dseg(x,y,M[f],M[(f+1)%M.length]));if(md<gap)return false}}return true};
+  let lo=0,hi=r*3;for(let it=0;it<30;it++){const mid=(lo+hi)/2;if(clear(mid))hi=mid;else lo=mid}s._ox=ux/un*hi;s._oy=uy/un*hi;s._ok=kk}})();
+      tracePart(shapePts(s.sides,scx+s._ox,scy+s._oy,orr,rot),d);if(d>=1)cx.closePath();cx.stroke();
       if(f>0){const PA=shapePts(s.sides,scx,scy,r*(0.9+0.1*f),rot);cx.globalAlpha=f;cx.fillStyle='#F2F0EB';fillPts(PA);cx.globalAlpha=f*0.62;cx.fillStyle=s.shape;fillPts(PA)}
       cx.restore()}
     // label in the middle of the shape
@@ -1482,7 +1487,7 @@ function statues(c){
       const PA2=shapePts(s.sides,scx,scy,r,rot), inP=(x,y)=>{let c=false;for(let a=0,b=PA2.length-1;a<PA2.length;b=a++){const xa=PA2[a][0],ya=PA2[a][1],xb=PA2[b][0],yb=PA2[b][1];if(((ya>y)!==(yb>y))&&(x<(xb-xa)*(y-ya)/(yb-ya)+xa))c=!c}return c};
       const tw=(t,f,ls)=>{cx.font=f;return cx.measureText(t).width+ls*t.length};
       const lay=(k,dy)=>{const ns=ns0*k,lf=lf0*k,tx=scx-side*r*0.1,ty=scy+(s.sides===3?r*0.2:0)+ns*0.36+dy,nw=tw(s.n,`700 ${ns}px "Inter Tight", sans-serif`,-ns*0.03),hw=nw/2,gx=Math.max(lf*2.2,ns*0.18),bt=s.body+'  ×',wb=tw(bt,`600 ${lf}px "Inter", sans-serif`,lf*0.12),wn=tw(s.nature,`600 ${lf}px "Inter", sans-serif`,lf*0.12),bx=tx-hw*0.25,by=ty-ns*0.72-gx*0.55,nx2=tx+hw*0.25,ny2=ty+gx;
-        const B=[[tx-hw,ty-ns*0.74,tx+hw,ty+ns*0.02],[bx-wb,by-lf*0.78,bx,by+lf*0.12],[nx2,ny2-lf*0.78,nx2+wn,ny2+lf*0.12]],m=lf*0.7;
+        const B=[[tx-hw,ty-ns*0.74,tx+hw,ty+ns*0.02],[bx-wb,by-lf*0.78,bx,by+lf*0.12],[nx2,ny2-lf*0.78,nx2+wn,ny2+lf*0.12]],m=Math.max(lf*1.8,r*0.075);
         const ok=B.every(q=>[[q[0]-m,q[1]-m],[q[2]+m,q[1]-m],[q[0]-m,q[3]+m],[q[2]+m,q[3]+m],[(q[0]+q[2])/2,q[1]-m],[(q[0]+q[2])/2,q[3]+m]].every(p=>inP(p[0],p[1])));
         return {ok,ns,lf,tx,ty,bt,bx,by,nx2,ny2}};
       let L=null;const key=Math.round(r)+'|'+Math.round(scx)+'|'+Math.round(scy-cy);
@@ -1497,7 +1502,7 @@ function statues(c){
     if(nx!==null){const nA=ss(-0.35,0.08,l);if(nA>0){
       ['f','b'].forEach((sd,j)=>{const I=noteImg(s.n+sd+'_full');if(!I||!I.naturalWidth)return;const na_=Math.max(0,Math.min(1,nA*1.6-j*0.6));if(na_<=0)return;const e_=1-(1-na_)*(1-na_), x=nx+j*(nw+ng), y=ny+(1-e_)*H*0.05;
         cx.save();cx.globalAlpha=e_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.shadowColor='transparent';if(sd==='f'){const A_=noteImg(s.n+'f_arc3');if(A_&&A_.naturalWidth)cx.drawImage(A_,x,y,nw,nh)}cx.restore()})}}
-    if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=ss(0.12,HOLD*0.66,l);if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
+    if(s.eng){engDraw(s,sx,sy,sw,sh,ss(-0.6,0.35,l)*1.15);const g=t;if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
     cx.drawImage(s.photo,sx,sy,sw,sh);
     // the light on the stone settles first, evenly; then the plant grows over it from its roots
     const fade=ss(0.1,0.8,t);if(fade>0){cx.globalAlpha=fade;cx.drawImage(s.stone,sx,sy,sw,sh);cx.globalAlpha=1}
@@ -1507,14 +1512,13 @@ function statues(c){
   if(ey<H+60){const ts=Math.max(18,Math.min(34,W*0.026));cx.fillStyle=ink;cx.textAlign='center';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;spaced('INNER NATURE.',W/2,ey,ts*0.12)}
 }
 
-let cur=0,raf=0,on=false,anim=null,lastW=0,ty0=null;
+let cur=0,raf=0,on=false,anim=null,lastW=0,lastA=0,lastG=0,ty0=null;
 function stops(){const m=maxS(),a=[0,1,2,3,4,5,7.4,9.7,12,14.3,16.6,17.85].map(v=>v*H).filter(v=>v<m-EXIT*H*0.8);a.push(m);return a}
 function go(dir){const S=stops(),p=anim?anim.to:box.scrollTop;let to=null;
   if(dir>0){for(const v of S)if(v>p+2){to=v;break}}else{for(const v of S)if(v<p-2)to=v}
-  if(anim&&Math.sign(anim.to-anim.from)===dir){anim={from:box.scrollTop,to:anim.to,t0:performance.now(),dur:Math.min(420,anim.dur)};return}
   if(to===null)return;
   const from=box.scrollTop,d=Math.abs(to-from)/H;
-  anim={from,to,t0:performance.now(),dur:RMo?0:dir>0?(d>1.6?2300:1500):1300}}
+  anim={from,to,t0:performance.now(),dur:RMo?0:dir>0?(d>1.6?1900:1300):1150}}
 const maxS=()=>Math.max(1,box.scrollHeight-box.clientHeight);
 function frame(t){
   raf=0;if(!on)return;if(!openT)openT=t;
@@ -1546,7 +1550,7 @@ function close(){anim=null;on=false;window.ssIntroOn=false;box.hidden=true;if(ra
   if(!revealed){revealed=true;goSeries()}}
 window.ssIntro={open,close};
 // the deck must not turn pages while the opening is scrolling
-box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();if(Math.abs(e.deltaY)<4)return;const n=performance.now(),fresh=n-lastW>140;lastW=n;if(fresh)go(e.deltaY>0?1:-1)},{passive:false});
+box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();if(Math.abs(e.deltaY)<4)return;const n=performance.now(),ad=Math.abs(e.deltaY),gap=n-lastW,fresh=gap>320||(gap>140&&ad>lastA*1.5&&ad>8)||(ad>30&&lastA<12&&ad>lastA*3&&n-lastG>600);lastW=n;lastA=ad;if(fresh){lastG=n;go(e.deltaY>0?1:-1)}},{passive:false});
 box.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
 box.addEventListener('touchend',e=>{if(ty0===null)return;const dy=ty0-e.changedTouches[0].clientY;ty0=null;if(Math.abs(dy)>36)go(dy>0?1:-1)},{passive:true});
 ['pointerdown','pointerup','touchstart'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
