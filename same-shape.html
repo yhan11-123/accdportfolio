@@ -1507,14 +1507,13 @@ function statues(c){
   if(ey<H+60){const ts=Math.max(18,Math.min(34,W*0.026));cx.fillStyle=ink;cx.textAlign='center';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;spaced('INNER NATURE.',W/2,ey,ts*0.12)}
 }
 
-let cur=0,raf=0,on=false,anim=null,lastW=0,ty0=null;
+let cur=0,raf=0,on=false,anim=null,lastW=0,lastA=0,lastG=0,ty0=null;
 function stops(){const m=maxS(),a=[0,1,2,3,4,5,7.4,9.7,12,14.3,16.6,17.85].map(v=>v*H).filter(v=>v<m-EXIT*H*0.8);a.push(m);return a}
 function go(dir){const S=stops(),p=anim?anim.to:box.scrollTop;let to=null;
   if(dir>0){for(const v of S)if(v>p+2){to=v;break}}else{for(const v of S)if(v<p-2)to=v}
-  if(anim&&Math.sign(anim.to-anim.from)===dir){anim={from:box.scrollTop,to:anim.to,t0:performance.now(),dur:Math.min(420,anim.dur)};return}
   if(to===null)return;
   const from=box.scrollTop,d=Math.abs(to-from)/H;
-  anim={from,to,t0:performance.now(),dur:RMo?0:dir>0?(d>1.6?2300:1500):1300}}
+  anim={from,to,t0:performance.now(),dur:RMo?0:dir>0?(d>1.6?1900:1300):1150}}
 const maxS=()=>Math.max(1,box.scrollHeight-box.clientHeight);
 function frame(t){
   raf=0;if(!on)return;if(!openT)openT=t;
@@ -1546,7 +1545,7 @@ function close(){anim=null;on=false;window.ssIntroOn=false;box.hidden=true;if(ra
   if(!revealed){revealed=true;goSeries()}}
 window.ssIntro={open,close};
 // the deck must not turn pages while the opening is scrolling
-box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();if(Math.abs(e.deltaY)<4)return;const n=performance.now(),fresh=n-lastW>140;lastW=n;if(fresh)go(e.deltaY>0?1:-1)},{passive:false});
+box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();if(Math.abs(e.deltaY)<4)return;const n=performance.now(),ad=Math.abs(e.deltaY),gap=n-lastW,fresh=gap>320||(gap>140&&ad>lastA*1.5&&ad>8)||(ad>30&&lastA<12&&ad>lastA*3&&n-lastG>600);lastW=n;lastA=ad;if(fresh){lastG=n;go(e.deltaY>0?1:-1)}},{passive:false});
 box.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
 box.addEventListener('touchend',e=>{if(ty0===null)return;const dy=ty0-e.changedTouches[0].clientY;ty0=null;if(Math.abs(dy)>36)go(dy>0?1:-1)},{passive:true});
 ['pointerdown','pointerup','touchstart'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
