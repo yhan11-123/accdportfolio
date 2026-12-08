@@ -1564,7 +1564,7 @@ addEventListener('keydown',e=>{ if(!on||e.metaKey||e.ctrlKey||e.altKey) return; 
 $('ssiSkip').onclick=()=>close();
 document.getElementById('dots').addEventListener('click',e=>{ const b=e.target.closest('.dot'); if(on&&b&&b.textContent!=='Intro'){ revealed=true; close(); } },true);
 const h=(window.__ssHash||'').slice(1);
-if(h&&h!=='opening'){box.hidden=true}else open(false);
+open(false);
 
 })();
 </script>
