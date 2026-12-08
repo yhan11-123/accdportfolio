@@ -1256,12 +1256,18 @@ function intro5(c,t){
     // flat faces, not lines: each graphic is built from the drawing's own parts (segments, vein panels, leaflets), slipped off it
     { const pal=ST[[1,2,4][i]], X=u=>x0+u*w, Y=v=>y0+v*h; cx.save(); cx.fillStyle=pal.point; const ga=cx.globalAlpha, al=k=>{cx.globalAlpha=ga*(k%2?0.55:0.88)};
       if(i===0){ const pt=(g,r)=>{const t=g*Math.PI/180;return [X(0.37+Math.cos(t)*r),Y(0.56+Math.sin(t)*r*1.5)]};
-        [-52,-31,-10,11,32,53].forEach((g,k)=>{ al(k); const A=pt(g,0.1); cx.beginPath(); cx.moveTo(A[0],A[1]); for(let d=-8;d<=8;d+=2){const B=pt(g+d,0.585); cx.lineTo(B[0],B[1])} cx.closePath(); cx.fill() });
-        cx.globalAlpha=ga*0.88; cx.beginPath(); for(let g=-60;g<=60;g+=4){const B=pt(g,0.7); g===-60?cx.moveTo(B[0],B[1]):cx.lineTo(B[0],B[1])} for(let g=60;g>=-60;g-=4){const B=pt(g,0.64); cx.lineTo(B[0],B[1])} cx.closePath(); cx.fill(); }
-      if(i===1){ const V=[[[0.04,0.32],[0.02,0.5],[0.07,0.7]],[[0.2,0.4],[0.24,0.62],[0.2,0.86]],[[0.4,0.5],[0.47,0.72],[0.44,0.98]],[[0.6,0.6],[0.69,0.8],[0.68,1.04]],[[0.84,0.62],[0.96,0.76],[1.0,0.98]]], g=0.012, dx=0.02, dy=0.05;
-        for(let k=0;k<V.length-1;k++){ al(k); const a=V[k], b=V[k+1]; cx.beginPath(); cx.moveTo(X(a[0][0]+g+dx),Y(a[0][1]+dy)); cx.lineTo(X(b[0][0]-g+dx),Y(b[0][1]+dy)); cx.quadraticCurveTo(X(b[1][0]-g+dx),Y(b[1][1]+dy),X(b[2][0]-g+dx),Y(b[2][1]+dy)); cx.quadraticCurveTo(X((a[2][0]+b[2][0])/2+dx),Y(Math.max(a[2][1],b[2][1])+0.06+dy),X(a[2][0]+g+dx),Y(a[2][1]+dy)); cx.quadraticCurveTo(X(a[1][0]+g+dx),Y(a[1][1]+dy),X(a[0][0]+g+dx),Y(a[0][1]+dy)); cx.closePath(); cx.fill(); } }
-      if(i===2){ for(let k=0;k<9;k++){ al(k); const tt=0.06+k*0.088, px=0.05+0.93*tt-0.03, py=0.03+0.82*tt+0.06, L=0.5*(1-0.5*tt), tx=px-L*0.3, ty=py+L*0.9, mx=(px+tx)/2, my=(py+ty)/2, nx=0.9*0.06, ny=0.3*0.06*1.5;
-          cx.beginPath(); cx.moveTo(X(px),Y(py)); cx.quadraticCurveTo(X(mx+nx),Y(my+ny),X(tx),Y(ty)); cx.quadraticCurveTo(X(mx-nx),Y(my-ny),X(px),Y(py)); cx.closePath(); cx.fill(); } }
+        // segments as long petals that swirl round the centre, then a rind crescent that swells and tapers
+        [-58,-36,-14,8,30,52].forEach((g,k)=>{ al(k); const N=26, P=[]; for(let j=0;j<=N;j++){const u=j/N; P.push([u,g+30*Math.pow(u,1.6),9.5*Math.sqrt(u)*(1-Math.pow(u,5))])}
+          cx.beginPath(); P.forEach((p,j)=>{const B=pt(p[1]-p[2],0.09+0.5*p[0]); j?cx.lineTo(B[0],B[1]):cx.moveTo(B[0],B[1])}); for(let j=N;j>=0;j--){const p=P[j], B=pt(p[1]+p[2],0.09+0.5*p[0]); cx.lineTo(B[0],B[1])} cx.closePath(); cx.fill() });
+        cx.globalAlpha=ga*0.88; cx.beginPath(); const R=[]; for(let j=0;j<=40;j++){const v=j/40, g=-40+100*v, th=0.04*Math.pow(Math.sin(Math.PI*v),0.7), rc=0.635+0.05*v; R.push([g,rc-th,rc+th])}
+        R.forEach((p,j)=>{const B=pt(p[0],p[2]); j?cx.lineTo(B[0],B[1]):cx.moveTo(B[0],B[1])}); for(let j=40;j>=0;j--){const B=pt(R[j][0],R[j][1]); cx.lineTo(B[0],B[1])} cx.closePath(); cx.fill(); }
+      if(i===1){ // sails that sweep off the midrib in S-curves, each a little longer than the last
+        for(let k=0;k<5;k++){ al(k); const ax=0.05+0.19*k, ay=0.36+0.075*k, bx=ax+0.3+0.03*k, by=ay+0.5-0.05*k, dx=bx-ax, dy=by-ay, nx=-dy*0.67, ny=dx*1.5, s1=0.34, s2=0.1;
+          cx.beginPath(); cx.moveTo(X(ax),Y(ay)); cx.bezierCurveTo(X(ax+dx*0.1+nx*s1),Y(ay+dy*0.1+ny*s1),X(ax+dx*0.75+nx*s1*0.9),Y(ay+dy*0.75+ny*s1*0.9),X(bx),Y(by));
+          cx.bezierCurveTo(X(ax+dx*0.7+nx*s2),Y(ay+dy*0.7+ny*s2),X(ax+dx*0.3-nx*s2),Y(ay+dy*0.3-ny*s2),X(ax),Y(ay)); cx.closePath(); cx.fill(); } }
+      if(i===2){ // sickle leaflets curling off the stem, swelling toward the middle of the frond
+        for(let k=0;k<10;k++){ al(k); const tt=0.03+k*0.086, px=0.02+0.93*tt, py=0.1+0.8*tt, L=(0.26+0.34*Math.sin(Math.PI*Math.pow(tt,0.8)))*1, tx=px-L*0.5, ty=py+L*1.05, mx=(px+tx)/2, my=(py+ty)/2, nx=1.05*0.67, ny=0.5*1.5, a=L*0.42, b=L*0.14;
+          cx.beginPath(); cx.moveTo(X(px),Y(py)); cx.quadraticCurveTo(X(mx-nx*a),Y(my-ny*a),X(tx),Y(ty)); cx.quadraticCurveTo(X(mx-nx*b),Y(my-ny*b),X(px),Y(py)); cx.closePath(); cx.fill(); } }
       cx.restore(); }
     cover(I,x0,y0,w,h,1); });
   // the line of text stays in one place; only the words change as each picture passes
