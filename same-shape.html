@@ -1252,9 +1252,14 @@ function intro5(c,t){
   const IW=Math.min(W*0.62,H*0.7*1.5);
   ['citrus','leaf','fern'].forEach((k,i)=>{ const fy=(2+i)*H-c; if(fy>H||fy<-H) return; const I=F5[k]; if(!I||!I.naturalWidth) return;
     const pal=ST[[1,2,4][i]], bs=narrow?W*0.78:Math.min(W*0.44,H*0.7), sc=Math.min(bs/I.naturalWidth,bs/I.naturalHeight), w=I.naturalWidth*sc, h=I.naturalHeight*sc, x=narrow?W/2:W*0.04+IW/2, y=fy+(narrow?H*0.36:H*0.5), R=bs*0.5;
-    // her note-back language: a flat shape and point-colour bars sit behind the drawing, shifted off it
-    const gx=x+R*[0.3,-0.26,0.24][i], gy=y+R*[0.22,0.2,-0.2][i]; cx.save(); cx.globalAlpha*=0.62; cx.fillStyle=pal.shape; fillPts(shapePts(pal.sides,gx,gy,R*0.74,[0.2,0.12,0.1][i])); cx.restore();
-    cx.save(); cx.strokeStyle=pal.point; cx.lineWidth=Math.max(4,bs*0.02); const a1=[-0.5,2.2,3.6][i]; for(let j=0;j<9;j++){ const an=a1+j*0.24, r1=R*(0.86+0.08*(j%2)), r2=r1+R*0.26; cx.beginPath(); cx.moveTo(gx+Math.cos(an)*r1,gy+Math.sin(an)*r1); cx.lineTo(gx+Math.cos(an)*r2,gy+Math.sin(an)*r2); cx.stroke(); } cx.restore();
+    // her sketch: thick flat strokes that repeat the drawing's own lines, shifted off it
+    { const E=(cxx,cyy,rx,ry,a0,a1,n=14)=>{const o=[];for(let j=0;j<=n;j++){const an=(a0+(a1-a0)*j/n)*Math.PI/180;o.push([cxx+Math.cos(an)*rx,cyy+Math.sin(an)*ry])}return o};
+      const S=[
+        {d:[0.075,0.03],p:[E(0.6,0.47,0.4,0.45,-62,78)].concat([-38,2,40,76].map(g=>{const r=g*Math.PI/180;return [[0.6+Math.cos(r)*0.07,0.47+Math.sin(r)*0.08],[0.6+Math.cos(r)*0.36,0.47+Math.sin(r)*0.4]]}))},
+        {d:[0.05,0.09],p:[[[0.08,0.93],[0.3,0.72],[0.55,0.5],[0.8,0.3],[0.93,0.3]],[[0.38,0.64],[0.52,0.7],[0.58,0.86]],[[0.54,0.5],[0.7,0.56],[0.77,0.72]],[[0.7,0.37],[0.85,0.42],[0.9,0.56]]]},
+        {d:[0.06,0.08],p:[0.2,0.33,0.46,0.59,0.72,0.84].map(tt=>{const px=0.14+(0.95-0.14)*tt, py=0.82+(0.05-0.82)*tt, L=0.3*(1-0.55*tt);return [[px,py],[px+L*0.55,py+L*0.2],[px+L*0.8,py+L*0.75]]})}][i];
+      cx.save(); cx.strokeStyle=pal.point; cx.lineWidth=Math.max(6,bs*0.032); cx.lineCap='round'; cx.lineJoin='round';
+      S.p.forEach(P=>{ const Q=P.map(q=>[x-w/2+(q[0]+S.d[0])*w,y-h/2+(q[1]+S.d[1])*h]); cx.beginPath(); cx.moveTo(Q[0][0],Q[0][1]); for(let j=1;j<Q.length-1;j++){ const mx=(Q[j][0]+Q[j+1][0])/2,my=(Q[j][1]+Q[j+1][1])/2; cx.quadraticCurveTo(Q[j][0],Q[j][1],j===Q.length-2?Q[j+1][0]:mx,j===Q.length-2?Q[j+1][1]:my) } if(Q.length===2) cx.lineTo(Q[1][0],Q[1][1]); cx.stroke() }); cx.restore(); }
     if(!I._t){ const cn=document.createElement('canvas'); cn.width=I.naturalWidth; cn.height=I.naturalHeight; const g=cn.getContext('2d'); g.drawImage(I,0,0); g.globalCompositeOperation='screen'; g.fillStyle=pal.dark; g.fillRect(0,0,cn.width,cn.height); I._t=cn; }
     cx.save(); cx.globalCompositeOperation='multiply'; cx.drawImage(I._t,x-w/2,y-h/2,w,h); cx.restore(); });
   // the line of text stays in one place; only the words change as each picture passes
