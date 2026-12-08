@@ -1463,7 +1463,7 @@ function statues(c){
       const nc=-side*(r*1.08+W*0.07+pw/2);
       const left=side>0?nc-pw/2:sx0+sw*far, right=side>0?sx0+sw*far:nc+pw/2, off=W/2-(left+right)/2;
       scx=off;sx=sx0+off;nx=nc-pw/2+off;ny=scy-nh/2}
-    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null;s._in=0} else { if(!s._in){s._in=1;s._dn=l>HOLD} if(s._g0==null){ if(s._dn) s._g0=_now-1e7; else if(!anim&&l>-0.05) s._g0=_now+1800; } } const t=RMo?ss(0.06,HOLD*0.9,l):(s._g0==null?0:ss(0,1,(_now-s._g0)/7500));
+    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null;s._in=0} else { if(!s._in){s._in=1;s._dn=l>HOLD} if(s._g0==null){ if(s._dn) s._g0=_now-1e7; else if(!anim&&l>-0.05) s._g0=_now+1000; } } const t=RMo?ss(0.06,HOLD*0.9,l):(s._g0==null?0:ss(0,1,(_now-s._g0)/2300));
     const d=ss(-0.75,-0.1,l), f=ss(-0.4,0.15,l), rot=(1-f)*-0.4;
     if(d>0){cx.save();
       // a second, paler field of the same shape behind the statue: together the shapes become the section's ground
