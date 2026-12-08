@@ -1246,9 +1246,9 @@ function intro5(c,t){
   cx.fillStyle=ink; cx.textAlign='center'; cx.font=`700 ${ms}px "Inter Tight", sans-serif`; spaced('INNER NATURE',W/2,H*0.22-c+ms*0.36,ms*0.06);
   const cw=narrow?W*0.86:Math.min(W*0.46,H*0.9), cx0=W/2-cw/2, y1=H*0.42-c, hA=H*0.92;
   cover(F5.rings,cx0,y1,cw,hA,0);
-  para('Everything that grows carries a pattern.',W/2,H*1.62-c,narrow?W*0.8:Math.min(W*0.4,fs*30));
+  para('Look closely.',W/2,H*1.62-c,narrow?W*0.8:Math.min(W*0.4,fs*30));
   // frames 3 to 5 (her idea, 2026-12-07): a nature pen drawing fills the whole frame, and one clean square holds the body that carries the same pattern
-  const T=['Nature repeats its patterns in everything it makes.','We came from it too, and we still carry those patterns.','Inner Nature is a series of banknotes that keeps them in our hands.'];
+  const T=['Rings of a tree. Ridges of a fingertip.','The surface of a leaf. The surface of us.','Grass in the wind. Hair in the wind.'];
   // her layout (2026-12-07): a big square of pen drawing at the left, a small clean square inside it at top-left / centre / bottom-right, the line of text on bare paper at the right
   const Q=narrow?W*0.9:Math.min(H*0.8,W*0.5), S=Q*0.4, m=Q*0.065, qx=narrow?W*0.05:W*0.05, f=c/H-2;
   [['tr','finger'],['net','skin'],['grass','hair']].forEach((k,i)=>{ const fy=(2+i)*H-c; if(fy>H||fy<-H) return;
