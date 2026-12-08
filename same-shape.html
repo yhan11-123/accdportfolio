@@ -64,7 +64,7 @@ p{margin:0;line-height:1.55}
 .note.dis .lay.ov.zb{background:none}.note.dis .lay.ov.zb::after{display:none}
 .note.dis .lay.zb>img,.note.dis .lay.zb>canvas,.note.dis .lay.zb>.zw{transform:var(--zt)}
 .lay .loc,.lay .mag{display:none}
-.note.dis .lay.zb{transition:opacity .32s ease}.note.dis .lay.zb.zoff{opacity:0!important}.note.dis .lay.zb .loc{display:none!important}
+.note.dis .lay.zb{transition:opacity .32s ease}.note.dis .lay.zb.zoff{opacity:0!important}.note.dis:not(.zready) .lay.zb{opacity:0!important;transition:none}.note.dis .lay.zb .loc{display:none!important}
 .lhud .lnav{position:absolute;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(0,0,0,.08);background:#fff}.lhud .lnav img{display:block;width:100%;height:100%}
 .lhud .tag.on{background:var(--acc);border-color:var(--acc);color:#0D0F14;font-weight:600}.lhud .tag.on b{color:#0D0F14}
 .navr{display:none!important}.hud .state,.gauge .ang{display:none!important}.hud{justify-content:center!important}.s-note .info .eyebrow{margin-bottom:22px}
@@ -455,7 +455,7 @@ class Note{
     const c=this.cur, e=c.e*(this.ppmm||1);
     this.el.style.transform=`translateZ(${c.lift}px) rotateX(${c.rx}deg) rotateY(${c.ry}deg)`;
     const front=this.facingFront();
-    const k=clamp(c.e/3,0,1); if(this.overlay) this.el.classList.toggle('spread',c.e>2||!!this.keep3d); if(this.hy){ this.el.classList.toggle('dis',c.e>2); if(c.e>2&&!this.zb) this.mkZoom(); }
+    const k=clamp(c.e/3,0,1); if(this.overlay) this.el.classList.toggle('spread',c.e>2||!!this.keep3d); if(this.hy){ this.el.classList.toggle('dis',c.e>2); this.el.classList.toggle('zready',c.e>2&&c.e>=this.tgt.e*0.85); if(!this.zb){ if(c.e>2) this.mkZoom(); else if(!this._zq){ this._zq=1; setTimeout(()=>{ if(!this.zb) this.mkZoom(); },1200+Math.random()*1500); } } }
     for(const s of ['f','b']){
       const S=this.sides[s]; const vis=(s==='f')===front;
       if(S.side._v!==vis){ S.side.style.visibility=vis?'visible':'hidden'; S.side.style.display=vis?'':'none'; S.side._v=vis; } if(!vis) continue;
@@ -608,7 +608,7 @@ setTimeout(rowDecode,1200);
 hooks[SER]={enter(){ layoutRow(); if(RM){ introT0=performance.now(); return; } introT0=null; row.style.opacity=0; rowDecode();
     rowNotes.forEach(N=>{ N.keep3d=true; N.freezeOv=true; N.cur.e=18; N.cur.ry=-58+(showBacks?180:0); N.cur.rx=24; N.cur.lift=-300; N.tgt={...N.cur}; N.render(); }); },
   tick(now){
-    if(introT0===null){ if(!rowGo) return; introT0=now+60; }
+    if(introT0===null){ if(!rowGo) return; if(!this._w){ this._w=1; return; } if(this._w<3){ this._w++; return; } introT0=now+60; this._w=0; }
     const it = RM?1:clamp((now-introT0)/2900,0,1);
     if(!RM){ const ro=clamp((now-introT0)/450,0,1); if(row._o!==ro){ row.style.opacity=ro; row._o=ro; } }
     rowNotes.forEach((N,i)=>{
