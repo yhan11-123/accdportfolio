@@ -705,7 +705,7 @@ const noteSlides=NOTES.map((n,i)=>{
   st.arc=sec.querySelector('.arc'); st.knob=sec.querySelector('.knob'); st.ang=sec.querySelector('.ang'); st.sideName=sec.querySelector('.sideName'); st.state=sec.querySelector('.state');
   st.arc.setAttribute('stroke',n.acc);
   const btn=a=>sec.querySelector(`[data-a="${a}"]`);
-  st.setLayers=v=>{ st.layers=v; btn('layers').classList.toggle('on',v); if(v){ st.base.ry=norm(st.base.ry)>-90&&norm(st.base.ry)<90?0:180; st.base.rx=0; N.tgt.e=st.EX; st.tw={a:N.cur.e,b:st.EX,t0:performance.now(),d:1600}; } else { N.tgt.e=0; st.tw={a:N.cur.e,b:0,t0:performance.now(),d:1200}; st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; } };
+  st.setLayers=v=>{ st.layers=v; btn('layers').classList.toggle('on',v); if(v){ st.base.ry=norm(st.base.ry)>-90&&norm(st.base.ry)<90?0:180; st.base.rx=0; N.tgt.e=st.EX; if(st._prefit) st._prefit(); st.tw={a:N.cur.e,b:st.EX,t0:performance.now(),d:1100,p0:st.pairT||0,pb:0}; } else { N.tgt.e=0; st.tw={a:N.cur.e,b:0,t0:performance.now(),d:900,p0:st.pairT||0,pb:1}; st.base.rx=0; st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; } };
   st.setLight=v=>{ st.light=v; btn('light').classList.toggle('hold',v); st.stage.classList.toggle('lit',v); N.tgt.lit=v?1:0;
     if(v){ st.prevE=N.tgt.e; N.tgt.e=0; st.state.textContent='Transmitted light'; } else { if(st.layers) N.tgt.e=st.EX; st.state.textContent='Reflected light'; } };
   st.setTilt=v=>{ st.tilt=v; btn('tilt').classList.toggle('on',v); st.tiltT0=performance.now(); if(!v) st.base.ry=Math.abs(norm(st.base.ry))<=90?0:180; };
@@ -735,6 +735,17 @@ const noteSlides=NOTES.map((n,i)=>{
 });
 noteSlides.forEach((st,i)=>{
   const idx=SER+2+i; const N=st.N;
+  st._fit=()=>{ const R=st.stage.getBoundingClientRect(); let t=1e9,bo=-1e9,l=1e9,r=-1e9;
+          N.sides[N.facingFront()?'f':'b'].L.forEach(e=>{ if(e._v==='hidden') return; const q=LP(st,e); if(q.width<1) return; if(e.isBox){ const m=(q.top+q.bottom)/2, h=q.width/2; q.top=m-h; q.bottom=m+h; } t=Math.min(t,q.top); bo=Math.max(bo,q.bottom); l=Math.min(l,q.left); r=Math.max(r,q.right); });
+          const top=st.hudLv?124:96, bot=R.height-(st.hudLv?184:(N.hy?186:156));
+          const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-28))/(R.width/2));
+          st.fit=clamp((st.fit||1)*(need>0?1-Math.min(need,0.4)*0.35:(need<-0.05?1.006:1)),0.2,1); };
+  st._need=()=>{ const R=st.stage.getBoundingClientRect(); let t=1e9,bo=-1e9,l=1e9,r=-1e9;
+          N.sides[N.facingFront()?'f':'b'].L.forEach(e=>{ if(e._v==='hidden') return; const q=LP(st,e); if(q.width<1) return; if(e.isBox){ const m=(q.top+q.bottom)/2, h=q.width/2; q.top=m-h; q.bottom=m+h; } t=Math.min(t,q.top); bo=Math.max(bo,q.bottom); l=Math.min(l,q.left); r=Math.max(r,q.right); });
+          const top=st.hudLv?124:96, bot=R.height-(st.hudLv?184:(N.hy?186:156));
+          const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-28))/(R.width/2));
+          return need; };
+  st._prefit=()=>{ const ce=N.cur.e, sa=st.slotA.style.transform; st.slotA.style.transform='none'; N.cur.e=st.EX; N.render(); let lo=0.2,hi=1; for(let it=0;it<14;it++){ const mid=(lo+hi)/2; st.holder.style.transform=`scale(${((st.spreadScale||1)*mid).toFixed(4)})`; if(st._need()>-0.02) hi=mid; else lo=mid; } st.fit=lo; st.slotA.style.transform=sa; N.cur.e=ce; N.render(); st.holder.style.transform=`scale(${lerp(1,(st.spreadScale||1)*(st.fit||1),clamp(ce/st.EX,0,1)).toFixed(4)})`; };
   hooks[idx]={
     enter(){ layoutNote(st); Promise.all([0,1,2,3].map(i=>ready(N.n.d+'a_'+i))).then(()=>{ N.lastT=null; st.N2.lastT=null; });
       // arrival: one note, then its back peels away to the right
@@ -753,10 +764,10 @@ noteSlides.forEach((st,i)=>{
       }
       if(st.light){ const c=Math.abs(norm(st.base.ry))<=90?0:180; N.tgt.ry=st.base.ry-norm(st.base.ry-c)*0.9; N.tgt.rx=st.base.rx*0.1; }
       else { N.tgt.ry=st.base.ry; N.tgt.rx=st.base.rx; }
-      updatePick(st); N.lastT=N.lastT; if(st.tw){ const q=Math.min(1,(performance.now()-st.tw.t0)/st.tw.d), m=q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2; N.cur.e=st.tw.a+(st.tw.b-st.tw.a)*m; if(q>=1) st.tw=null; } N.step(st.drag?0.16:(st.tw?0.06:0.12)); if(st.sel>=0||N.xo.some(v=>Math.abs(v)>0.05)) N.render();
+      updatePick(st); N.lastT=N.lastT; if(st.tw){ const q=Math.min(1,(performance.now()-st.tw.t0)/st.tw.d), m=q<0.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2; N.cur.e=st.tw.a+(st.tw.b-st.tw.a)*m; st.pairT=st.tw.p0+(st.tw.pb-st.tw.p0)*m; if(q>=1) st.tw=null; } N.step(st.drag?0.16:(st.tw?0.06:0.12)); if(st.sel>=0||N.xo.some(v=>Math.abs(v)>0.05)) N.render();
       // front and back side by side; the pair closes into one note for the layer view
       const N2=st.N2, wantPair=!st.layers&&!(st.introT0&&now-st.introT0<420);
-      st.pairT+=((wantPair?1:0)-st.pairT)*0.085; const pt=ease(clamp(st.pairT,0,1));
+      if(!st.tw) st.pairT+=((wantPair?1:0)-st.pairT)*0.085; const pt=st.tw?clamp(st.pairT,0,1):ease(clamp(st.pairT,0,1));
       N2.tgt.ry=N.tgt.ry+180; N2.tgt.rx=N.tgt.rx; N2.tgt.lit=N.tgt.lit; N2.tgt.e=0; N2.tgt.lift=0; N.tgt.lift=0;
       N2.step(st.drag?0.16:(pt<0.98?0.09:0.12));
       const off=(31*N.ppmm+st.pairGap/2)*pt;
@@ -771,11 +782,7 @@ noteSlides.forEach((st,i)=>{
       st.knob.setAttribute('fill',mix(N.n.thread[1],N.n.thread[2],a));
       { const pr=clamp(N.cur.e/st.EX,0,1);
         // keep the whole exploded stack (and the lifted layer) inside the stage, below the label rows
-        if(pr>0.5){ const R=st.stage.getBoundingClientRect(); let t=1e9,bo=-1e9,l=1e9,r=-1e9;
-          N.sides[N.facingFront()?'f':'b'].L.forEach(e=>{ if(e._v==='hidden') return; const q=LP(st,e); if(q.width<1) return; if(e.isBox){ const m=(q.top+q.bottom)/2, h=q.width/2; q.top=m-h; q.bottom=m+h; } t=Math.min(t,q.top); bo=Math.max(bo,q.bottom); l=Math.min(l,q.left); r=Math.max(r,q.right); });
-          const top=st.hudLv?124:96, bot=R.height-(st.hudLv?184:(N.hy?186:156));
-          const need=Math.max((top-(t-R.top))/(R.height/2),((bo-R.top)-bot)/(R.height/2),(28-(l-R.left))/(R.width/2),((r-R.left)-(R.width-28))/(R.width/2));
-          st.fit=clamp((st.fit||1)*(need>0?1-Math.min(need,0.4)*0.35:(need<-0.05?1.006:1)),0.2,1); }
+        if(pr>0.5&&!st.tw) st._fit();
         st.holder.style.transform=`scale(${lerp(1,(st.spreadScale||1)*(st.fit||1),pr).toFixed(4)})`; }
       drawHud(st,now); drawThreadCard(st); drawZoomCards(st);
       const f=N.facingFront(); st.sideName.textContent=st.pairT>0.5?'front and back':(f?`front · ${N.n.body}`:`back · ${N.n.plant}`);
