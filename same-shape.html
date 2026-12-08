@@ -1249,14 +1249,14 @@ function intro5(c,t){
   para('Everything that grows carries a pattern.',W/2,H*1.62-c,narrow?W*0.8:Math.min(W*0.4,fs*30));
   // frames 3 to 5 (her idea, 2026-12-07): a nature pen drawing fills the whole frame, and one clean square holds the body that carries the same pattern
   const T=['Nature repeats its patterns in everything it makes.','We came from it too, and we still carry those patterns.','Inner Nature is a series of banknotes that keeps them in our hands.'];
-  const S=narrow?W*0.62:Math.min(H*0.5,W*0.28), f=c/H-2;
+  // her layout (2026-12-07): a big square of pen drawing at the left, a small clean square inside it at top-left / centre / bottom-right, the line of text on bare paper at the right
+  const Q=narrow?W*0.9:Math.min(H*0.8,W*0.5), S=Q*0.3, m=Q*0.065, qx=narrow?W*0.05:W*0.05, f=c/H-2;
   [['tr','finger'],['net','skin'],['grass','hair']].forEach((k,i)=>{ const fy=(2+i)*H-c; if(fy>H||fy<-H) return;
-    cx.save(); cx.globalAlpha=a0*0.62; cover(F5[k[0]],0,fy,W,H+1,1); cx.restore();
-    const bx=narrow?W/2-S/2:W*0.31-S/2, by=fy+(narrow?H*0.14:[H*0.12,H*0.5-S/2,H*0.88-S][i]);
+    const qy=fy+(narrow?H*0.1:H*0.53-Q/2);
+    cx.save(); cx.globalAlpha=a0*0.9; cover(F5[k[0]],qx,qy,Q,Q,1); cx.restore();
+    const o=[m,(Q-S)/2,Q-S-m][i], bx=qx+o, by=qy+o;
     cx.fillStyle='#F2F0EB'; cx.fillRect(bx,by,S,S); cover(F5[k[1]],bx,by,S,S,0); });
-  // the line of text stays in one place on a soft patch of clear paper; only the words change as each picture passes
-  { const tx=narrow?W/2:W*0.72, ty=narrow?H*0.14+S+H*0.16:H*0.5, mw=narrow?W*0.8:Math.min(W*0.3,fs*18), pa=ss(-1,-0.55,f)*(1-ss(2.45,2.9,f));
-    if(pa>0.003){ const R=mw*1.05, g=cx.createRadialGradient(tx,ty,R*0.3,tx,ty,R); g.addColorStop(0,'rgba(242,240,235,0.96)'); g.addColorStop(1,'rgba(242,240,235,0)'); cx.save(); cx.globalAlpha=a0*pa; cx.fillStyle=g; cx.fillRect(tx-R,ty-R,R*2,R*2); cx.restore(); }
+  { const tx=narrow?W/2:(qx+Q+W)/2, ty=narrow?H*0.1+Q+H*0.12:H*0.53, mw=narrow?W*0.8:Math.min(W-qx-Q-W*0.1,fs*18);
     T.forEach((tt,i)=>{ const d=Math.abs(f-i), a=(i===0&&f<0)?ss(-0.55,-0.2,f):(i===T.length-1&&f>i)?1-ss(0.3,0.6,f-i):1-ss(0.3,0.5,d); if(a<=0.003) return; cx.save(); cx.globalAlpha=a0*a; para(tt,tx,ty,mw); cx.restore(); }); }
   cx.restore();
 }
