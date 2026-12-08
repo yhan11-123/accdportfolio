@@ -1550,7 +1550,7 @@ function close(){anim=null;on=false;window.ssIntroOn=false;box.hidden=true;if(ra
   if(!revealed){revealed=true;goSeries()}}
 window.ssIntro={open,close};
 // the deck must not turn pages while the opening is scrolling
-box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();const n=performance.now(),ad=Math.abs(e.deltaY),gap=n-lastW,pa=lastA;lastW=n;lastA=ad;if(anim||ad<4)return;const fresh=gap>700||(gap>300&&ad>=pa)||(ad>20&&ad>pa*1.6&&n-lastG>600);if(fresh){lastG=n;go(e.deltaY>0?1:-1)}},{passive:false});
+box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();const n=e.timeStamp||performance.now(),ad=Math.abs(e.deltaY),gap=n-lastW;lastW=n;lastA=ad;if(anim||ad<2)return;if(gap>220){lastG=n;go(e.deltaY>0?1:-1)}},{passive:false});
 box.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
 box.addEventListener('touchend',e=>{if(ty0===null)return;const dy=ty0-e.changedTouches[0].clientY;ty0=null;if(Math.abs(dy)>36)go(dy>0?1:-1)},{passive:true});
 ['pointerdown','pointerup','touchstart'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
