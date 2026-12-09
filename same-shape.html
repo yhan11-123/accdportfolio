@@ -1515,7 +1515,7 @@ function statues(c){
   if(ey<H+60){const ts=Math.max(18,Math.min(34,W*0.026));cx.fillStyle=ink;cx.textAlign='center';cx.font=`700 ${ts}px "Inter Tight", sans-serif`;spaced('INNER NATURE.',W/2,ey,ts*0.12)}
 }
 
-let cur=0,raf=0,on=false,anim=null,lastW=0,lastA=0,lastG=0,ty0=null;
+let cur=0,raf=0,on=false,anim=null,lastW=0,lastA=0,lastG=0,rise=0,pend=0,ty0=null;
 function stops(){const m=maxS(),s0=A+LEAD+2+SM+TOP+1.05,a=[0,1,2,3,4,5,...ST.map((_,i)=>s0+i*GAP),s0+(ST.length-1)*GAP+1.25].map(v=>v*H).filter(v=>v<m-EXIT*H*0.8);a.push(m);return a}
 function go(dir){const S=stops(),p=anim?anim.to:box.scrollTop;let to=null;
   if(dir>0){for(const v of S)if(v>p+2){to=v;break}}else{for(const v of S)if(v<p-2)to=v}
@@ -1525,7 +1525,7 @@ function go(dir){const S=stops(),p=anim?anim.to:box.scrollTop;let to=null;
 const maxS=()=>Math.max(1,box.scrollHeight-box.clientHeight);
 function frame(t){
   raf=0;if(!on)return;if(!openT)openT=t;
-  if(anim){const u=anim.dur?Math.min(1,(performance.now()-anim.t0)/anim.dur):1,e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;box.scrollTop=anim.from+(anim.to-anim.from)*e;if(u>=1)anim=null}
+  if(anim){const u=anim.dur?Math.min(1,(performance.now()-anim.t0)/anim.dur):1,e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;box.scrollTop=anim.from+(anim.to-anim.from)*e;if(u>=1){anim=null;if(pend){const d=pend;pend=0;go(d)}}}
   const tgt=box.scrollTop;cur=tgt;
   $('ssiHint').style.opacity=(0.6*(1-ss(0,H*0.15,cur))).toFixed(2);
   cx.fillStyle='#F2F0EB';cx.fillRect(0,0,W,H);
@@ -1547,13 +1547,13 @@ function toSeries(){goSeries()}
 function cur_deck(){return window.__ssDeckCur?window.__ssDeckCur():-2}
 function goSeries(){ if(window.__ssGoSeries) window.__ssGoSeries() }
 let openT=0; const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function open(atEnd){anim=null;openT=0;on=true;window.ssIntroOn=true;box.hidden=false;box.style.opacity=1;size2();revealed=false;
+function open(atEnd){anim=null;pend=0;openT=0;on=true;window.ssIntroOn=true;box.hidden=false;box.style.opacity=1;size2();revealed=false;
   box.scrollTop=atEnd?maxS()-EXIT*H:0;cur=box.scrollTop;if(!raf)raf=requestAnimationFrame(frame);try{box.focus({preventScroll:true})}catch(e){}}
 function close(){anim=null;on=false;window.ssIntroOn=false;box.hidden=true;if(raf){cancelAnimationFrame(raf);raf=0}
   if(!revealed){revealed=true;goSeries()}}
 window.ssIntro={open,close};
 // the deck must not turn pages while the opening is scrolling
-box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();const n=e.timeStamp||performance.now(),ad=Math.abs(e.deltaY),gap=n-lastW;lastW=n;lastA=ad;if(anim||ad<2)return;if(gap>220){lastG=n;go(e.deltaY>0?1:-1)}},{passive:false});
+box.addEventListener('wheel',e=>{e.stopPropagation();e.preventDefault();const n=e.timeStamp||performance.now(),ad=Math.abs(e.deltaY),gap=n-lastW,pa=lastA;lastW=n;lastA=ad;if(ad<2)return;rise=(gap<120&&ad>pa*1.25)?rise+1:0;const fresh=gap>220||(rise>=2&&ad>15&&n-lastG>450);if(!fresh)return;lastG=n;rise=0;const dir=e.deltaY>0?1:-1;if(anim){pend=dir;return}go(dir)},{passive:false});
 box.addEventListener('touchstart',e=>{ty0=e.touches[0].clientY},{passive:true});
 box.addEventListener('touchend',e=>{if(ty0===null)return;const dy=ty0-e.changedTouches[0].clientY;ty0=null;if(Math.abs(dy)>36)go(dy>0?1:-1)},{passive:true});
 ['pointerdown','pointerup','touchstart'].forEach(ev=>box.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
