@@ -1120,7 +1120,7 @@ dots.addEventListener('click',()=>{ navShut(); setTimeout(navLabel,30); });
 document.addEventListener('pointerdown',e=>{ if(!navEl.contains(e.target)) navShut(); });
 window.addEventListener('keydown',e=>{ if(e.key==='Escape') navShut(); });
 let wheelLock=0;
-window.addEventListener('wheel',e=>{ const now=performance.now(); if(now<wheelLock||Math.abs(e.deltaY)<30) return; wheelLock=now+900; const dir=e.deltaY>0?1:-1; if(hooks[cur]&&hooks[cur].step&&hooks[cur].step(dir)) return; go(cur+dir); },{passive:true});
+let dwT=0,dwArm=true;window.addEventListener('wheel',e=>{ const now=performance.now(),ts=e.timeStamp||now; if(ts-dwT>220)dwArm=true; dwT=ts; if(!dwArm||now<wheelLock||Math.abs(e.deltaY)<8) return; dwArm=false; wheelLock=now+500; const dir=e.deltaY>0?1:-1; if(hooks[cur]&&hooks[cur].step&&hooks[cur].step(dir)) return; go(cur+dir); },{passive:true});
 window.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey) return;
   const st=noteSlides[cur-SER-2];
@@ -1405,12 +1405,12 @@ function engDraw(s,sx,sy,sw,sh,e){
   // commit every finished line (order-free: the long outline must not hold the rest back); rewind clears
   if(!E.dn||E.dn.length!==E.L.length||e<E.eT){E.dn=new Uint8Array(E.L.length);E.dx.setTransform(1,0,0,1,0,0);E.dx.clearRect(0,0,pw,ph);E.lo=0}
   E.eT=e;{const g=E.dx;g.setTransform(k*dpr,0,0,k*dpr,0,0);g.fillStyle='#1F1D1A';g.beginPath();let any=0;
-    for(let i=E.lo;i<E.L.length;i++){const L=E.L[i];if(L.s>=e)break;if(!E.dn[i]&&L.e<=e){engPoly(g,L,1);E.dn[i]=1;any=1}}
+    const _b=performance.now()+7;for(let i=E.lo;i<E.L.length;i++){const L=E.L[i];if(L.s>=e)break;if(!E.dn[i]&&L.e<=e){engPoly(g,L,1);E.dn[i]=1;any=1;if((i&63)===0&&performance.now()>_b)break}}
     if(any)g.fill();while(E.lo<E.L.length&&E.dn[E.lo])E.lo++}
   const pa=ss(0.0,0.12,e);if(pa>0){cx.globalAlpha=pa;cx.drawImage(s.paperC,sx,sy,sw,sh);cx.globalAlpha=1}
   cx.drawImage(E.done,sx,sy,sw,sh);
   cx.save();cx.translate(sx,sy);cx.scale(k,k);cx.fillStyle='#1F1D1A';cx.beginPath();
-  for(let i=E.lo;i<E.L.length;i++){const L=E.L[i];if(L.s>=e)break;if(E.dn[i])continue;const f=ss(L.s,L.e,e);if(f>0)engPoly(cx,L,f)}
+  for(let i=E.lo;i<E.L.length;i++){const L=E.L[i];if(L.s>=e)break;if(E.dn[i]||L.e<=e)continue;const f=ss(L.s,L.e,e);if(f>0)engPoly(cx,L,f)}
   cx.fill();cx.restore()}
 // the plant: grown out of the statue in the same engraved line. paper shapes cover the stone under it, ink lines appear by growth time
 function growDecode(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
@@ -1442,7 +1442,10 @@ function growDraw(s,sx,sy,sw,sh,t){
   const dx=sx-G.PX*k,dy=sy-G.PY*k,dw=(G.W+2*G.PX)*k,dh=(G.H+G.PY)*k;cx.drawImage(G.pc,dx,dy,dw,dh);cx.drawImage(G.bc,dx,dy,dw,dh);cx.drawImage(G.ic,dx,dy,dw,dh)}
 
 // decode early so the first frame of the statue doesn't stall
-setTimeout(()=>{ST.forEach(s=>{if(s.eng){s.E=engDecode(window.__SSI_ENG[s.eng]);s.G=growDecode(window.__SSI_GROW[s.eng])}})},400);
+setTimeout(()=>{ST.forEach((s,k)=>setTimeout(()=>{try{if(s.eng){if(!s.E)s.E=engDecode(window.__SSI_ENG[s.eng]);if(!s.G)s.G=growDecode(window.__SSI_GROW[s.eng])}
+  const im=s.photo;const mk=()=>{if(s.paperC||!im.naturalWidth)return;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);
+    const d=g.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){d.data[i]=242;d.data[i+1]=240;d.data[i+2]=235;d.data[i+3]=Math.min(255,Math.max(0,(d.data[i+3]-20)*2.2))}g.putImageData(d,0,0);s.paperC=c};
+  if(im.complete)mk();else im.addEventListener('load',mk,{once:true})}catch(e){}},k*120))},400);
 const NIMG={};function noteImg(k){if(!(k in NIMG)){NIMG[k]=null;try{if(typeof ASSETS!=='undefined'&&ASSETS[k]){const im=new Image();im.decoding='async';im.src=ASSETS[k];NIMG[k]=im}}catch(e){}}return NIMG[k]}
 function statues(c){
   const ink='#2A2724',fs=Math.max(10,Math.min(13,W*0.0095));
@@ -1475,8 +1478,8 @@ function statues(c){
       (()=>{const lw=Math.max(4,r*0.085),kk=r+'|'+dir;if(s._ok!==kk){const M=shapePts(s.sides,0,0,r,0),ux=dir*1,uy=-0.6,un=Math.hypot(ux,uy),gap=lw*0.5;
   const dseg=(px,py,a,b)=>{const vx=b[0]-a[0],vy=b[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*vx+(py-a[1])*vy)/(vx*vx+vy*vy)));return Math.hypot(px-a[0]-t*vx,py-a[1]-t*vy)};
   const inM=(x,y)=>{let c=false;for(let a=0,b=M.length-1;a<M.length;b=a++){const xa=M[a][0],ya=M[a][1],xb=M[b][0],yb=M[b][1];if(((ya>y)!==(yb>y))&&(x<(xb-xa)*(y-ya)/(yb-ya)+xa))c=!c}return c};
-  const clear=D=>{const O=shapePts(s.sides,ux/un*D,uy/un*D,orr,0);for(let e=0;e<O.length;e++){const a=O[e],b=O[(e+1)%O.length];for(let q=0;q<=24;q++){const x=a[0]+(b[0]-a[0])*q/24,y=a[1]+(b[1]-a[1])*q/24;if(inM(x,y))return false;let md=1e9;for(let f=0;f<M.length;f++)md=Math.min(md,dseg(x,y,M[f],M[(f+1)%M.length]));if(md<gap)return false}}return true};
-  let lo=0,hi=r*3;for(let it=0;it<30;it++){const mid=(lo+hi)/2;if(clear(mid))hi=mid;else lo=mid}hi-=r*0.2;s._ox=ux/un*hi;s._oy=uy/un*hi;s._ok=kk}})();
+  const clear=D=>{const O=shapePts(s.sides,ux/un*D,uy/un*D,orr,0);for(let e=0;e<O.length;e++){const a=O[e],b=O[(e+1)%O.length];for(let q=0;q<=10;q++){const x=a[0]+(b[0]-a[0])*q/10,y=a[1]+(b[1]-a[1])*q/10;if(inM(x,y))return false;let md=1e9;for(let f=0;f<M.length;f++)md=Math.min(md,dseg(x,y,M[f],M[(f+1)%M.length]));if(md<gap)return false}}return true};
+  let lo=0,hi=r*3;for(let it=0;it<16;it++){const mid=(lo+hi)/2;if(clear(mid))hi=mid;else lo=mid}hi-=r*0.2;s._ox=ux/un*hi;s._oy=uy/un*hi;s._ok=kk}})();
       const od=ss(0.92,1,f);if(od>0){cx.globalAlpha=od;tracePart(shapePts(s.sides,scx+s._ox,scy+s._oy,orr,0),1);cx.closePath();cx.stroke()};
       if(f>0){const PA=shapePts(s.sides,scx,scy,r*(0.9+0.1*f),rot);cx.globalAlpha=f;cx.fillStyle='#F2F0EB';fillPts(PA);cx.globalAlpha=f*0.62;cx.fillStyle=s.shape;fillPts(PA)}
       cx.restore()}
@@ -1513,7 +1516,7 @@ function statues(c){
 }
 
 let cur=0,raf=0,on=false,anim=null,lastW=0,lastA=0,lastG=0,ty0=null;
-function stops(){const m=maxS(),a=[0,1,2,3,4,5,7.4,9.7,12,14.3,16.6,17.85].map(v=>v*H).filter(v=>v<m-EXIT*H*0.8);a.push(m);return a}
+function stops(){const m=maxS(),s0=A+LEAD+2+SM+TOP+1.05,a=[0,1,2,3,4,5,...ST.map((_,i)=>s0+i*GAP),s0+(ST.length-1)*GAP+1.25].map(v=>v*H).filter(v=>v<m-EXIT*H*0.8);a.push(m);return a}
 function go(dir){const S=stops(),p=anim?anim.to:box.scrollTop;let to=null;
   if(dir>0){for(const v of S)if(v>p+2){to=v;break}}else{for(const v of S)if(v<p-2)to=v}
   if(to===null)return;
@@ -1523,7 +1526,7 @@ const maxS=()=>Math.max(1,box.scrollHeight-box.clientHeight);
 function frame(t){
   raf=0;if(!on)return;if(!openT)openT=t;
   if(anim){const u=anim.dur?Math.min(1,(performance.now()-anim.t0)/anim.dur):1,e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;box.scrollTop=anim.from+(anim.to-anim.from)*e;if(u>=1)anim=null}
-  const tgt=box.scrollTop;cur+=(tgt-cur)*0.12;if(Math.abs(tgt-cur)<0.3)cur=tgt;
+  const tgt=box.scrollTop;cur=tgt;
   $('ssiHint').style.opacity=(0.6*(1-ss(0,H*0.15,cur))).toFixed(2);
   cx.fillStyle='#F2F0EB';cx.fillRect(0,0,W,H);
   if(ready){
