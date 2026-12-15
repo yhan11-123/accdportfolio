@@ -1407,7 +1407,7 @@ function engDraw(s,sx,sy,sw,sh,e){
   E.eT=e;{const g=E.dx;g.setTransform(k*dpr,0,0,k*dpr,0,0);g.fillStyle='#1F1D1A';g.beginPath();let any=0;
     const _b=performance.now()+7;for(let i=E.lo;i<E.L.length;i++){const L=E.L[i];if(L.s>=e)break;if(!E.dn[i]&&L.e<=e){engPoly(g,L,1);E.dn[i]=1;any=1;if((i&63)===0&&performance.now()>_b)break}}
     if(any)g.fill();while(E.lo<E.L.length&&E.dn[E.lo])E.lo++}
-  const pa=ss(0.0,0.12,e);if(pa>0){cx.globalAlpha=pa;cx.drawImage(s.paperC,sx,sy,sw,sh);cx.globalAlpha=1}
+  const pa=ss(0.2,0.95,e);if(pa>0){cx.globalAlpha=pa;cx.drawImage(s.paperC,sx,sy,sw,sh);cx.globalAlpha=1}
   cx.drawImage(E.done,sx,sy,sw,sh);
   cx.save();cx.translate(sx,sy);cx.scale(k,k);cx.fillStyle='#1F1D1A';cx.beginPath();
   for(let i=E.lo;i<E.L.length;i++){const L=E.L[i];if(L.s>=e)break;if(E.dn[i]||L.e<=e)continue;const f=ss(L.s,L.e,e);if(f>0)engPoly(cx,L,f)}
