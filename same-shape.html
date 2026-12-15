@@ -1473,7 +1473,7 @@ function statues(c){
       const u=Math.min(H*0.7/640,W*0.9/1325), bh=640*u, bx=W/2-1325*u/2, by=cy-732*u/2+92*u;
       r=250*u;scx=bx+420*u;scy=by+330*u+(s.sides===3?r*0.25:0);
       sh=Math.min(Math.min(610*u,540*u/ar)*(s.sc||1),600*u);sw=sh*ar;sy=by+bh-sh;sx=bx+290*u-sw*(s.vis[0]+s.vis[1])/2;
-      nh=bh;nw=nh*0.4275;ng=22*u;nx=bx+756*u;ny=by;A2={u,bx,by,bh}}
+      {const NN_=NOTES.find(o=>o.d==s.n),hm=NN_?NN_.h:145;nw=bh*62/145;nh=nw*hm/62}ng=22*u;nx=bx+756*u;ny=by+bh-nh;A2={u,bx,by,bh}}
     const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null;s._in=0;s._e0=null} else { if(!s._in){s._in=1;s._dn=l>HOLD;s._e0=s._dn?_now-1e7:_now} if(s._g0==null){ if(s._dn) s._g0=_now-1e7; else if(!anim&&l>-0.05) s._g0=Math.max(_now+100,s._e0+1700); } } const t=RMo?ss(0.06,HOLD*0.9,l):(s._g0==null?0:ss(0,1,(_now-s._g0)/2300));
     const d=ss(-0.75,-0.1,l), f=ss(-0.4,0.15,l), rot=(1-f)*-0.4;
     if(d>0&&A2){const u=A2.u;cx.save();
