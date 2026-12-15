@@ -1474,7 +1474,7 @@ function statues(c){
       r=250*u;scx=bx+420*u;scy=by+330*u+(s.sides===3?r*0.25:0);
       sh=Math.min(Math.min(610*u,540*u/ar)*(s.sc||1),600*u);sw=sh*ar;sy=by+bh-sh;sx=bx+290*u-sw*(s.vis[0]+s.vis[1])/2;
       {const NN_=NOTES.find(o=>o.d==s.n),hm=NN_?NN_.h:145;nw=bh*62/145;nh=nw*hm/62}ng=22*u;nx=bx+756*u;ny=by+bh-nh;A2={u,bx,by,bh}}
-    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null;s._in=0;s._e0=null} else { if(!s._in){s._in=1;s._dn=l>HOLD;s._e0=s._dn?_now-1e7:_now} if(s._g0==null){ if(s._dn) s._g0=_now-1e7; else if(!anim&&l>-0.05) s._g0=Math.max(_now+100,s._e0+1700); } } const t=RMo?ss(0.06,HOLD*0.9,l):(s._g0==null?0:ss(0,1,(_now-s._g0)/2300));
+    const _now=performance.now(); if(l<-0.6||l>HOLD+0.6){s._g0=null;s._in=0;s._e0=null} else { if(!s._in){s._in=1;s._dn=l>HOLD;s._e0=s._dn?_now-1e7:_now} if(s._g0==null){ if(s._dn) s._g0=_now-(s.G&&s.G.t<=1?(0.5-Math.sin(Math.asin(1-2*s.G.t)/3))+0.002:0)*2300; else if(!anim&&l>-0.05) s._g0=Math.max(_now+100,s._e0+1700); } } const t=RMo?ss(0.06,HOLD*0.9,l):(s._g0==null?0:ss(0,1,(_now-s._g0)/2300));
     const d=ss(-0.75,-0.1,l), f=ss(-0.4,0.15,l), rot=(1-f)*-0.4;
     if(d>0&&A2){const u=A2.u;cx.save();
       if(f>0){const PA=shapePts(s.sides,scx,scy,r*(0.9+0.1*f),rot);cx.globalAlpha=f;cx.fillStyle='#F2F0EB';fillPts(PA);cx.globalAlpha=f*0.62;cx.fillStyle=s.shape;fillPts(PA)}
@@ -1521,7 +1521,7 @@ function statues(c){
     if(nx!==null){const nA=ss(-0.35,0.08,l);if(nA>0){
       ['f','b'].forEach((sd,j)=>{const I=noteComp(s.n,sd);if(!I)return;const na_=Math.max(0,Math.min(1,nA*1.6-j*0.6));if(na_<=0)return;const e_=1-(1-na_)*(1-na_), x=nx+j*(nw+ng), y=ny+(1-e_)*H*0.05;
         cx.save();cx.globalAlpha=e_;cx.shadowColor='rgba(30,24,18,.22)';cx.shadowBlur=nh*0.06;cx.shadowOffsetY=nh*0.02;cx.drawImage(I,x,y,nw,nh);cx.shadowColor='transparent';cx.restore()})}}
-    if(s.eng){engDraw(s,sx,sy,sw,sh,Math.min(ss(-0.6,0.35,l),RMo?1:ss(0,1,(_now-(s._e0==null?_now:s._e0))/1600))*1.15);const g=t;if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
+    if(s.eng){engDraw(s,sx,sy,sw,sh,Math.min(ss(-0.6,0.35,l),RMo?1:ss(0,1,(s._e0==null?1e9:_now-s._e0)/1600))*1.15);const g=t;if(g>0){growDraw(s,sx,sy,sw,sh,g)}return}
     cx.drawImage(s.photo,sx,sy,sw,sh);
     // the light on the stone settles first, evenly; then the plant grows over it from its roots
     const fade=ss(0.1,0.8,t);if(fade>0){cx.globalAlpha=fade;cx.drawImage(s.stone,sx,sy,sw,sh);cx.globalAlpha=1}
