@@ -1279,7 +1279,7 @@ function intro5(c,t){
   // her layout: the body fills the frame, a wide window of whole nature sits in its upper middle, the line centred beneath
   { const fy=5*H-c; if(fy<H&&fy>-H){ const mx=W*0.03, rh=narrow?H*0.8:H*0.86, ry=fy+(narrow?H*0.12:H*0.53-rh/2), bw=narrow?W*0.8:Math.min(W*0.48,rh*0.47*2), bh=bw/2, bx=W/2-bw/2, by=ry+rh*0.095;
       cx.save(); cx.globalAlpha=a0; cover(F5.back,mx,ry,W-mx*2,rh,0); cx.fillStyle='#F2F0EB'; cx.fillRect(bx,by,bw,bh); cx.globalAlpha=a0*0.92; cover(F5.land,bx,by,bw,bh,1); cx.restore();
-      cx.save(); cx.globalAlpha=a0; para('We are not apart from nature. We carry it inside.',W/2,ry+rh*0.78,narrow?W*0.8:W*0.6,'#F7F5F0'); cx.restore(); } }
+      cx.save(); cx.globalAlpha=a0; para('We came from nature, and it never left us.',W/2,ry+rh*0.78,narrow?W*0.8:W*0.6,'#F7F5F0'); cx.restore(); } }
   { const tx=narrow?W/2:(qx+Q+W)/2, ty=narrow?H*0.1+Q+H*0.12:H*0.53, mw=narrow?W*0.8:Math.min(W-qx-Q-W*0.1,fs*18);
     T.forEach((tt,i)=>{ const d=Math.abs(f-i), a=(i===0&&f<0)?ss(-0.55,-0.2,f):(i===T.length-1&&f>i)?1-ss(0.3,0.6,f-i):DV[i]; if(a<=0.003) return; cx.save(); cx.globalAlpha=a0*a; para(tt,tx,ty,mw); cx.restore(); }); }
   cx.restore();
