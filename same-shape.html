@@ -464,7 +464,7 @@ class Note{
       const tt=this.tiltT(), u=(tt+1)/2*4, f0=Math.min(3,Math.floor(u)), fw=u-f0;
       S.L.forEach((l,i)=>{ const lk=LAYERS[i].k, top=lk==='tactile'||TILTK[lk];
         const lv=((top||k>0.002)&&!(G&&kf>0.03&&!this.has[s][lk]))?'visible':'hidden'; if(l._v!==lv){ l.style.visibility=lv; l._v=lv; } if(lv==='hidden') return;
-        l.style.transform=pos(i,lk==='tactile'?1.4:(TILTK[lk]?1.0:0)); if(i&&!top) l.style.opacity=k;
+        l.style.transform=pos(i,lk==='tactile'?1.4:(TILTK[lk]?1.0:0)); if(i&&!top) l.style.opacity=k; if(lk==='tactile'&&this.tacFade){ const to=clamp((0.5-c.e)/0.5,0,1); l.style.opacity=(to*to*(3-2*to)).toFixed(3); }
         if(l.fr) l.fr.forEach((c,j)=>{ const o=j===f0?1:(j===f0+1?fw:0); c.style.opacity=o; const d=o>0.002?'':'none'; if(c._d!==d){ c.style.display=d; c._d=d; } }); });
       const fv=k<0.998?'visible':'hidden'; if(S.full._v!==fv){ S.full.style.visibility=fv; S.full._v=fv; }
       S.full.style.transform=`translateZ(${0.4+ (1-k)*0.2}px)`; S.full.style.opacity=1-k;
@@ -586,7 +586,7 @@ let cur=-1; const active=new Set(); const hooks=[];
 const SER=0;   // the statue Opening is the intro; Series is the first slide
 
 /* ---- slide 1: series row ---- */
-const rowNotes=NOTES.map(n=>new Note(n,{overlay:true}));
+const rowNotes=NOTES.map(n=>{const N=new Note(n,{overlay:true});N.tacFade=1;return N});
 const row=$('#row'), rowStage=$('#rowStage');
 const slots=rowNotes.map((N,i)=>{ const s=el('div','slot'); s.tabIndex=0; s.setAttribute('role','button'); s.setAttribute('aria-label',`Open the ${N.n.d} note`);
   s.appendChild(N.el); s.appendChild(el('div','cap',`<b>${N.n.d}</b>${N.n.body} × ${N.n.plant}`)); row.appendChild(s);
