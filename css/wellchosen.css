@@ -1,0 +1,478 @@
+/* =====================================================
+   Wellchosen — case study
+   Follows the final presentation (wellchosen.site/presentation):
+   its pink, its warm plate, Bricolage Grotesque for headings.
+   Sizes are in cqw, so the page fits its column at any width.
+   ===================================================== */
+
+.wc {
+    --pink: #ff4ca2;
+    --pink-text: #cb1464;      /* pink that is dark enough for small text */
+    --ink: #202020;
+    --quiet: #605b5e;
+    --line: #dad7d0;
+    --warm: #efeeea;
+    --mint: #4df5d2;
+    --yellow: #ffe100;
+    --ease: cubic-bezier(0.19, 0.79, 0.21, 1);
+    --display: "Bricolage Grotesque", sans-serif;
+    --mono: "Geist Mono", monospace;
+    --gutter: clamp(1rem, 5cqw, 5.5rem);
+    --round: clamp(1rem, 2.4cqw, 2.25rem);
+
+    width: 80%;
+    margin-left: auto;
+    container-type: inline-size;
+    color: var(--ink);
+    font-family: "Hanken Grotesk", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+}
+
+body { margin: 0; background: #fff; }
+
+.wc :where(p, h1, h2, h3, ol, ul, dl, dd, figure, blockquote, table) { margin: 0; padding: 0; }
+.wc img, .wc video { display: block; max-width: 100%; height: auto; }
+.wc :where(button) { border: 0; padding: 0; background: none; color: inherit; font: inherit; }
+.wc :is(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.wc-page { padding: 0 var(--gutter); }
+/* Every section is one frame: it fills the screen, and all of it shows. */
+.wc { --top: 0px; --frame: calc(100svh - var(--top)); }
+.wc-sec {
+    box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+    min-height: var(--frame); padding-block: clamp(1.25rem, 4.5svh, 3.5rem);
+}
+.wc-sec > * { flex: none; zoom: var(--fit, 1); } /* --fit: set by the script when a screen is short */
+
+/* ---------- Type ---------- */
+.wc h1, .wc h2 {
+    font-family: var(--display);
+    font-weight: 630;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+    text-wrap: balance;
+}
+.wc h1 { font-size: clamp(3rem, 11cqw, 10.5rem); }
+.wc h2 { max-width: 15em; font-size: clamp(2.125rem, min(5.4cqw, 8svh), 5rem); }
+.wc h2 em { font-style: normal; font-weight: inherit; color: var(--pink); }
+.wc h3 { font: 600 clamp(1.25rem, 2cqw, 1.75rem)/1.2 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.wc-label { margin-bottom: 1rem; font: 400 0.875rem/1.3 var(--mono); color: var(--pink-text); }
+.wc-lede { max-width: 36em; margin-top: 1rem; font-size: clamp(1.0625rem, 1.5cqw, 1.3125rem); line-height: 1.5; text-wrap: pretty; }
+.wc-body { margin-top: clamp(1.5rem, min(4cqw, 4.5svh), 4rem); }
+.wc-note { margin-top: 1rem; font-size: 0.875rem; color: var(--quiet); }
+
+/* ---------- Cover ---------- */
+/* Read in this order: the product, its name, then the brand as a small signature. */
+.wc-cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); align-items: center; gap: 4cqw; }
+.wc-brand h1 img { display: block; width: 100%; }
+.wc-cover .wc-tag { margin-top: 1rem; font: 600 clamp(1.25rem, 2.7cqw, 2.375rem)/1.15 "Familjen Grotesk", sans-serif; letter-spacing: -0.03em; }
+.wc-tiles { display: block; width: 100%; margin-top: clamp(1.75rem, 3.6cqw, 3rem); }
+/* One phone leads. The other stands behind it. */
+.wc-phones { display: flex; justify-content: center; align-items: flex-end; }
+.wc-phones .wc-phone { --h: min(clamp(30rem, 100svh - 8rem, 46rem), 64cqw); flex: none; }
+.wc-phones .wc-phone:first-child { --h: min(clamp(25rem, 84svh - 6.72rem, 38.6rem), 53.8cqw); margin-right: calc(var(--h) * -0.12); transform: rotate(-5deg); }
+.wc-phones .wc-phone:last-child { position: relative; transform: rotate(2deg); box-shadow: 0 2rem 4rem rgb(32 32 32 / 26%); }
+.wc-phones .wc-status { font-size: calc(var(--h) * 0.019); }
+.wc-phones .wc-status svg { width: calc(var(--h) * 0.08); }
+.wc-phones .wc-glass { margin-top: -1px; }
+.wc-phones img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.wc-tiles .coin { animation: wc-coin 7s calc(var(--i) * 0.5s) var(--ease) infinite; }
+.wc-tiles .wave { transform-box: fill-box; transform-origin: center; animation: wc-wave 1.8s calc(var(--i) * -0.23s) ease-in-out infinite alternate; }
+.wc-tiles .eyes { transform-box: fill-box; transform-origin: center; animation: wc-blink 5s infinite; }
+@keyframes wc-coin { 0%, 70% { transform: scaleX(1); } 78% { transform: scaleX(0.12); } 86%, 100% { transform: scaleX(1); } }
+@keyframes wc-wave { from { transform: scaleY(1); } to { transform: scaleY(0.82); } }
+@keyframes wc-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.12); } }
+
+/* ---------- Films ---------- */
+.wc-film { position: relative; overflow: hidden; border-radius: var(--round); background: var(--warm); width: min(100%, (var(--frame) - 17rem) * 16 / 9); }
+.wc-film video { width: 100%; aspect-ratio: 16 / 9; }
+.wc-play {
+    position: absolute; inset: 0; display: flex; align-items: flex-end; width: 100%;
+    padding: clamp(0.75rem, 2.4cqw, 2rem); cursor: pointer; text-align: left;
+}
+.wc-play span {
+    display: inline-flex; align-items: center; gap: 0.7em; min-height: 3rem; padding: 0 1.25rem;
+    border-radius: var(--radius-pill); background: var(--ink); color: #fff; font-weight: 600;
+    transition: scale 0.4s var(--ease);
+}
+.wc-play span::before { content: ""; border: solid transparent; border-width: 0.42em 0 0.42em 0.7em; border-left-color: var(--pink); }
+.wc-web .wc-play { justify-content: center; }
+.wc-play:hover span { scale: 1.05; }
+.wc-play[hidden] { display: none; }
+
+/* ---------- Proof ---------- */
+.wc-proof { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqw; align-items: end; }
+.wc-stat { font: 640 clamp(6rem, 20cqw, 19rem)/0.8 var(--display); letter-spacing: -0.05em; color: var(--pink); }
+.wc-proof .wc-stat + p { margin-top: 1.5rem; }
+.wc-big { font: 600 clamp(1.25rem, 2.3cqw, 2rem)/1.2 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.wc-source { margin-top: 1rem; font-size: 0.875rem; color: var(--quiet); }
+.wc-source a { display: inline-block; padding: 0.25rem 0; text-underline-offset: 0.2em; }
+/* Bars share one scale from zero, so their lengths compare directly. */
+.wc-bars { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+.wc-bars div { display: flex; flex-direction: column; gap: 0.5rem; }
+.wc-bars dd {
+    box-sizing: border-box; width: calc(var(--n) / 25 * 100%); padding: 0.4em 0.6em;
+    position: relative; isolation: isolate; color: var(--on, var(--ink));
+    font: 640 clamp(1.5rem, 2.6cqw, 2.375rem)/1.1 var(--display); font-variant-numeric: tabular-nums;
+}
+
+.wc-bars dd::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 0.4em; background: var(--bar, var(--pink)); }
+
+/* ---------- Six apps compared ---------- */
+/* Every app is a lane that runs up to checkout. Only one runs past it. */
+/* One line down the middle; everything keeps the same distance (--off) from it. */
+.wc-lanes {
+    --cut: 62%; --off: 0.875rem; position: relative; display: grid; grid-template-columns: var(--cut) 1fr;
+    grid-template-rows: auto repeat(6, 1fr) auto; row-gap: 0.5rem; list-style: none;
+}
+.wc-lanes::before { content: ""; position: absolute; left: var(--cut); top: 0; bottom: -0.75rem; z-index: 1; width: 2px; margin-left: -1px; background: var(--ink); }
+.wc-lanes::after {
+    content: "Checkout"; position: absolute; left: var(--cut); top: 0; z-index: 2; translate: -50%; padding: 0.375rem 0.75rem; border-radius: 99px;
+    background: var(--ink); color: #fff; font: 600 0.9375rem/1.2 var(--display);
+}
+.wc-when { grid-column: 1 / -1; display: grid; grid-template-columns: var(--cut) 1fr; align-items: end; min-height: 4.25rem; padding-bottom: 0.25rem; font: 600 clamp(1.125rem, 1.9cqw, 1.625rem)/1.2 var(--display); }
+.wc-when b { font-weight: 600; }
+.wc-when b:last-child { padding-left: var(--off); color: var(--pink-text); }
+.wc-lane { position: relative; grid-column: 1; display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; min-height: 3.25rem; margin-right: var(--off); padding: 0.5rem 1.25rem; }
+.wc-lane::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 0.875rem; background: var(--warm); }
+.wc-lanes, .wc-lane { isolation: isolate; }
+.wc-lane b { font: 600 clamp(1.0625rem, 1.5cqw, 1.375rem)/1.2 var(--display); }
+.wc-lane p { font-size: clamp(1rem, 1.3cqw, 1.1875rem); line-height: 1.35; }
+.wc-lane span { white-space: nowrap; }
+.wc-gap {
+    grid-area: 2 / 2 / span 6; display: grid; place-content: center; justify-items: center; gap: 0.75rem; margin-left: var(--off); padding: 1rem;
+    border: 2px dashed var(--pink); border-radius: 1rem; text-align: center;
+}
+.wc-gap b { color: var(--pink); font: 700 clamp(1.75rem, 4.4cqw, 3.75rem)/1 var(--display); letter-spacing: -0.03em; }
+.wc-gap p { max-width: 15em; font-size: clamp(1rem, 1.3cqw, 1.1875rem); line-height: 1.35; text-wrap: balance; }
+.wc-lane.is-us { grid-column: 1 / -1; grid-template-columns: 9.5rem calc(var(--cut) - 9.5rem) 1fr; min-height: 4.75rem; margin-right: 0; padding: 0.75rem 0; }
+.wc-lane.is-us > b { padding-left: 1.25rem; }
+.wc-lane.is-us > p:not(.wc-beyond) { padding: 0 var(--off) 0 1.25rem; }
+.wc-lane.is-us::before { border-radius: 0.875rem; background: var(--pink); }
+.wc-lane.is-us b { font-weight: 700; }
+.wc-beyond { padding: 0 1rem 0 var(--off); font-weight: 700; text-wrap: balance; }
+
+/* Bars and lanes fill from the left when their frame arrives. */
+.is-live :is(.wc-lane, .wc-bars dd)::before { clip-path: inset(0 100% 0 0); }
+.is-live .is-in :is(.wc-lane, .wc-bars dd)::before { clip-path: inset(0); transition: clip-path 0.8s calc(var(--i, 0) * 0.11s + 0.15s) cubic-bezier(0.3, 0.8, 0.2, 1); }
+
+.wc-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1rem; font-size: 0.875rem; color: var(--quiet); }
+
+
+/* ---------- Diagrams, one step at a time ---------- */
+/* The picture first, its controls right under it, as in the app demo. */
+.wc-diagram { display: grid; grid-template: "arch arch" "steps steps" "say key" / 1fr auto; gap: 1rem 1.5rem; align-items: center; }
+.wc-steps { grid-area: steps; display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.wc-steps button {
+    position: relative; min-height: 2.25rem; padding: 0 0.875rem; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); background: #fff;
+    font: 600 1.0625rem/1.2 var(--display); cursor: pointer; transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.wc-steps button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.wc-steps [aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+/* One line for the chosen step. Its room is kept, so the diagram never moves. */
+.wc-say { grid-area: say; min-height: 1.4em; font-size: clamp(1.0625rem, 1.4cqw, 1.25rem); line-height: 1.4; color: var(--quiet); }
+.wc-say.is-on { color: var(--ink); }
+
+.arch { grid-area: arch; min-width: 0; position: relative; border-radius: var(--round); background: var(--warm); overflow-x: auto; }
+.arch-svg { display: block; overflow: visible; width: 100%; max-height: calc(var(--frame) - 20rem); min-width: 42.5rem; height: auto; padding: 3cqw 2cqw; box-sizing: border-box; font-family: var(--display); }
+.wc-key-ai { grid-area: key; display: flex; align-items: center; gap: 0.5rem; font: 400 0.875rem/1.3 var(--mono); color: var(--quiet); }
+.wc-key-ai img { width: 1.75rem; height: 1.25rem; object-fit: cover; }
+.arch .node rect {fill:#fff;stroke:var(--line);stroke-width:1.5;}
+.arch .node .t {font-size:22px;font-weight:600;fill:var(--ink);letter-spacing:-.01em;}
+.arch .node .s {font:400 16px var(--mono);fill:var(--quiet);letter-spacing:-.02em;}
+.arch .node.dark rect {fill:var(--ink);stroke:var(--ink);}
+.arch .node.dark .t,.arch .node.dark .s {fill:#fff;}
+.arch .node.dark line {stroke:#ffffff33;}
+.arch .fish {fill:var(--pink);}
+.arch .legend .s {font:400 16px var(--mono);fill:var(--quiet);}
+/* Draw one head per destination, with a clear gap before the card. */
+.arch .edge {color:#c9c6bd;}
+.arch .edge :is(path,polyline) {fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.arch .edge.loop path {stroke-dasharray:6 7;}
+.arch .edge .l {font:400 15px var(--mono);fill:var(--quiet);text-anchor:middle;}
+  .arch .node,.arch .edge {transition:opacity .45s var(--ease);}
+  .arch[data-step] .node,.arch[data-step] .edge {opacity:.3;transition:opacity .45s var(--ease);}
+  .arch .edge {transition:opacity .38s var(--ease),color .38s var(--ease);}
+  .arch[data-step="1"] .s1,.arch[data-step="2"] .s2,.arch[data-step="3"] .s3,
+  .arch[data-step="4"] .s4,.arch[data-step="5"] .s5 {opacity:1;}
+  .arch[data-step="1"] .edge.s1,.arch[data-step="2"] .edge.s2,.arch[data-step="3"] .edge.s3,
+  .arch[data-step="4"] .edge.s4,.arch[data-step="5"] .edge.s5,.arch[data-step="6"] .edge.s6 {
+    color:var(--pink);
+    --draw:arch-draw;
+    --tip:arch-tip;
+    --loop:arch-flow;
+  }
+  .arch[data-step="1"] .node.s1 rect:not(.x),.arch[data-step="3"] .node.choice.s3 rect,
+  .arch[data-step="4"] .node.s4:not(.dark) rect,.arch[data-step="5"] .node.s5:not(.dark) rect {stroke:var(--ink);stroke-width:2;}
+.arch .chip text {font:600 17px var(--display);text-anchor:middle;fill:var(--ink);}
+.arch .chip.mint rect {fill:var(--mint);}
+.arch .chip.yellow rect {fill:var(--yellow);}
+.arch .chip.pink rect {fill:var(--pink);}
+.arch .chip.pink text {fill:#fff;}
+.arch .node .b {font:500 18px var(--display);fill:#fff;}
+.arch .edge-note {font:400 15px var(--mono);fill:var(--quiet);text-anchor:middle;}
+.arch[data-step="4"] .edge-note.s4 {opacity:1;}
+.arch .rules .s {fill:var(--ink);}
+.arch .rules .div {stroke:var(--line);stroke-width:1.2;}
+.arch .rules .q {font:500 17px var(--display);fill:var(--ink);}
+.arch .rules .a {font:400 15px var(--mono);fill:var(--quiet);}
+.arch .rules .a.hit {fill:var(--ink);font-weight:600;}
+.arch .rules .dot {fill:none;stroke:#c9c6bd;stroke-width:2;}
+.arch .rules .dot.hit {fill:var(--pink);stroke:var(--pink);}
+.arch .rules .tag rect {fill:var(--warm);}
+.arch .rules .tag text {font:400 14px var(--mono);fill:var(--quiet);text-anchor:middle;}
+.arch .call .div {stroke:var(--line);stroke-width:1.2;}
+.arch .call .dot {fill:none;stroke:#c9c6bd;stroke-width:2;}
+.arch .call .dot.hit {fill:var(--pink);stroke:var(--pink);}
+.arch:is([data-step="2"],[data-step="5"]) .call .chip.off {opacity:.35;}
+.arch .box3 .div {stroke:var(--line);stroke-width:1.2;}
+.arch .box3 .k {font:400 14px var(--mono);fill:var(--quiet);}
+.arch .box3 .v,.arch .box3 .q {font:500 17px var(--display);fill:var(--ink);}
+.arch .box3 .a {font:600 15px var(--mono);fill:var(--ink);}
+.arch .box3 .tag rect {fill:var(--warm);}
+.arch .box3 .tag text {font:400 14px var(--mono);fill:var(--quiet);text-anchor:middle;}
+.arch .tag rect {stroke:none !important;}
+.arch .chip rect {stroke:none !important;}
+.arch .rules .k {font:400 14px var(--mono);fill:var(--quiet);}
+.arch .rules .div.strong {stroke:var(--ink);stroke-width:1.4;}
+.arch[data-step="6"] .s6 {opacity:1;}
+.arch[data-step="6"] .node.s6 rect {stroke:var(--ink);stroke-width:2;}
+@media (prefers-reduced-motion: no-preference) {
+  .arch .edge:not(.loop) path {
+    stroke-dasharray:1 1;
+    animation:var(--draw,none) var(--duration,.42s) var(--delay,.08s) ease-in-out both;
+  }
+  .arch .edge.inputs {--duration:.36s;}
+  .arch .edge.outlet {--duration:.19s;--delay:.42s;}
+  .arch .edge.trunk {--duration:.13s;--delay:0s;}
+  .arch .edge:not(.loop) polyline {
+    animation:var(--tip,none) .1s calc(var(--duration,.42s) + var(--delay,.08s) - .07s) ease-out both;
+  }
+  .arch .edge.loop path {animation:var(--loop,none) 1.2s linear infinite;}
+}
+@keyframes arch-draw {from {stroke-dashoffset:1;} to {stroke-dashoffset:0;}}
+@keyframes arch-tip {from {opacity:0;} to {opacity:1;}}
+@keyframes arch-flow {to {stroke-dashoffset:-26;}}
+
+/* ---------- Demo ---------- */
+.wc-demo {
+    box-sizing: border-box; display: grid; grid-template: "intro phone beta" auto "now phone beta" 1fr "parts parts parts" auto / 1fr auto 1fr; gap: 1.25rem 3cqw;
+    padding: clamp(1.25rem, 2.4cqw, 2.25rem); border-radius: var(--round); background: var(--warm);
+}
+.wc-intro { grid-area: intro; }
+.wc .wc-intro h2 { font-size: clamp(1.75rem, min(3.5cqw, 5.4svh), 3rem); }
+.wc-intro .wc-lede { font-size: 1.0625rem; }
+.wc-now { grid-area: now; }
+.wc-phone { grid-area: phone; }
+.wc-beta { grid-area: beta; }
+
+.wc-chapters { grid-area: parts; }
+.wc-now, .wc-beta { max-width: 16rem; }
+.wc-now p, .wc-beta p { margin-top: 0.5rem; text-wrap: pretty; }
+.wc-beta { justify-self: end; align-self: center; }
+.wc-now { align-self: end; padding-top: 1rem; border-top: 1px solid var(--line); }
+.wc-beta svg { display: block; width: 8.5rem; margin-bottom: 1.25rem; border-radius: 1rem; background: #fff; }
+.wc-beta a { display: inline-block; margin-top: 0.75rem; padding: 0.25rem 0; font-weight: 600; text-underline-offset: 0.2em; }
+.wc-phone {
+    --h: min(clamp(26rem, var(--frame) - 13rem, 52rem), 88cqw);
+    box-sizing: border-box; display: grid; grid-template-rows: auto minmax(0, 1fr);
+    width: calc(var(--h) * 0.47); height: var(--h); padding: 0.5rem; overflow: hidden;
+    border: 0.1875rem solid #55524f; border-radius: calc(var(--h) * 0.075); background: #111;
+    box-shadow: 0 1.5rem 3rem rgb(32 32 32 / 16%);
+}
+.wc-status, .wc-glass { background: #fff; }
+.wc-status {
+    position: relative; display: flex; justify-content: space-between; align-items: center; height: calc(var(--h) * 0.058);
+    padding: 0.25rem 9% 0; border-radius: calc(var(--h) * 0.063) calc(var(--h) * 0.063) 0 0; font: 600 0.8125rem/1 "Hanken Grotesk", sans-serif;
+}
+.wc-status::after { content: ""; position: absolute; left: 50%; top: 24%; width: 27%; height: 58%; translate: -50%; border-radius: var(--radius-pill); background: #111; }
+.wc-status svg { width: 3.5rem; }
+.wc-glass { position: relative; overflow: hidden; border-radius: 0 0 calc(var(--h) * 0.063) calc(var(--h) * 0.063); }
+.wc-glass iframe, .wc-web iframe {
+    position: absolute; inset: 0 auto auto 0; width: calc(100% / var(--zoom, 1)); height: calc(100% / var(--zoom, 1));
+    border: 0; transform: scale(var(--zoom, 1)); transform-origin: 0 0;
+}
+.wc-chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; }
+.wc-chapters[hidden] { display: none; }
+.wc-chapters button {
+    position: relative; min-height: 2.25rem; padding: 0 0.875rem; border-radius: var(--radius-pill); background: #fff;
+    font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+/* Lower to look at, still 44px tall to the finger. */
+:is(.wc-chapters, .wc-steps) button::after { content: ""; position: absolute; inset: -0.25rem 0; }
+.wc-chapters button:hover { background: var(--line); }
+.wc-chapters [aria-pressed="true"], .wc-chapters [aria-pressed="true"]:hover { background: var(--ink); color: #fff; }
+
+.wc-chapters .wc-again button { background: none; text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------- Website, live in the page ---------- */
+.wc-web {
+    position: relative; overflow: hidden; flex: 1 1 24rem !important; min-height: 20rem;
+    border-radius: var(--round); background: var(--warm); box-shadow: 0 0 0 1px var(--line);
+}
+.wc-out { margin-top: 1.25rem; }
+.wc-out a {
+    display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3.25rem; padding: 0 1.5rem; border-radius: var(--radius-pill);
+    background: var(--ink); color: #fff; font-weight: 600; font-size: 1.125rem; text-decoration: none; transition: background-color 0.2s, color 0.2s;
+}
+.wc-out a:hover { background: var(--pink); color: var(--ink); }
+.wc-out svg { transition: translate 0.25s var(--ease); }
+.wc-out a:hover svg { translate: 2px -2px; }
+/* Passing by: the frame lets the page scroll. Moving the mouse in it, or a tap, wakes it. */
+.wc-web.is-calm iframe { pointer-events: none; }
+
+
+/* ---------- What changed ---------- */
+/* Two lines to compare: every Before sits right above its After. */
+.wc-fixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); gap: 0.75rem clamp(0.75rem, 1.6cqw, 1.25rem); list-style: none; }
+.wc-fixes li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+.wc .wc-fixes h3 { align-self: end; font-size: clamp(1.0625rem, 1.75cqw, 1.375rem); }
+.wc-fixes figure { display: grid; grid-template-rows: auto 1fr; align-items: center; gap: 0.75rem; padding: 1rem clamp(0.875rem, 1.6cqw, 1.25rem) 1.25rem; border-radius: 1.5rem; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.wc-fixes .is-after { box-shadow: inset 0 0 0 2px var(--pink); }
+.wc-fixes figcaption { font: 400 0.8125rem/1.3 var(--mono); color: var(--quiet); }
+.wc-fixes .is-after figcaption { color: var(--pink-text); }
+.wc-fixes img { width: 100%; }
+/* The arrow sits on the gap, half on each card. */
+.wc-fixes .is-after { position: relative; }
+.wc-fixes .is-after::before {
+    content: ""; position: absolute; left: 50%; top: -0.375rem; z-index: 1; width: 2.5rem; height: 2.5rem; translate: -50% -50%;
+    border-radius: 50%; box-shadow: 0 0 0 4px #fff;
+    background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23202020' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") center / 1.375rem no-repeat;
+}
+
+/* ---------- Design notes ---------- */
+/* One tile per idea; the tiles are made of the style they describe. */
+.wc h2.wc-small { font-size: clamp(1.75rem, min(3.6cqw, 6svh), 3.25rem); }
+.wc-notes { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(0.5rem, 1cqw, 0.875rem); list-style: none; font-size: 0.9375rem; line-height: 1.4; }
+.wc-notes ul { list-style: none; }
+.wc-notes > li { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.125rem 1.25rem 1.25rem; border-radius: 1.5rem; background: var(--warm); }
+.wc .wc-notes h3 { font-size: 1.0625rem; letter-spacing: 0; }
+.wc-notes strong { display: block; font-weight: 600; }
+.wc-notes code { font: 400 0.75rem/1.4 var(--mono); }
+.wc-notes .wc-colors { grid-column: span 5; }
+.wc-colors ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; }
+.wc-colors li { display: grid; align-content: end; min-height: 6rem; padding: 0.625rem 0.75rem; box-sizing: border-box; border-radius: 0.875rem; background: var(--c); font-size: 0.8125rem; line-height: 1.35; }
+.wc-colors li:nth-child(2) { box-shadow: inset 0 0 0 1px var(--line); }
+.wc-colors li b { font-size: 0.9375rem; font-weight: 600; }
+.wc-notes .wc-type { grid-column: span 7; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.wc-faces { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.wc-faces > div { display: flex; align-items: center; gap: 1rem; }
+.wc-aa { font: 600 4.75rem/0.9 "Familjen Grotesk", sans-serif; }
+.wc-aa.is-mono { font: 400 3.75rem/1.1 var(--mono); letter-spacing: -0.04em; }
+.wc-scale { display: flex; align-items: end; justify-content: space-between; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.wc-scale li { display: grid; justify-items: start; font-size: 0.8125rem; line-height: 1.35; }
+.wc-scale b { margin-bottom: 0.375rem; font-family: "Familjen Grotesk", sans-serif; font-weight: 600; line-height: 1; }
+.wc-scale code, .wc-scale span { color: var(--quiet); }
+.wc-notes .wc-shape { grid-column: span 7; background: #4bf6d1; }
+/* Each group is as wide as what is in it, so the space between them is equal.
+   Pictures share a bottom line, names share a top line. */
+.wc-forms { display: grid; grid-template-columns: clamp(10.5rem, 21cqw, 16rem) auto auto; grid-template-rows: auto auto; justify-content: space-between; gap: 0.75rem 1.25rem; }
+.wc-corners { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5rem; }
+.wc-corners li { display: grid; font-size: 0.75rem; line-height: 1.35; }
+.wc-corners i { height: 2.75rem; margin-bottom: 0.375rem; border: solid var(--ink); border-width: 3px 0 0 3px; }
+.wc-form { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-items: end; font-size: 0.8125rem; line-height: 1.35; }
+.wc-form p { align-self: start; text-wrap: pretty; }
+.wc-pills { display: grid; gap: 0.375rem; justify-items: start; }
+.wc-pills i { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 1rem; border-radius: 99px; background: var(--ink); color: #fff; font: 600 0.9375rem/1.3 "Familjen Grotesk", sans-serif; }
+.wc-pills i + i { background: #fff; color: var(--ink); }
+.wc-tile { display: block; width: 6.5rem; }
+.wc-notes .wc-wello { grid-column: span 5; background: var(--pink); }
+.wc-wello ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.625rem; }
+.wc-wello li { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.375rem; align-content: start; font-size: 0.8125rem; line-height: 1.25; }
+.wc-wello svg { width: 100%; }
+.wc-notes .wc-voice { grid-column: 1 / -1; background: var(--ink); color: #fff; }
+.wc-voice dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.wc-voice dt { font: 400 0.8125rem/1.5 var(--mono); color: #ffe000; }
+
+@container (max-width: 960px) {
+    .wc-notes > li { padding: 1rem; }
+    .wc-faces > div { gap: 0.625rem; }
+    .wc-aa { font-size: 3.5rem; }
+    .wc-aa.is-mono { font-size: 2.75rem; }
+    .wc-scale li:nth-child(4) { display: none; }
+    .wc-colors li { min-height: 5rem; padding: 0.5rem; }
+    .wc-forms { column-gap: 0.875rem; }
+    .wc-corners li:nth-child(2) { display: none; }
+    .wc-corners { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .wc-wello ul { gap: 0.375rem; }
+    .wc-wello li { font-size: 0.75rem; }
+}
+@container (max-width: 700px) {
+    /* On a phone the pair sits side by side, one fix per line. */
+    /* The three run on in one long screen, before above after, so the
+       pictures are large enough to read. */
+    .wc-fixes { display: grid; grid-template: none / minmax(0, 1fr); gap: 3rem; counter-reset: fix; }
+    .wc-fixes li { counter-increment: fix; grid-row: auto; grid-template-rows: none; gap: 0.75rem; }
+    .wc .wc-fixes h3 { font-size: 1.375rem; }
+    .wc-fixes h3::before { content: counter(fix) " of 3"; display: block; margin-bottom: 0.375rem; font: 400 0.8125rem/1.3 var(--mono); color: var(--quiet); }
+    .wc-fixes figure { padding: 0.75rem 0.875rem 1rem; gap: 0.5rem; border-radius: 1.25rem; }
+    .wc-notes > li, .wc-notes > li:nth-child(n) { grid-column: 1 / -1; gap: 0.5rem; padding: 0.75rem 0.875rem; border-radius: 1.125rem; }
+    .wc .wc-notes h3 { font-size: 1rem; }
+    .wc-colors li { min-height: 0; padding: 0.5rem 0.625rem; }
+    .wc-aa { font-size: 2.75rem; }
+    .wc-aa.is-mono { font-size: 2.25rem; }
+    .wc-notes .wc-faces p { font-size: 0.8125rem; line-height: 1.3; }
+    .wc-scale, .wc-colors code { display: none; }
+    .wc-forms { grid-template-columns: 1fr 1fr; }
+    .is-corners, .wc-colors > p { display: none; }
+    .wc-notes { gap: 0.4rem; }
+    .wc-pills { display: flex; }
+    .wc-pills i { padding-inline: 0.75rem; }
+    .wc-tile { width: 4.5rem; }
+    .wc-voice dl { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    .wc-voice dl div { display: grid; grid-template-columns: 4.5rem 1fr; }
+}
+@container (max-width: 760px) {
+    .wc-proof { grid-template-columns: minmax(0, 1fr); }
+    .wc-proof { gap: 2.5rem; }
+    .wc-cover { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+    .wc-brand { max-width: 26rem; }
+    .wc-phones .wc-phone { --h: min(118cqw, 40rem); }
+    .wc-phones .wc-phone:first-child { --h: min(99cqw, 33.6rem); }
+    .wc-demo { grid-template: "intro" "now" "phone" "parts" "beta" / minmax(0, 1fr); justify-items: center; text-align: center; }
+    .wc-now { min-height: 6.5rem; }
+    .wc-demo .wc-phone { --h: min(clamp(28rem, var(--frame) - 9rem, 44rem), 190cqw); }
+    .wc-beta { justify-self: center; }
+    .wc-beta svg { margin-inline: auto; }
+    .wc-steps button { padding-inline: 0.8125rem; font-size: 1rem; }
+    .wc-say { min-height: 2.8em; }
+    .wc-diagram { grid-template: "arch" "steps" "say" "key" / minmax(0, 1fr); }
+}
+@container (max-width: 560px) {
+    .wc-lanes { --cut: 58%; --off: 0.5rem; }
+    .wc-lane { grid-template-columns: minmax(0, 1fr); gap: 0.125rem; padding: 0.625rem 0.5rem 0.625rem 0.75rem; }
+    .wc-lane p { font-size: 0.9375rem; }
+    .wc-gap { padding: 0.5rem; }
+    .wc-lane.is-us { grid-template-columns: var(--cut) 1fr; }
+    .wc-lane.is-us > b { padding-left: 0.75rem; }
+    .wc-lane.is-us > p:not(.wc-beyond) { grid-row: 2; padding-left: 0.75rem; }
+    .wc-beyond { grid-area: 1 / 2 / span 2; padding-right: 0.5rem; }
+    /* A phone screen has room for the title, the app and its buttons. */
+    .wc-demo { grid-template: "intro" "phone" "parts" / minmax(0, 1fr); gap: 0.875rem; padding: 1.25rem 0.75rem; }
+    .wc-intro .wc-lede, .wc-now, .wc-beta { display: none; }
+    .wc .wc-intro h2 { font-size: 1.5rem; }
+    .wc-intro .wc-label { margin-bottom: 0.5rem; }
+    .wc-demo .wc-phone { --h: clamp(22rem, var(--frame) - 20rem, 44rem); }
+    .wc-chapters { gap: 0.375rem; }
+    .wc-chapters button { padding: 0 0.8125rem; }
+}
+
+@media (max-width: 1024px) {
+    .wc { width: 100%; --top: 3.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wc *, .wc *::before { animation: none !important; transition: none !important; }
+}
+
+/* Touch: the browser turns the frames itself. Other screens: js/wellchosen.js. */
+@media (hover: none) {
+    html { scroll-snap-type: y mandatory; scroll-padding-top: 3.0625rem; }
+    .wc-sec { scroll-snap-align: start; scroll-snap-stop: always; }
+    /* The long before-and-after run also stops at its end, so its last line is not skipped. */
+    @container (max-width: 700px) {
+        .wc-fixes li:last-child { scroll-snap-align: end; scroll-snap-stop: always; scroll-margin-bottom: clamp(1.25rem, 4.5svh, 3.5rem); }
+    }
+    .shell-sidebar > :last-child { scroll-snap-align: end; }
+}
+@media (hover: none) and (min-width: 1025px) { html { scroll-padding-top: 0; } }

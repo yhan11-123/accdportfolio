@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wellchosen — Younhee Han</title>
+<meta name="description" content="Wellchosen is an iOS app that helps people pause before they purchase. A case study by Younhee Han.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Familjen+Grotesk:wght@400;600;700&family=Geist+Mono:wght@400;600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="css/tokens.css?v=1" rel="stylesheet" type="text/css">
+<link href="css/reset.css" rel="stylesheet" type="text/css">
+<link href="css/wellchosen.css?v=41" rel="stylesheet" type="text/css">
+<link href="css/shell.css?v=4" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+<div class="shell-sidebar">
+<a class="shell-name" href="index.html">Younhee Han</a>
+<p class="shell-description">Wellchosen is an iPhone app for the moment before you buy. Save what you want, see what it does to your budget and goals, then buy it, pause or pass. Weeks later it asks whether the purchase was worth it, and uses your answer next time.</p>
+<div class="shell-meta">
+<p class="shell-label">Role</p>
+<ul class="shell-tools">
+    <li>UX/UI design</li>
+    <li>Research and usability testing</li>
+    <li>App development</li>
+    <li>Launch video and website</li>
+</ul>
+</div>
+<div class="shell-meta">
+<p class="shell-label">Team</p>
+<ul class="shell-tools">
+    <li>Younhee Han and Irene Zhou</li>
+    <li>AI Studio, ArtCenter, 2026</li>
+</ul>
+</div>
+<div class="shell-meta">
+<p class="shell-label">Tools</p>
+<ul class="shell-tools">
+    <li>Figma</li>
+    <li>Claude·Claude Code</li>
+    <li>Expo·Supabase·GitHub</li>
+    <li>Remotion</li>
+    <li>Perplexity</li>
+</ul>
+</div>
+</div>
+
+<main class="wc shell-main">
+<div class="wc-page">
+
+<!-- Cover -->
+<header class="wc-sec wc-cover">
+<div class="wc-brand">
+<h1><img src="assets/images/wellchosen/wordmark.svg" width="1762" height="234" alt="Wellchosen"></h1>
+<p class="wc-tag">Pause before you spend</p>
+<svg class="wc-tiles" viewBox="0 0 1558 330" aria-hidden="true">
+<rect x="0" width="330" height="330" rx="60" fill="#ff4ca2"/>
+<g transform="translate(0 0) scale(0.4911) translate(-48 -48)"><g transform="translate(-77 24) scale(2.5)" fill="#202020"><path d="M140.233 195.827C164.662 195.827 184.466 176.023 184.466 151.594C184.466 127.164 164.662 107.361 140.233 107.361C115.804 107.361 96 127.164 96 151.594C96 176.023 115.804 195.827 140.233 195.827Z"/><path d="M173.933 157.92C197.199 157.92 216.06 139.059 216.06 115.793C216.06 92.5275 197.199 73.6667 173.933 73.6667C150.667 73.6667 131.806 92.5275 131.806 115.793C131.806 139.059 150.667 157.92 173.933 157.92Z"/><path d="M211.845 164.223C232.784 164.223 249.759 147.248 249.759 126.309C249.759 105.369 232.784 88.3945 211.845 88.3945C190.906 88.3945 173.931 105.369 173.931 126.309C173.931 147.248 190.906 164.223 211.845 164.223Z"/><path d="M220.271 204.251C241.21 204.251 258.185 187.276 258.185 166.337C258.185 145.398 241.21 128.423 220.271 128.423C199.332 128.423 182.357 145.398 182.357 166.337C182.357 187.276 199.332 204.251 220.271 204.251Z"/><path d="M173.935 206.334C196.038 206.334 213.955 188.416 213.955 166.313C213.955 144.21 196.038 126.293 173.935 126.293C151.832 126.293 133.914 144.21 133.914 166.313C133.914 188.416 151.832 206.334 173.935 206.334Z"/><path d="M176.039 204.284C205.121 204.284 228.697 180.708 228.697 151.626C228.697 122.543 205.121 98.9671 176.039 98.9671C146.956 98.9671 123.38 122.543 123.38 151.626C123.38 180.708 146.956 204.284 176.039 204.284Z"/><path d="M243.442 147.535C243.442 142.144 246.021 137.078 250.381 133.907L284.159 109.341C287.104 107.2 291.266 108.211 292.9 111.465C293.603 112.866 293.719 114.489 293.224 115.976L283.246 145.908C282.026 149.57 282.099 153.539 283.455 157.153L293.034 182.698C293.658 184.362 293.692 186.188 293.131 187.873C291.472 192.853 285.452 194.783 281.208 191.696L250.381 169.277C246.021 166.106 243.442 161.04 243.442 155.649V147.535Z"/><g class="eyes" stroke="#fff" stroke-width="15.5" stroke-linecap="round"><path d="M130 139.500l-1 20M166.500 141l-1 20"/></g></g></g>
+<rect x="352" width="162" height="330" rx="60" fill="#202020"/>
+<g transform="translate(352 0) scale(0.4911) translate(-742 -48)"><g stroke-linecap="round"><g transform="translate(906 180)"><g class="coin" style="--i:0"><ellipse rx="82" ry="88" fill="#ffe100"/><ellipse rx="67" ry="73" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/><path d="M-18-26v52M18-26v52" stroke="#202020" stroke-width="22"/></g></g><g transform="translate(906 384)"><g class="coin" style="--i:1"><ellipse rx="82" ry="88" fill="#ff4ca2"/><ellipse rx="67" ry="73" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/><path d="M-18-26v52M18-26v52" stroke="#fff" stroke-width="22"/></g></g><g transform="translate(906 588)"><g class="coin" style="--i:2"><ellipse rx="82" ry="88" fill="#ffe100"/><ellipse rx="67" ry="73" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/><path d="M-18-26v52M18-26v52" stroke="#202020" stroke-width="22"/></g></g></g></g>
+<rect x="536" width="330" height="330" rx="60" fill="#ffe100"/>
+<g transform="translate(536 0) scale(1.0000) translate(-48 -742)"><g class="bag" stroke-linecap="round" stroke-linejoin="round"><path d="M142 884 281 866 307 977 141 997Z" fill="#202020" stroke="#202020" stroke-width="32"/><path d="M168 870c-6-76 78-86 84-9" fill="none" stroke="#202020" stroke-width="17"/><path d="M189 910l4 36M231 905l5 36" stroke="#fff" stroke-width="20"/></g></g>
+<rect x="888" width="670" height="330" rx="60" fill="#efeeea"/>
+<g transform="translate(888 0) scale(1.0000) translate(-401 -742)"><g stroke-width="43" stroke-linecap="round"><path class="wave" style="--i:0" d="M498 905.95v0.1" stroke="#202020"/><path class="wave" style="--i:1" d="M566 862.0v88" stroke="#202020"/><path class="wave" style="--i:2" d="M634 882.5v47" stroke="#202020"/><path class="wave" style="--i:3" d="M702 853.5v105" stroke="#ff4ca2"/><path class="wave" style="--i:4" d="M770 853.5v105" stroke="#ff4ca2"/><path class="wave" style="--i:5" d="M838 882.5v47" stroke="#202020"/><path class="wave" style="--i:6" d="M906 862.0v88" stroke="#202020"/><path class="wave" style="--i:7" d="M974 905.95v0.1" stroke="#202020"/></g></g>
+</svg>
+
+</div>
+<div class="wc-phones">
+<div class="wc-phone"><div class="wc-status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 66 14" fill="#202020"><path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 3.500h3V13h-3zM15 0h3v13h-3z"/><path d="M33 13l-3.200-3.300a4.600 4.600 0 0 1 6.400 0zM28 7.800a7.200 7.200 0 0 1 10 0l1.500-1.600a9.400 9.400 0 0 0-13 0zM24.800 4.500a11.800 11.800 0 0 1 16.400 0l1.500-1.600a14 14 0 0 0-19.400 0z"/><rect x="46.500" y="1" width="16" height="11" rx="3" fill="none" stroke="#202020"/><rect x="48.300" y="2.800" width="12.400" height="7.400" rx="1.500"/><path d="M64 4.500v4q1.500-.5 1.500-2t-1.500-2z"/></svg></div>
+<div class="wc-glass"><img src="assets/images/wellchosen/cover-home.webp" width="804" height="1662" alt="Home: a trip to Kyoto, 58% saved, and a pair of headphones ready to decide"></div></div>
+<div class="wc-phone"><div class="wc-status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 66 14" fill="#202020"><path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 3.500h3V13h-3zM15 0h3v13h-3z"/><path d="M33 13l-3.200-3.300a4.600 4.600 0 0 1 6.400 0zM28 7.800a7.200 7.200 0 0 1 10 0l1.500-1.600a9.400 9.400 0 0 0-13 0zM24.800 4.500a11.800 11.800 0 0 1 16.400 0l1.500-1.600a14 14 0 0 0-19.400 0z"/><rect x="46.500" y="1" width="16" height="11" rx="3" fill="none" stroke="#202020"/><rect x="48.300" y="2.800" width="12.400" height="7.400" rx="1.500"/><path d="M64 4.500v4q1.500-.5 1.500-2t-1.500-2z"/></svg></div>
+<div class="wc-glass"><img src="assets/images/wellchosen/cover-take.webp" width="804" height="1662" alt="The headphones: Our take says maybe skip it, and shows what $549 does to the Kyoto goal"></div></div>
+</div>
+</header>
+
+<!-- Launch film -->
+<section class="wc-sec">
+<p class="wc-label">Launch film</p>
+<h2>The whole idea in <em>48 seconds.</em></h2>
+<div class="wc-film wc-body">
+<video controls playsinline data-auto preload="none" poster="assets/images/wellchosen/launch-poster.webp" width="1920" height="1080" aria-label="Wellchosen launch film">
+<source src="assets/videos/wellchosen-launch.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="assets/videos/wellchosen-launch.vtt">
+</video>
+<button class="wc-play" type="button" hidden><span>Play the film</span></button>
+</div>
+</section>
+
+<!-- The problem -->
+<section class="wc-sec">
+<p class="wc-label">The problem</p>
+<h2>How do you know if something is <em>worth buying?</em></h2>
+<div class="wc-proof wc-body">
+<div>
+<p class="wc-stat">68%</p>
+<p class="wc-big">of social media impulse buyers regretted at least one purchase.</p>
+<p class="wc-source"><a href="https://www.bankrate.com/f/102997/x/b8786c3717/2023-social-media-survey-press-release.pdf#page=1" target="_blank" rel="noopener">Bankrate and YouGov, 2023</a></p>
+</div>
+<div>
+<p class="wc-big">Why shoppers regretted an online impulse buy</p>
+<dl class="wc-bars">
+<div style="--n:25"><dt>They didn’t need it</dt><dd>25%</dd></div>
+<div style="--n:23"><dt>It wasn’t worth the price</dt><dd>23%</dd></div>
+<div style="--n:17;--bar:var(--ink);--on:#fff"><dt>They couldn’t afford it</dt><dd>17%</dd></div>
+</dl>
+<p class="wc-source"><a href="https://www.martechcube.com/simplicitydx-announced-new-research-the-impulse-trap/" target="_blank" rel="noopener">SimplicityDX, 2023</a></p>
+</div>
+</div>
+</section>
+
+<!-- Six apps -->
+<section class="wc-sec">
+<p class="wc-label">What already exists</p>
+<h2>What happens <em>after checkout?</em></h2>
+<p class="wc-lede">Six apps help you up to checkout. Then they stop.</p>
+<div class="wc-body">
+<ol class="wc-lanes" aria-label="Where each app helps, before and after checkout">
+<li class="wc-when"><b>Before you buy</b><b>After you buy</b></li>
+<li class="wc-lane"><b>Cleo</b><p><span>Budget,</span> <span>goals,</span> <span>advice</span></p></li>
+<li class="wc-lane"><b>YNAB</b><p><span>Budget,</span> <span>goals,</span> <span>some advice</span></p></li>
+<li class="wc-lane"><b>Monarch</b><p><span>Budget,</span> <span>goals,</span> <span>some product details,</span> <span>advice</span></p></li>
+<li class="wc-lane"><b>Klarna</b><p><span>Some budget,</span> <span>product details</span></p></li>
+<li class="wc-lane"><b>Rocket Money</b><p><span>Budget,</span> <span>goals,</span> <span>advice</span></p></li>
+<li class="wc-lane"><b>Instacart</b><p><span>Product details,</span> <span>advice</span></p></li>
+<li class="wc-gap"><b>White space</b><p>None of the six asks how it worked out.</p></li>
+<li class="wc-lane is-us"><b>Wellchosen</b><p><span>Budget,</span> <span>goals,</span> <span>product details,</span> <span>advice</span></p><p class="wc-beyond">Asks how it worked out, then uses your answer next time</p></li>
+</ol>
+<p class="wc-key">From our review of what each app documents.</p>
+</div>
+</section>
+
+<!-- Demo -->
+<section class="wc-sec">
+<div class="wc-demo" id="wc-demo">
+<div class="wc-intro">
+<p class="wc-label">Try the app</p>
+<h2>One pair of headphones, <em>start to finish.</em></h2>
+<p class="wc-lede">Maya wants $549 headphones and is saving for a trip to Kyoto. This is the real app, so tap anything, or pick a step.</p>
+</div>
+<div class="wc-now" aria-live="polite"><h3>Home</h3><p>Maya’s goals, her saved items and this week’s spending, in one place.</p></div>
+<div class="wc-phone"><div class="wc-status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 66 14" fill="#202020"><path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 3.500h3V13h-3zM15 0h3v13h-3z"/><path d="M33 13l-3.200-3.300a4.600 4.600 0 0 1 6.400 0zM28 7.800a7.200 7.200 0 0 1 10 0l1.500-1.600a9.400 9.400 0 0 0-13 0zM24.800 4.500a11.800 11.800 0 0 1 16.400 0l1.500-1.600a14 14 0 0 0-19.400 0z"/><rect x="46.500" y="1" width="16" height="11" rx="3" fill="none" stroke="#202020"/><rect x="48.300" y="2.800" width="12.400" height="7.400" rx="1.500"/><path d="M64 4.500v4q1.500-.5 1.500-2t-1.500-2z"/></svg></div>
+<div class="wc-glass"><iframe src="wellchosen-app/" title="Wellchosen app with sample data" loading="lazy" allow="clipboard-read; clipboard-write"></iframe></div></div>
+<div class="wc-beta">
+<svg viewBox="-3 -3 43 43" role="img" aria-label="QR code that opens the Wellchosen beta in TestFlight" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM14 0h2v1h-2zM17 0h1v1h-1zM20 0h1v1h-1zM24 0h1v1h-1zM26 0h1v1h-1zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM11 1h2v1h-2zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h2v1h-2zM23 1h2v1h-2zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM13 2h2v1h-2zM17 2h1v1h-1zM21 2h2v1h-2zM25 2h3v1h-3zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM20 3h2v1h-2zM25 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM17 4h2v1h-2zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM16 5h1v1h-1zM19 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM10 7h4v1h-4zM15 7h1v1h-1zM25 7h4v1h-4zM3 8h2v1h-2zM6 8h2v1h-2zM17 8h2v1h-2zM20 8h2v1h-2zM23 8h2v1h-2zM26 8h1v1h-1zM33 8h2v1h-2zM7 9h3v1h-3zM11 9h1v1h-1zM13 9h2v1h-2zM16 9h3v1h-3zM21 9h2v1h-2zM25 9h1v1h-1zM27 9h1v1h-1zM31 9h3v1h-3zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h3v1h-3zM12 10h1v1h-1zM19 10h3v1h-3zM23 10h3v1h-3zM27 10h1v1h-1zM29 10h2v1h-2zM34 10h1v1h-1zM36 10h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM16 11h4v1h-4zM23 11h2v1h-2zM26 11h2v1h-2zM29 11h8v1h-8zM0 12h3v1h-3zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h2v1h-2zM15 12h1v1h-1zM21 12h2v1h-2zM24 12h1v1h-1zM28 12h1v1h-1zM30 12h2v1h-2zM33 12h1v1h-1zM35 12h2v1h-2zM1 13h1v1h-1zM3 13h1v1h-1zM7 13h2v1h-2zM10 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM21 13h2v1h-2zM27 13h1v1h-1zM29 13h1v1h-1zM32 13h1v1h-1zM34 13h2v1h-2zM0 14h2v1h-2zM3 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM24 14h1v1h-1zM26 14h2v1h-2zM31 14h6v1h-6zM1 15h1v1h-1zM8 15h2v1h-2zM24 15h1v1h-1zM26 15h1v1h-1zM29 15h3v1h-3zM33 15h3v1h-3zM0 16h8v1h-8zM10 16h2v1h-2zM13 16h1v1h-1zM24 16h2v1h-2zM28 16h1v1h-1zM30 16h1v1h-1zM34 16h3v1h-3zM1 17h2v1h-2zM4 17h1v1h-1zM9 17h2v1h-2zM24 17h2v1h-2zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM33 17h3v1h-3zM0 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h2v1h-2zM24 18h1v1h-1zM26 18h9v1h-9zM36 18h1v1h-1zM3 19h2v1h-2zM7 19h3v1h-3zM13 19h1v1h-1zM25 19h2v1h-2zM29 19h1v1h-1zM33 19h1v1h-1zM5 20h2v1h-2zM10 20h1v1h-1zM13 20h1v1h-1zM23 20h1v1h-1zM26 20h1v1h-1zM28 20h3v1h-3zM32 20h2v1h-2zM0 21h2v1h-2zM3 21h1v1h-1zM5 21h1v1h-1zM8 21h2v1h-2zM13 21h1v1h-1zM24 21h5v1h-5zM31 21h3v1h-3zM0 22h1v1h-1zM2 22h2v1h-2zM5 22h6v1h-6zM12 22h2v1h-2zM23 22h1v1h-1zM26 22h2v1h-2zM29 22h2v1h-2zM32 22h2v1h-2zM35 22h2v1h-2zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM24 23h1v1h-1zM26 23h4v1h-4zM31 23h1v1h-1zM33 23h3v1h-3zM0 24h2v1h-2zM4 24h6v1h-6zM11 24h2v1h-2zM14 24h3v1h-3zM23 24h1v1h-1zM25 24h2v1h-2zM28 24h1v1h-1zM30 24h4v1h-4zM0 25h5v1h-5zM7 25h2v1h-2zM11 25h2v1h-2zM20 25h2v1h-2zM24 25h7v1h-7zM32 25h2v1h-2zM35 25h1v1h-1zM0 26h2v1h-2zM3 26h2v1h-2zM6 26h3v1h-3zM11 26h2v1h-2zM14 26h1v1h-1zM19 26h2v1h-2zM22 26h1v1h-1zM25 26h4v1h-4zM30 26h1v1h-1zM35 26h2v1h-2zM0 27h1v1h-1zM2 27h1v1h-1zM5 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM14 27h5v1h-5zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM26 27h2v1h-2zM29 27h1v1h-1zM31 27h4v1h-4zM36 27h1v1h-1zM0 28h1v1h-1zM5 28h6v1h-6zM13 28h1v1h-1zM15 28h2v1h-2zM18 28h1v1h-1zM23 28h3v1h-3zM27 28h7v1h-7zM35 28h2v1h-2zM8 29h1v1h-1zM10 29h2v1h-2zM13 29h1v1h-1zM15 29h1v1h-1zM17 29h3v1h-3zM22 29h1v1h-1zM28 29h1v1h-1zM32 29h3v1h-3zM0 30h7v1h-7zM8 30h2v1h-2zM11 30h2v1h-2zM14 30h1v1h-1zM16 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM25 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h3v1h-3zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h2v1h-2zM12 31h1v1h-1zM16 31h2v1h-2zM19 31h1v1h-1zM21 31h2v1h-2zM24 31h2v1h-2zM27 31h2v1h-2zM32 31h2v1h-2zM35 31h2v1h-2zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h5v1h-5zM15 32h5v1h-5zM23 32h2v1h-2zM26 32h7v1h-7zM35 32h2v1h-2zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM11 33h5v1h-5zM19 33h2v1h-2zM22 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM30 33h1v1h-1zM33 33h2v1h-2zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM9 34h1v1h-1zM12 34h1v1h-1zM14 34h3v1h-3zM18 34h3v1h-3zM24 34h2v1h-2zM28 34h1v1h-1zM32 34h5v1h-5zM0 35h1v1h-1zM6 35h1v1h-1zM13 35h2v1h-2zM22 35h1v1h-1zM26 35h1v1h-1zM30 35h2v1h-2zM33 35h4v1h-4zM0 36h7v1h-7zM13 36h4v1h-4zM18 36h1v1h-1zM20 36h2v1h-2zM24 36h1v1h-1zM28 36h1v1h-1zM32 36h2v1h-2zM36 36h1v1h-1z" fill="#202020"/><g shape-rendering="auto" fill="#ff4ca2" transform="translate(18.5 18.5) scale(0.035) translate(-194.500 -140)"><path d="M140.233 195.827C164.662 195.827 184.466 176.023 184.466 151.594C184.466 127.164 164.662 107.361 140.233 107.361C115.804 107.361 96 127.164 96 151.594C96 176.023 115.804 195.827 140.233 195.827Z"/><path d="M173.933 157.92C197.199 157.92 216.06 139.059 216.06 115.793C216.06 92.5275 197.199 73.6667 173.933 73.6667C150.667 73.6667 131.806 92.5275 131.806 115.793C131.806 139.059 150.667 157.92 173.933 157.92Z"/><path d="M211.845 164.223C232.784 164.223 249.759 147.248 249.759 126.309C249.759 105.369 232.784 88.3945 211.845 88.3945C190.906 88.3945 173.931 105.369 173.931 126.309C173.931 147.248 190.906 164.223 211.845 164.223Z"/><path d="M220.271 204.251C241.21 204.251 258.185 187.276 258.185 166.337C258.185 145.398 241.21 128.423 220.271 128.423C199.332 128.423 182.357 145.398 182.357 166.337C182.357 187.276 199.332 204.251 220.271 204.251Z"/><path d="M173.935 206.334C196.038 206.334 213.955 188.416 213.955 166.313C213.955 144.21 196.038 126.293 173.935 126.293C151.832 126.293 133.914 144.21 133.914 166.313C133.914 188.416 151.832 206.334 173.935 206.334Z"/><path d="M176.039 204.284C205.121 204.284 228.697 180.708 228.697 151.626C228.697 122.543 205.121 98.9671 176.039 98.9671C146.956 98.9671 123.38 122.543 123.38 151.626C123.38 180.708 146.956 204.284 176.039 204.284Z"/><path d="M243.442 147.535C243.442 142.144 246.021 137.078 250.381 133.907L284.159 109.341C287.104 107.2 291.266 108.211 292.9 111.465C293.603 112.866 293.719 114.489 293.224 115.976L283.246 145.908C282.026 149.57 282.099 153.539 283.455 157.153L293.034 182.698C293.658 184.362 293.692 186.188 293.131 187.873C291.472 192.853 285.452 194.783 281.208 191.696L250.381 169.277C246.021 166.106 243.442 161.04 243.442 155.649V147.535Z"/><path d="M130 141v18M166 141v18" stroke="#fff" stroke-width="15.500" stroke-linecap="round"/></g></svg>
+<h3>On your iPhone</h3>
+<p>Scan to install the beta with TestFlight.</p>
+<a href="https://testflight.apple.com/join/gENbVnry" target="_blank" rel="noopener">Get the iPhone beta</a>
+</div>
+<ul class="wc-chapters" aria-label="Parts of the app" hidden>
+<li><button type="button" data-part="save" aria-pressed="false">Save</button></li>
+<li><button type="button" data-part="decide" aria-pressed="false">Decide</button></li>
+<li><button type="button" data-part="pause" aria-pressed="false">Pause</button></li>
+<li><button type="button" data-part="reflect" aria-pressed="false">Reflect</button></li>
+<li><button type="button" data-part="goals" aria-pressed="false">Goals</button></li>
+<li><button type="button" data-part="spending" aria-pressed="false">Spending</button></li>
+<li class="wc-again"><button type="button">Start over</button></li>
+</ul>
+</div>
+</section>
+
+<!-- AI logic -->
+<section class="wc-sec">
+<p class="wc-label">AI logic</p>
+<h2>Code makes the call. <em>AI explains it.</em></h2>
+<p class="wc-lede">The same facts always lead to the same call. Wello, the AI, puts it in plain words.</p>
+<div class="wc-diagram wc-body" id="wc-ai">
+<div class="arch" tabindex="0" role="group" aria-label="Diagram of how Our take decides">
+<svg class="arch-svg" viewBox="0 -6 1320 512" role="img" aria-label="How Our take decides: it reads your setup, goals, the item, your bank on Plus and your history. Rules in code make the call. Wello, the AI, explains it. Code checks the explanation. You see Our take, then how you respond feeds your history for the next call."><defs><symbol id="ai-fish" viewBox="20 36 152 104">
+          <path d="M58.5 127.518C75.897 127.518 90 113.415 90 96.0183C90 78.6213 75.897 64.5183 58.5 64.5183C41.103 64.5183 27 78.6213 27 96.0183C27 113.415 41.103 127.518 58.5 127.518Z"/>
+          <path d="M82.5 100.524C99.0686 100.524 112.5 87.0927 112.5 70.5242C112.5 53.9556 99.0686 40.5242 82.5 40.5242C65.9315 40.5242 52.5 53.9556 52.5 70.5242C52.5 87.0927 65.9315 100.524 82.5 100.524Z"/>
+          <path d="M109.5 105.012C124.412 105.012 136.5 92.9241 136.5 78.0125C136.5 63.1008 124.412 51.0125 109.5 51.0125C94.5883 51.0125 82.5 63.1008 82.5 78.0125C82.5 92.9241 94.5883 105.012 109.5 105.012Z"/>
+          <path d="M115.5 133.518C130.412 133.518 142.5 121.43 142.5 106.518C142.5 91.6066 130.412 79.5183 115.5 79.5183C100.588 79.5183 88.5 91.6066 88.5 106.518C88.5 121.43 100.588 133.518 115.5 133.518Z"/>
+          <path d="M82.5 135.001C98.2401 135.001 111 122.241 111 106.501C111 90.7606 98.2401 78.0007 82.5 78.0007C66.7599 78.0007 54 90.7606 54 106.501C54 122.241 66.7599 135.001 82.5 135.001Z"/>
+          <path d="M84 133.542C104.711 133.542 121.5 116.752 121.5 96.0417C121.5 75.3311 104.711 58.5417 84 58.5417C63.2893 58.5417 46.5 75.3311 46.5 96.0417C46.5 116.752 63.2893 133.542 84 133.542Z"/>
+          <path d="M132 93.1283C132 89.289 133.837 85.6816 136.942 83.4234L160.997 65.9291C163.093 64.4042 166.058 65.1245 167.221 67.4417C167.721 68.4393 167.805 69.5952 167.452 70.6541L160.346 91.9697C159.477 94.5773 159.53 97.4042 160.495 99.9779L167.317 118.17C167.761 119.354 167.785 120.655 167.385 121.855C166.204 125.401 161.917 126.775 158.894 124.577L136.942 108.612C133.837 106.354 132 102.746 132 98.9069V93.1283Z"/>
+                  <path fill="#fff" d="M56.5586 88.2817C56.5586 84.65 54.0962 81.7058 51.0586 81.7058C48.021 81.7058 45.5586 84.65 45.5586 88.2817V99.7181C45.5586 103.35 48.021 106.294 51.0586 106.294C54.0962 106.294 56.5586 103.35 56.5586 99.7181V88.2817Z"/>
+          <path fill="#fff" d="M82.4414 88.2817C82.4414 84.65 79.979 81.7058 76.9414 81.7058C73.9038 81.7058 71.4414 84.65 71.4414 88.2817V99.7181C71.4414 103.35 73.9038 106.294 76.9414 106.294C79.979 106.294 82.4414 103.35 82.4414 99.7181V88.2817Z"/>
+        </symbol></defs>
+    <g class="edge s1 inputs">
+      <path d="M291 36 H300 Q312 36 312 48 V216" pathLength="1"/>
+      <path d="M291 126 H312" pathLength="1"/>
+      <path d="M291 216 H312" pathLength="1"/>
+      <path d="M291 306 H312" pathLength="1"/>
+      <path d="M291 396 H300 Q312 396 312 384 V216" pathLength="1"/>
+    </g>
+    <g class="edge s1 outlet">
+      <path d="M312 216 H344" pathLength="1"/>
+      <polyline points="-7,-6 0,0 -7,6" transform="translate(344 216)"/>
+    </g>
+    <g class="edge s3">
+      <path d="M655 228 H672 Q685 228 685 215 V137 Q685 124 698 124 H714" pathLength="1"/>
+      <polyline points="-7,-6 0,0 -7,6" transform="translate(714 124)"/>
+    </g>
+    <g class="edge s4">
+      <path d="M840 219 V238" pathLength="1"/>
+      <polyline points="-7,-6 0,0 -7,6" transform="translate(840 238) rotate(90)"/>
+    </g>
+    <g class="edge s5">
+      <path d="M965 347 H982 Q995 347 995 334 V183 Q995 170 1008 170 H1024" pathLength="1"/>
+      <polyline points="-7,-6 0,0 -7,6" transform="translate(1024 170)"/>
+    </g>
+    <g class="edge s6">
+      <path d="M1175 323 V344" pathLength="1"/>
+      <polyline points="-7,-6 0,0 -7,6" transform="translate(1175 344) rotate(90)"/>
+    </g>
+    <g class="edge s6 loop">
+      <path d="M1175 451 V464 Q1175 477 1162 477 H156 Q143 477 143 464 V438"/>
+      <polyline points="-7,-6 0,0 -7,6" transform="translate(143 438) rotate(-90)"/>
+      <text class="l" x="659" y="499">Every choice feeds the next call</text>
+    </g>
+    <g class="node s1"><rect x="0" y="0" width="286" height="72" rx="16"/><text class="t" x="20" y="32.0">Your setup</text><text class="s" x="20" y="57.0">why · budget · tempts</text></g><g class="node s1"><rect x="0" y="90" width="286" height="72" rx="16"/><text class="t" x="20" y="122.0">Goals</text><text class="s" x="20" y="147.0">target · saved · date</text></g><g class="node s1"><rect x="0" y="180" width="286" height="72" rx="16"/><text class="t" x="20" y="212.0">This item</text><text class="s" x="20" y="237.0">price · why you want it</text></g><g class="node s1"><rect x="0" y="270" width="286" height="72" rx="16"/><text class="t" x="20" y="302.0">Bank · Plus</text><text class="s" x="20" y="327.0">balances · payday</text></g><g class="node s1 s6"><rect x="0" y="360" width="286" height="72" rx="16"/><text class="t" x="20" y="392.0">Your history</text><text class="s" x="20" y="417.0">pauses · buys · scores</text></g><g class="node s2 rules"><rect x="350" y="40" width="300" height="376" rx="18"/><text class="t" x="372" y="82">Rules</text><g class="tag"><rect x="570" y="62" width="58" height="26" rx="13"/><text x="599.0" y="80">code</text></g><line class="div" x1="372" y1="100" x2="628" y2="100"/><circle class="dot hit" cx="379" cy="121" r="6"/><text class="q" x="396" y="127">Over what’s left?</text><text class="a hit" x="628" y="127" text-anchor="end">$40 over</text><line class="div" x1="372" y1="142" x2="628" y2="142"/><circle class="dot hit" cx="379" cy="163" r="6"/><text class="q" x="396" y="169">Goal pushed back?</text><text class="a hit" x="628" y="169" text-anchor="end">5 weeks</text><line class="div" x1="372" y1="184" x2="628" y2="184"/><circle class="dot" cx="379" cy="205" r="6"/><text class="q" x="396" y="211">Similar buys lately?</text><text class="a" x="628" y="211" text-anchor="end">None</text><line class="div" x1="372" y1="226" x2="628" y2="226"/><circle class="dot" cx="379" cy="247" r="6"/><text class="q" x="396" y="253">Reflection score?</text><text class="a" x="628" y="253" text-anchor="end">None</text><line class="div" x1="372" y1="268" x2="628" y2="268"/><circle class="dot" cx="379" cy="289" r="6"/><text class="q" x="396" y="295">Said “I need it”?</text><text class="a" x="628" y="295" text-anchor="end">No</text><line class="div strong" x1="372" y1="312" x2="628" y2="312"/><text class="k" x="372" y="346">The call</text><g class="chip pink"><rect x="488" y="327" width="140" height="34" rx="17"/><text x="558" y="350">Maybe skip it</text></g><text class="k" x="372" y="394">or Looks worth it · Sleep on it</text></g><g class="node s3 box3"><rect x="720" y="34" width="240" height="180" rx="18"/><text class="t" x="742" y="74">Wello</text><use href="#ai-fish" class="fish" x="816" y="56" width="32" height="24"/><g class="tag"><rect x="898" y="54" width="40" height="26" rx="13"/><text x="918.0" y="72">AI</text></g><line class="div" x1="742" y1="90" x2="938" y2="90"/><text class="k" x="742" y="114">Gets</text><text class="v" x="742" y="138">The call + the facts</text><line class="div" x1="742" y1="150" x2="938" y2="150"/><text class="k" x="742" y="174">Writes</text><text class="v" x="742" y="198">1 line + 3 reasons</text></g><g class="node s4 box3"><rect x="720" y="244" width="240" height="222" rx="18"/><text class="t" x="742" y="284">Check</text><g class="tag"><rect x="880" y="264" width="58" height="26" rx="13"/><text x="909.0" y="282">code</text></g><line class="div" x1="742" y1="296" x2="938" y2="296"/><text class="q" x="742" y="322">Same call?</text><text class="a hit" x="938" y="322" text-anchor="end">Yes</text><line class="div" x1="742" y1="334" x2="938" y2="334"/><text class="q" x="742" y="360">Facts only?</text><text class="a hit" x="938" y="360" text-anchor="end">Yes</text><line class="div" x1="742" y1="372" x2="938" y2="372"/><text class="q" x="742" y="398">Names the goal?</text><text class="a hit" x="938" y="398" text-anchor="end">Yes</text><line class="div" x1="742" y1="410" x2="938" y2="410"/><text class="k" x="742" y="434">No → retry once, then</text><text class="k" x="742" y="454">the call, no AI reasons</text></g><g class="node dark s5"><rect x="1030" y="22" width="290" height="296" rx="22"/><text class="t" x="1052" y="62">Our take</text><g class="chip pink"><rect x="1052" y="78" width="140" height="34" rx="17"/><text x="1122" y="101">Maybe skip it</text></g><text class="b" x="1052" y="146">It’s $40 over what’s left,</text><text class="b" x="1052" y="172">and Trip slips 5 weeks.</text><line x1="1052" y1="200" x2="1298" y2="200"/><text class="s" x="1052" y="232">$40 over until payday</text><text class="s" x="1052" y="258">Trip goal: 5 weeks later</text><text class="s" x="1052" y="284">No similar buys lately</text><use href="#ai-fish" class="fish" x="1264" y="42" width="34" height="28"/></g><g class="node s6 box3"><rect x="1030" y="350" width="290" height="96" rx="18"/><text class="t" x="1052" y="388">You respond</text><text class="k" x="1052" y="414">Buy it · Pause · Pass</text><text class="k" x="1052" y="434">Worth it? 1–10</text></g></svg>
+</div>
+<ol class="wc-steps">
+    <li><button type="button" aria-pressed="false" data-say="Your budget, goals, item and history.">Reads</button></li>
+    <li><button type="button" aria-pressed="false" data-say="Five checks lead to one of three calls.">Rules</button></li>
+    <li><button type="button" aria-pressed="false" data-say="AI writes one line and three reasons.">Wello</button></li>
+    <li><button type="button" aria-pressed="false" data-say="Code makes sure the words match the call.">Check</button></li>
+    <li><button type="button" aria-pressed="false" data-say="Every reason points to a fact.">Our take</button></li>
+    <li><button type="button" aria-pressed="false" data-say="Your choice shapes the next call.">You</button></li>
+</ol>
+<p class="wc-say" aria-live="polite">Pick a step to follow it through the diagram.</p>
+<p class="wc-key-ai"><img src="assets/images/wellchosen/wello.svg" width="28" height="20" alt="">Marks where the AI is at work</p>
+</div>
+</section>
+
+<!-- Website -->
+<section class="wc-sec">
+<p class="wc-label">Website</p>
+<h2>A site that lets you <em>try the pause.</em></h2>
+<div class="wc-web wc-body" data-calm>
+<iframe src="https://wellchosen.site/" title="The Wellchosen website" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
+<p class="wc-out"><a href="https://wellchosen.site/" target="_blank" rel="noopener">Open wellchosen.site <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12 12 4M5.500 4H12v6.500"/></svg></a></p>
+</section>
+
+<!-- What changed: two lines, before over after -->
+<section class="wc-sec">
+<p class="wc-label">Usability test</p>
+<h2 class="wc-small">Four people tested it. <em>Three things changed.</em></h2>
+<ul class="wc-fixes wc-body">
+<li><h3>Stars looked like reviews</h3>
+<figure class="is-before"><figcaption>Before</figcaption><img src="assets/images/wellchosen/before-stars.webp" width="1440" height="500" alt="A recommendation with three of five stars and the words Think it over" loading="lazy"></figure>
+<figure class="is-after"><figcaption>After</figcaption><img src="assets/images/wellchosen/after-our-take.webp" width="1432" height="472" alt="Our take: Sleep on it. You called it a treat, and you’d be $180 over budget." loading="lazy"></figure>
+<p>Now it gives one clear answer.</p></li>
+<li><h3>“Think more” felt like a task</h3>
+<figure class="is-before"><figcaption>Before</figcaption><img src="assets/images/wellchosen/before-think-more.webp" width="1440" height="300" alt="Three buttons: Buy, Think more, Pass" loading="lazy"></figure>
+<figure class="is-after"><figcaption>After</figcaption><img src="assets/images/wellchosen/after-pause.webp" width="1432" height="208" alt="Three buttons: Buy it, Pause, Pass" loading="lazy"></figure>
+<p>Now the item waits and comes back.</p></li>
+<li><h3>The goal came too late</h3>
+<figure class="is-before"><figcaption>Before</figcaption><img src="assets/images/wellchosen/before-pass.webp" width="1080" height="712" alt="Pass on this pair? The buttons are Mark as Passed and Keep saved. No goal is shown." loading="lazy"></figure>
+<figure class="is-after"><figcaption>After</figcaption><img src="assets/images/wellchosen/after-goal.webp" width="1098" height="594" alt="Goal: $1,200, plus 15 percent. $600 already saved, $180 for this purchase." loading="lazy"></figure>
+<p>Now you see it before you decide.</p></li>
+</ul>
+</section>
+
+<!-- The style, in small pieces -->
+<section class="wc-sec">
+<p class="wc-label">Design style</p>
+<h2 class="wc-small">The style, <em>piece by piece.</em></h2>
+<ul class="wc-notes wc-body">
+<li class="wc-colors"><h3>Color</h3>
+<ul>
+<li style="--c:#fff;"><b>White</b><span>Canvas</span><code>#FFFFFF</code></li>
+<li style="--c:#efeeea;"><b>Beige</b><span>Quiet cards</span><code>#EFEEEA</code></li>
+<li style="--c:#202020;color:#fff"><b>Ink</b><span>Text</span><code>#202020</code></li>
+<li style="--c:#ff4ca2;"><b>Pink</b><span>Main action</span><code>#FF4CA2</code></li>
+<li style="--c:#ffe000;"><b>Yellow</b><span>“Sleep on it”</span><code>#FFE000</code></li>
+<li style="--c:#4bf6d1;"><b>Mint</b><span>“Looks worth it”</span><code>#4BF6D1</code></li>
+</ul>
+<p>Quiet base, loud moments. Pink marks the one main action on a screen.</p></li>
+<li class="wc-type"><h3>Type</h3>
+<div class="wc-faces"><div><b class="wc-aa">Aa</b><p><strong>Familjen Grotesk</strong>Everything you read</p></div><div><b class="wc-aa is-mono">09</b><p><strong>Geist Mono</strong>Dates, details, labels</p></div></div>
+<ul class="wc-scale"><li><b style="font-size:4.5rem">Ag</b><span>Display</span><code>72</code></li><li><b style="font-size:3.0rem">Ag</b><span>Amount</span><code>48</code></li><li><b style="font-size:2.0rem">Ag</b><span>Heading</span><code>32</code></li><li><b style="font-size:1.5rem">Ag</b><span>Title</span><code>24</code></li><li><b style="font-size:1.0625rem">Ag</b><span>Body</span><code>17</code></li><li><b style="font-size:0.875rem;font-family:var(--mono);font-weight:400">09</b><span>Mono</span><code>14</code></li></ul></li>
+<li class="wc-shape"><h3>Shape</h3>
+<div class="wc-forms">
+<div class="wc-form is-corners"><ul class="wc-corners"><li><i style="border-top-left-radius:8px"></i><code>8</code></li><li><i style="border-top-left-radius:12px"></i><code>12</code></li><li><i style="border-top-left-radius:16px"></i><code>16</code></li><li><i style="border-top-left-radius:24px"></i><code>24</code></li><li><i style="border-top-left-radius:32px"></i><code>32</code></li></ul><p><strong>Corners</strong>Bigger surface, rounder corner</p></div>
+<div class="wc-form"><div class="wc-pills" aria-hidden="true"><i>Buy it</i><i><svg viewBox="0 0 10 12" width="10" height="12" fill="currentColor" aria-hidden="true"><rect width="3" height="12" rx="1.5"/><rect x="7" width="3" height="12" rx="1.5"/></svg>Pause</i></div><p><strong>Pills</strong>Anything you press</p></div>
+<div class="wc-form"><svg class="wc-tile" viewBox="0 0 171 128" aria-hidden="true"><path d="M23 0H148C163.333 0 171 7.667 171 23V63C171 73.667 165.667 79 155 79H148C134.667 79 128 85.667 128 99V108C128 121.333 121.333 128 108 128H23C7.667 128 0 120.333 0 105V23C0 7.667 7.667 0 23 0Z" fill="#fff"/><circle cx="152" cy="108" r="18" fill="#202020"/><path d="M146 114l12-12m-9 0h9v9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p><strong>Cutout card</strong>Leaves room for its button</p></div>
+</div></li>
+<li class="wc-wello"><h3>Wello</h3>
+<ul>
+<li><svg viewBox="20 34 154 108" aria-hidden="true"><g fill="#202020"><path d="M58.5 127.518C75.897 127.518 90 113.415 90 96.0183C90 78.6213 75.897 64.5183 58.5 64.5183C41.103 64.5183 27 78.6213 27 96.0183C27 113.415 41.103 127.518 58.5 127.518Z"/><path d="M82.5 100.524C99.0686 100.524 112.5 87.0927 112.5 70.5242C112.5 53.9556 99.0686 40.5242 82.5 40.5242C65.9315 40.5242 52.5 53.9556 52.5 70.5242C52.5 87.0927 65.9315 100.524 82.5 100.524Z"/><path d="M109.5 105.012C124.412 105.012 136.5 92.9241 136.5 78.0125C136.5 63.1008 124.412 51.0125 109.5 51.0125C94.5883 51.0125 82.5 63.1008 82.5 78.0125C82.5 92.9241 94.5883 105.012 109.5 105.012Z"/><path d="M115.5 133.518C130.412 133.518 142.5 121.43 142.5 106.518C142.5 91.6066 130.412 79.5183 115.5 79.5183C100.588 79.5183 88.5 91.6066 88.5 106.518C88.5 121.43 100.588 133.518 115.5 133.518Z"/><path d="M82.5 135.001C98.2401 135.001 111 122.241 111 106.501C111 90.7606 98.2401 78.0007 82.5 78.0007C66.7599 78.0007 54 90.7606 54 106.501C54 122.241 66.7599 135.001 82.5 135.001Z"/><path d="M84 133.542C104.711 133.542 121.5 116.752 121.5 96.0417C121.5 75.3311 104.711 58.5417 84 58.5417C63.2893 58.5417 46.5 75.3311 46.5 96.0417C46.5 116.752 63.2893 133.542 84 133.542Z"/><path d="M132 93.1283C132 89.289 133.837 85.6816 136.942 83.4234L160.997 65.9291C163.093 64.4042 166.058 65.1245 167.221 67.4417C167.721 68.4393 167.805 69.5952 167.452 70.6541L160.346 91.9697C159.477 94.5773 159.53 97.4042 160.495 99.9779L167.317 118.17C167.761 119.354 167.785 120.655 167.385 121.855C166.204 125.401 161.917 126.775 158.894 124.577L136.942 108.612C133.837 106.354 132 102.746 132 98.9069V93.1283Z"/></g><g fill="#fff"><path d="M56.5586 88.2817C56.5586 84.65 54.0962 81.7058 51.0586 81.7058C48.021 81.7058 45.5586 84.65 45.5586 88.2817V99.7181C45.5586 103.35 48.021 106.294 51.0586 106.294C54.0962 106.294 56.5586 103.35 56.5586 99.7181V88.2817Z"/><path d="M82.4414 88.2817C82.4414 84.65 79.979 81.7058 76.9414 81.7058C73.9038 81.7058 71.4414 84.65 71.4414 88.2817V99.7181C71.4414 103.35 73.9038 106.294 76.9414 106.294C79.979 106.294 82.4414 103.35 82.4414 99.7181V88.2817Z"/></g></svg><span>Ready</span></li>
+<li><svg viewBox="20 34 154 108" aria-hidden="true"><g fill="#202020"><path d="M58.5 127.518C75.897 127.518 90 113.415 90 96.0183C90 78.6213 75.897 64.5183 58.5 64.5183C41.103 64.5183 27 78.6213 27 96.0183C27 113.415 41.103 127.518 58.5 127.518Z"/><path d="M82.5 100.524C99.0686 100.524 112.5 87.0927 112.5 70.5242C112.5 53.9556 99.0686 40.5242 82.5 40.5242C65.9315 40.5242 52.5 53.9556 52.5 70.5242C52.5 87.0927 65.9315 100.524 82.5 100.524Z"/><path d="M109.5 105.012C124.412 105.012 136.5 92.9241 136.5 78.0125C136.5 63.1008 124.412 51.0125 109.5 51.0125C94.5883 51.0125 82.5 63.1008 82.5 78.0125C82.5 92.9241 94.5883 105.012 109.5 105.012Z"/><path d="M115.5 133.518C130.412 133.518 142.5 121.43 142.5 106.518C142.5 91.6066 130.412 79.5183 115.5 79.5183C100.588 79.5183 88.5 91.6066 88.5 106.518C88.5 121.43 100.588 133.518 115.5 133.518Z"/><path d="M82.5 135.001C98.2401 135.001 111 122.241 111 106.501C111 90.7606 98.2401 78.0007 82.5 78.0007C66.7599 78.0007 54 90.7606 54 106.501C54 122.241 66.7599 135.001 82.5 135.001Z"/><path d="M84 133.542C104.711 133.542 121.5 116.752 121.5 96.0417C121.5 75.3311 104.711 58.5417 84 58.5417C63.2893 58.5417 46.5 75.3311 46.5 96.0417C46.5 116.752 63.2893 133.542 84 133.542Z"/><path d="M132 93.1283C132 89.289 133.837 85.6816 136.942 83.4234L160.997 65.9291C163.093 64.4042 166.058 65.1245 167.221 67.4417C167.721 68.4393 167.805 69.5952 167.452 70.6541L160.346 91.9697C159.477 94.5773 159.53 97.4042 160.495 99.9779L167.317 118.17C167.761 119.354 167.785 120.655 167.385 121.855C166.204 125.401 161.917 126.775 158.894 124.577L136.942 108.612C133.837 106.354 132 102.746 132 98.9069V93.1283Z"/></g><g fill="#fff"><path d="M53.9702 93.6765C53.9702 89.5669 50.6387 86.2354 46.5291 86.2354C42.4194 86.2354 39.0879 89.5669 39.0879 93.6765V99.5001C39.0879 103.61 42.4194 106.941 46.5291 106.941C50.6387 106.941 53.9702 103.61 53.9702 99.5001V93.6765Z"/><path d="M79.2056 86.5589C79.2056 82.4492 75.8741 79.1177 71.7644 79.1177C67.6548 79.1177 64.3232 82.4492 64.3232 86.5589V99.5C64.3232 103.61 67.6548 106.941 71.7644 106.941C75.8741 106.941 79.2056 103.61 79.2056 99.5V86.5589Z"/></g></svg><span>Thinking</span></li>
+<li><svg viewBox="20 34 154 108" aria-hidden="true"><g fill="#202020"><path d="M58.5 127.518C75.897 127.518 90 113.415 90 96.0183C90 78.6213 75.897 64.5183 58.5 64.5183C41.103 64.5183 27 78.6213 27 96.0183C27 113.415 41.103 127.518 58.5 127.518Z"/><path d="M82.5 100.524C99.0686 100.524 112.5 87.0927 112.5 70.5242C112.5 53.9556 99.0686 40.5242 82.5 40.5242C65.9315 40.5242 52.5 53.9556 52.5 70.5242C52.5 87.0927 65.9315 100.524 82.5 100.524Z"/><path d="M109.5 105.012C124.412 105.012 136.5 92.9241 136.5 78.0125C136.5 63.1008 124.412 51.0125 109.5 51.0125C94.5883 51.0125 82.5 63.1008 82.5 78.0125C82.5 92.9241 94.5883 105.012 109.5 105.012Z"/><path d="M115.5 133.518C130.412 133.518 142.5 121.43 142.5 106.518C142.5 91.6066 130.412 79.5183 115.5 79.5183C100.588 79.5183 88.5 91.6066 88.5 106.518C88.5 121.43 100.588 133.518 115.5 133.518Z"/><path d="M82.5 135.001C98.2401 135.001 111 122.241 111 106.501C111 90.7606 98.2401 78.0007 82.5 78.0007C66.7599 78.0007 54 90.7606 54 106.501C54 122.241 66.7599 135.001 82.5 135.001Z"/><path d="M84 133.542C104.711 133.542 121.5 116.752 121.5 96.0417C121.5 75.3311 104.711 58.5417 84 58.5417C63.2893 58.5417 46.5 75.3311 46.5 96.0417C46.5 116.752 63.2893 133.542 84 133.542Z"/><path d="M132 93.1283C132 89.289 133.837 85.6816 136.942 83.4234L160.997 65.9291C163.093 64.4042 166.058 65.1245 167.221 67.4417C167.721 68.4393 167.805 69.5952 167.452 70.6541L160.346 91.9697C159.477 94.5773 159.53 97.4042 160.495 99.9779L167.317 118.17C167.761 119.354 167.785 120.655 167.385 121.855C166.204 125.401 161.917 126.775 158.894 124.577L136.942 108.612C133.837 106.354 132 102.746 132 98.9069V93.1283Z"/></g><g fill="#fff"><path d="M39.0879 100.471C39.0879 87.9607 41.6761 81.7058 46.8526 81.7058C52.0291 81.7058 54.6173 87.9607 54.6173 100.471C54.6173 104.353 53.1075 105.647 50.0879 104.353C47.931 95.7254 45.7742 95.7254 43.6173 104.353C40.5977 105.647 39.0879 104.353 39.0879 100.471Z"/><path d="M63.6768 100.471C63.6768 87.9607 66.265 81.7058 71.4415 81.7058C76.6179 81.7058 79.2062 87.9607 79.2062 100.471C79.2062 104.353 77.6964 105.647 74.6768 104.353C72.5199 95.7254 70.363 95.7254 68.2062 104.353C65.1866 105.647 63.6768 104.353 63.6768 100.471Z"/></g></svg><span>Good fit</span></li>
+<li><svg viewBox="20 34 154 108" aria-hidden="true"><g fill="#202020"><path d="M58.5 127.518C75.897 127.518 90 113.415 90 96.0183C90 78.6213 75.897 64.5183 58.5 64.5183C41.103 64.5183 27 78.6213 27 96.0183C27 113.415 41.103 127.518 58.5 127.518Z"/><path d="M82.5 100.524C99.0686 100.524 112.5 87.0927 112.5 70.5242C112.5 53.9556 99.0686 40.5242 82.5 40.5242C65.9315 40.5242 52.5 53.9556 52.5 70.5242C52.5 87.0927 65.9315 100.524 82.5 100.524Z"/><path d="M109.5 105.012C124.412 105.012 136.5 92.9241 136.5 78.0125C136.5 63.1008 124.412 51.0125 109.5 51.0125C94.5883 51.0125 82.5 63.1008 82.5 78.0125C82.5 92.9241 94.5883 105.012 109.5 105.012Z"/><path d="M115.5 133.518C130.412 133.518 142.5 121.43 142.5 106.518C142.5 91.6066 130.412 79.5183 115.5 79.5183C100.588 79.5183 88.5 91.6066 88.5 106.518C88.5 121.43 100.588 133.518 115.5 133.518Z"/><path d="M82.5 135.001C98.2401 135.001 111 122.241 111 106.501C111 90.7606 98.2401 78.0007 82.5 78.0007C66.7599 78.0007 54 90.7606 54 106.501C54 122.241 66.7599 135.001 82.5 135.001Z"/><path d="M84 133.542C104.711 133.542 121.5 116.752 121.5 96.0417C121.5 75.3311 104.711 58.5417 84 58.5417C63.2893 58.5417 46.5 75.3311 46.5 96.0417C46.5 116.752 63.2893 133.542 84 133.542Z"/><path d="M132 93.1283C132 89.289 133.837 85.6816 136.942 83.4234L160.997 65.9291C163.093 64.4042 166.058 65.1245 167.221 67.4417C167.721 68.4393 167.805 69.5952 167.452 70.6541L160.346 91.9697C159.477 94.5773 159.53 97.4042 160.495 99.9779L167.317 118.17C167.761 119.354 167.785 120.655 167.385 121.855C166.204 125.401 161.917 126.775 158.894 124.577L136.942 108.612C133.837 106.354 132 102.746 132 98.9069V93.1283Z"/></g><g fill="#fff"><path d="M39.0879 82.353C39.0879 80.6275 40.1663 80.4118 42.3232 81.706L53.9702 88.1765V103.059C53.9702 108.235 51.382 110.824 46.2055 110.824C41.4604 110.824 39.0879 108.235 39.0879 103.059V82.353Z"/><path d="M64.3232 88.1765L75.9703 81.706C78.1272 80.4118 79.2056 80.6275 79.2056 82.353V103.059C79.2056 108.235 76.6174 110.824 71.4409 110.824C66.6958 110.824 64.3232 108.235 64.3232 103.059V88.1765Z"/></g></svg><span>Not convinced</span></li>
+<li><svg viewBox="20 34 154 108" aria-hidden="true"><g fill="#202020"><path d="M58.5 127.518C75.897 127.518 90 113.415 90 96.0183C90 78.6213 75.897 64.5183 58.5 64.5183C41.103 64.5183 27 78.6213 27 96.0183C27 113.415 41.103 127.518 58.5 127.518Z"/><path d="M82.5 100.524C99.0686 100.524 112.5 87.0927 112.5 70.5242C112.5 53.9556 99.0686 40.5242 82.5 40.5242C65.9315 40.5242 52.5 53.9556 52.5 70.5242C52.5 87.0927 65.9315 100.524 82.5 100.524Z"/><path d="M109.5 105.012C124.412 105.012 136.5 92.9241 136.5 78.0125C136.5 63.1008 124.412 51.0125 109.5 51.0125C94.5883 51.0125 82.5 63.1008 82.5 78.0125C82.5 92.9241 94.5883 105.012 109.5 105.012Z"/><path d="M115.5 133.518C130.412 133.518 142.5 121.43 142.5 106.518C142.5 91.6066 130.412 79.5183 115.5 79.5183C100.588 79.5183 88.5 91.6066 88.5 106.518C88.5 121.43 100.588 133.518 115.5 133.518Z"/><path d="M82.5 135.001C98.2401 135.001 111 122.241 111 106.501C111 90.7606 98.2401 78.0007 82.5 78.0007C66.7599 78.0007 54 90.7606 54 106.501C54 122.241 66.7599 135.001 82.5 135.001Z"/><path d="M84 133.542C104.711 133.542 121.5 116.752 121.5 96.0417C121.5 75.3311 104.711 58.5417 84 58.5417C63.2893 58.5417 46.5 75.3311 46.5 96.0417C46.5 116.752 63.2893 133.542 84 133.542Z"/><path d="M132 93.1283C132 89.289 133.837 85.6816 136.942 83.4234L160.997 65.9291C163.093 64.4042 166.058 65.1245 167.221 67.4417C167.721 68.4393 167.805 69.5952 167.452 70.6541L160.346 91.9697C159.477 94.5773 159.53 97.4042 160.495 99.9779L167.317 118.17C167.761 119.354 167.785 120.655 167.385 121.855C166.204 125.401 161.917 126.775 158.894 124.577L136.942 108.612C133.837 106.354 132 102.746 132 98.9069V93.1283Z"/></g><g fill="#fff"><path d="M53.9702 96.9119C53.9702 92.8022 50.6387 89.4707 46.5291 89.4707C42.4194 89.4707 39.0879 92.8022 39.0879 96.9119V98.8531C39.0879 102.963 42.4194 106.294 46.5291 106.294C50.6387 106.294 53.9702 102.963 53.9702 98.8531V96.9119Z"/><path d="M79.2056 89.147C79.2056 85.0373 75.8741 81.7058 71.7644 81.7058C67.6548 81.7058 64.3232 85.0373 64.3232 89.147V100.147C64.3232 104.257 67.6548 107.588 71.7644 107.588C75.8741 107.588 79.2056 104.257 79.2056 100.147V89.147Z"/></g></svg><span>Unsure</span></li>
+</ul>
+<p>The fish shows where AI is speaking. Only its eyes change.</p></li>
+<li class="wc-voice"><h3>Voice</h3><dl><div><dt>Gentle</dt><dd>No rush. Sleep on it and see how you feel.</dd></div><div><dt>Direct</dt><dd>You have one like it already. Wait three days.</dd></div><div><dt>Playful</dt><dd>Your goal just gasped a little. Sleep on it?</dd></div></dl></li>
+</ul>
+</section>
+
+</div>
+</main>
+
+<script src="js/wellchosen.js?v=15" defer></script>
+</body>
+</html>

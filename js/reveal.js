@@ -71,4 +71,19 @@
         if (t.grid) t.el.setAttribute('data-rv-grid', '');
         io.observe(t.el);
     });
+
+    /* The last lines of a page can never climb past the bottom margin
+       above, so reaching the end of the page shows them too. */
+    function atEnd() {
+        if (window.innerHeight + window.scrollY < document.documentElement.scrollHeight - 2) return;
+        targets.forEach(function (t) {
+            if (t.el.classList.contains('rv-in')) return;
+            var r = t.el.getBoundingClientRect();
+            if (r.top > window.innerHeight + 28 || r.bottom < 0) return;   /* 28px: not risen yet */
+            t.el.classList.add('rv-in');
+            io.unobserve(t.el);
+        });
+    }
+    window.addEventListener('scroll', atEnd, { passive: true });
+    atEnd();
 })();

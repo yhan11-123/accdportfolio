@@ -176,13 +176,13 @@
         var from = scrollY, way = step * STEP - from, first;
         halt();
         target = step;
+        began = performance.now();
         if (jump || calm.matches || Math.abs(way) < 1) {
             scrollTo({ top: step * STEP, behavior: 'instant' });
             return;
         }
         var time = Math.min(1200, 840 * Math.sqrt(Math.abs(way) / STEP));
         root.style.scrollSnapType = 'none';
-        began = performance.now();
         run = requestAnimationFrame(function frame(now) {
             if (first === undefined) first = now;
             var k = Math.min(1, (now - first) / time);
@@ -198,23 +198,37 @@
         root.style.scrollSnapType = '';
     }
     /* One turn of the wheel or one swipe is one project, at the same pace
-       as a click. A swipe goes on sending ever smaller amounts after the
-       fingers have left; those are let go. A new push, or a wheel kept
-       turning, moves on. */
-    var lastWheel = 0, lastSize = 0, sum = 0, spent = false;
+       as a click. A trackpad starts softly, speeds up, and keeps sending
+       after the fingers have left, not always evenly. All of that is the
+       same push. A new one is: a pause first, the other direction, or a
+       clear and lasting rise after the old push has died down. */
+    var last = 0, sum = 0, spent = false, way = 0, recent = [], low = Infinity;
+    function fresh() { sum = 0; spent = false; recent = []; low = Infinity; }
     addEventListener('wheel', function (e) {
         if (!root.classList.contains('is-reel') || e.ctrlKey) return;
         e.preventDefault();
-        var now = performance.now(), size = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 40 : 1);
-        if (now - lastWheel > 150 || size > lastSize * 1.5 + 10) { sum = 0; spent = false; }
-        else if (spent && size >= 60 && size >= lastSize && now - began > 420) { sum = 0; spent = false; }
-        lastWheel = now;
-        lastSize = size;
+        var now = performance.now(), size = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 40 : 1), dir = e.deltaY > 0 ? 1 : -1;
+        if (!size) return;
+        if (now - last > (now - began < 1500 ? 220 : 120)) fresh();
+        else if (spent && now - began > 650) {
+            recent.push(size);
+            if (recent.length > 5) recent.shift();
+            if (dir !== way) fresh();
+            else if (recent.length === 5) {
+                var least = Math.min.apply(null, recent), most = Math.max.apply(null, recent);
+                var steady = least === most && size >= 60 && now - began > 900; /* a mouse wheel kept turning */
+                if (least > low * 1.6 + 12 || steady) fresh();
+                else low = Math.min(low, most);
+            }
+        }
+        last = now;
         if (spent) return;
-        sum += e.deltaY > 0 ? size : -size;
-        if (Math.abs(sum) < 24 || (run && now - began < 260)) return;
+        if (run && now - began < 400) { sum = 0; return; }
+        sum += dir * size;
+        if (Math.abs(sum) < 24) return;
         spent = true;
-        go((run ? target : Math.round(at())) + (sum > 0 ? 1 : -1));
+        way = dir;
+        go((run ? target : Math.round(at())) + dir);
     }, { passive: false });
 
     /* Go to an item. A neighbour is one step of scroll away; anything
