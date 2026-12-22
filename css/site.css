@@ -353,7 +353,15 @@ h1, h2 { font-weight: 500; }
     .is-fold .can { margin-top: clamp(2.5rem, 7vh, 6rem); }
     .is-fold .can ol { margin-top: -0.625rem; min-width: 0; }
     .skill { font-size: clamp(1.625rem, 2.6vw, 3.25rem); line-height: 1.5; }
-    .is-fold .strip { margin-bottom: 2rem; padding-right: calc(var(--edge) + 4rem); }
+    /* The open skill reaches back to the line where the menu starts (23% of
+       the page, so 54% of this half), and its name slides along with it. */
+    .is-fold .skill--bar { left: -54%; padding-left: 54%; }
+    .is-fold .is-on .skill--bar { pointer-events: auto; }
+    .is-fold .skill > :first-child, .is-fold .skill--bar > :first-child { display: block; transition-duration: 0.55s; } /* as wide as the row, so % is the row's */
+    .is-fold .is-on .skill > :first-child, .is-fold .is-on .skill--bar > :first-child { translate: calc(-54% + 0.625rem); }
+    .is-fold .proofs { margin-left: -54%; }
+    /* As wide as there is room for, but never taller than the window. */
+    .is-fold .strip { margin-bottom: 2rem; padding-right: max(var(--edge) + 4rem, 100% - (100vh - 10rem) * 1.5); }
     /* The pictures are large here, so the list starts closed and a plus says that it opens. */
     .is-fold .skill::after { content: ""; position: absolute; top: 50%; right: 0.625rem; width: 1rem; height: 1rem; margin-top: -0.5rem; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; transition: background-size 0.45s var(--roll), color 0.2s 0.15s; }
     .is-fold .is-on .skill::after { color: #fff; background-size: 100% 1.5px, 1.5px 0; }
