@@ -217,7 +217,7 @@
     var frames = Array.from(page.querySelectorAll('.wc-sec'));
     var mouse = window.matchMedia('(hover: hover)').matches;
     var fixes = Array.from(page.querySelectorAll('.wc-fixes li'));
-    var stops = [], run = 0, began = 0, target = 0, rest = 0;
+    var stops = [], edges = [], run = 0, began = 0, target = 0, rest = 0;
 
     /* The fills wait for their frame. */
     if (!calm && 'IntersectionObserver' in window) {
@@ -233,24 +233,45 @@
 
     /* On a short screen a frame is made smaller until all of it shows. */
     function measure() {
-        var least = mouse ? 0.5 : 0.85;
-        /* On a narrow screen the three before-and-afters run on, taller than the screen. */
-        var split = fixes[0].closest('.wc-sec'), long = fixes[1].offsetTop > fixes[0].offsetTop;
-        if (long) split.style.removeProperty('--fit');
-        var sheets = long ? frames.filter(function (f) { return f !== split; }) : frames;
-        sheets.forEach(function (f) {
-            var fit = 1, room = parseFloat(getComputedStyle(f).minHeight), pad = parseFloat(getComputedStyle(f).paddingTop) + parseFloat(getComputedStyle(f).paddingBottom);
+        /* A phone keeps its text at full size: a frame with much to read may be
+           taller than the screen and is then scrolled through. Only frames
+           that are one picture are made smaller there. */
+        var phone = fixes[1].offsetTop > fixes[0].offsetTop;
+        frames.forEach(function (f) {
+            f.classList.remove('is-split');
+            var picture = f.matches('.wc-cover') || f.querySelector('.wc-demo, .wc-film, .wc-web');
+            var least = phone ? (picture ? 0.75 : 0.95) : mouse ? 0.5 : 0.85;
+            var fit = 1, css = getComputedStyle(f), room = parseFloat(css.minHeight), slack = parseFloat(css.paddingBottom) - parseFloat(css.paddingTop), pad = 2 * parseFloat(css.paddingTop) + slack;
             f.style.removeProperty('--fit');
             for (var n = 0; n < 10 && f.offsetHeight > room + 1 && fit > least; n++) {
                 fit = Math.max(least, fit * (room - pad) / (f.offsetHeight - pad) - 0.005);
                 f.style.setProperty('--fit', fit.toFixed(3));
             }
+            var tall = phone && !picture && f.offsetHeight > room + 1;
+            if (tall) f.style.removeProperty('--fit');
+            f.classList.toggle('is-tall', tall);
+            /* The problem is two facts. A little too tall for the screen, its end
+               would be flicked past, so each fact gets a whole screen instead. */
+            var halves = f.querySelectorAll('.wc-proof > div');
+            if (!tall || !halves.length) return;
+            var head = halves[0].getBoundingClientRect().bottom - f.firstElementChild.getBoundingClientRect().top;
+            f.style.setProperty('--space', Math.max(20, (room - slack - head) / 2) + 'px');
+            f.classList.add('is-split');
         });
         var end = root.scrollHeight - window.innerHeight;
         var bar = window.innerWidth > 1024 ? 0 : document.querySelector('.shell-name').offsetHeight;
-        stops = (long ? frames.concat(fixes.slice(1)) : frames).map(function (f) {
-            return Math.min(end, Math.round(f.getBoundingClientRect().top + window.scrollY - bar - (f.tagName === 'LI' ? 28 : 0)));
-        }).sort(function (a, b) { return a - b; });
+        stops = [];
+        edges = [];   /* where every frame begins, and where a tall one ends */
+        frames.forEach(function (f) {
+            var top = Math.round(f.getBoundingClientRect().top + window.scrollY - bar), room = window.innerHeight - bar;
+            stops.push(Math.min(end, top));
+            edges.push(Math.min(end, top));
+            /* A tall frame turns in steps that overlap a little, down to its end. */
+            if (!f.classList.contains('is-tall')) return;
+            var more = f.offsetHeight - room, times = f.classList.contains('is-split') ? 1 : Math.ceil(more / (room - 80));
+            edges.push(Math.min(end, Math.round(top + f.offsetHeight - parseFloat(getComputedStyle(f).minHeight))));
+            for (var k = 1; k <= times; k++) stops.push(Math.min(end, Math.round(top + more * k / times)));
+        });
         if (end - stops[stops.length - 1] > 40) stops.push(end);   /* on a narrow window the project notes follow */
     }
     function nearest() {
@@ -317,11 +338,61 @@
         if (mouse) { run = 0; window.scrollTo({ top: stops[Math.min(i, stops.length - 1)], behavior: 'instant' }); }
     });
 
+    /* A very hard flick can run past the next stop. It is held there. */
+    if (!mouse) {
+        var held = true, above = 0, below = 0, touching = false, rest, loose;
+        var free = function () {
+            clearTimeout(rest);
+            held = true;
+            if (!root.classList.contains('is-held')) return;
+            root.style.overflow = '';
+            clearTimeout(loose);
+            loose = setTimeout(function () {
+                var y = window.scrollY, tries = 0;
+                root.classList.remove('is-held');
+                frames.forEach(function (f) { f.classList.remove('is-stop', 'is-stop-end'); });
+                /* Safari moves on once the other stops are back. It is kept here. */
+                (function stay() {
+                    if (touching) return;
+                    if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' });
+                    if (++tries < 12) requestAnimationFrame(stay);
+                })();
+            }, 300);
+        };
+        window.addEventListener('touchstart', function () {
+            var y = window.scrollY;
+            touching = true;
+            free();
+            above = Math.max.apply(null, edges.filter(function (s) { return s < y - 8; }).concat(0));
+            below = Math.min.apply(null, edges.filter(function (s) { return s > y + 8; }).concat(root.scrollHeight));
+        }, { passive: true });
+        window.addEventListener('touchend', function (e) { held = touching = e.touches.length > 0; }, { passive: true });
+        window.addEventListener('scroll', function () {
+            if (held || run) return;
+            clearTimeout(rest);
+            rest = setTimeout(free, 200);
+            var y = window.scrollY, to = y > below + 2 ? below : y < above - 2 ? above : y;
+            if (to === y) return;
+            /* The browser still has a later stop in mind, so for now this is the only one. */
+            var bar = document.querySelector('.shell-name').offsetHeight;
+            clearTimeout(loose);
+            root.classList.add('is-held');
+            frames.forEach(function (f) {
+                var top = Math.round(f.getBoundingClientRect().top + y - bar), begins = Math.abs(top - to) < 3;
+                f.classList.toggle('is-stop', begins);
+                f.classList.toggle('is-stop-end', !begins && top < to && top + f.offsetHeight > to + 3);
+            });
+            root.style.overflow = 'hidden';   /* ends the momentum */
+            window.scrollTo({ top: to, behavior: 'instant' });
+        }, { passive: true });
+    }
+
     if (!mouse) return;
     /* A finger may rest anywhere in a frame taller than the screen. */
     function inside() {
         return frames.some(function (f) {
-            var r = f.getBoundingClientRect(), bar = window.innerHeight - parseFloat(getComputedStyle(f).minHeight);
+            if (!f.classList.contains('is-tall')) return false;
+            var r = f.getBoundingClientRect(), bar = window.innerWidth > 1024 ? 0 : document.querySelector('.shell-name').offsetHeight;
             return r.height > window.innerHeight - bar + 2 && r.top <= bar + 2 && r.bottom >= window.innerHeight - 2;
         });
     }
