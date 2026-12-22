@@ -322,7 +322,7 @@ h1, h2 { font-weight: 500; }
 @media (min-width: 901px) {
     .lead, .can, .fact { display: grid; grid-template-columns: 1fr 1fr; }
     .lead { margin-top: clamp(2.5rem, 7vh, 6rem); }
-    .lead p { margin-top: -0.2em; font-size: clamp(1.125rem, 1.85vw, 2.25rem); line-height: 1.28; letter-spacing: -0.015em; }
+    .lead p { margin-top: -0.2em; font-size: clamp(1.0625rem, 1.55vw, 1.875rem); line-height: 1.32; letter-spacing: -0.015em; }
     .can { margin-top: clamp(2.5rem, 7vh, 6rem); }
     .fact { margin-top: 4rem; }
     .can + .fact { margin-top: 7rem; }
@@ -352,7 +352,7 @@ h1, h2 { font-weight: 500; }
 @media (min-width: 901px) {
     .is-fold .can { margin-top: clamp(2.5rem, 7vh, 6rem); }
     .is-fold .can ol { margin-top: -0.625rem; min-width: 0; }
-    .skill { font-size: clamp(1.625rem, 2.6vw, 3.25rem); line-height: 1.5; }
+    .skill { font-size: clamp(1.5rem, 2.1vw, 2.625rem); line-height: 1.5; }
     /* The open skill reaches back to the line where the menu starts (23% of
        the page, so 54% of this half), and its name slides along with it. */
     .is-fold .skill--bar { left: -54%; padding-left: 54%; }
@@ -360,9 +360,12 @@ h1, h2 { font-weight: 500; }
     .is-fold .skill > :first-child, .is-fold .skill--bar > :first-child { display: block; transition-duration: 0.55s; } /* as wide as the row, so % is the row's */
     .is-fold .is-on .skill > :first-child, .is-fold .is-on .skill--bar > :first-child { translate: calc(-54% + 0.625rem); }
     .is-fold .proofs { margin-left: -54%; }
-    /* As wide as there is room for, but never taller than the window. */
-    .is-fold .strip { margin-bottom: 2rem; padding-right: max(var(--edge) + 4rem, 100% - (100vh - 10rem) * 1.5); }
-    /* The pictures are large here, so the list starts closed and a plus says that it opens. */
+    /* Small: three stand side by side, ending where the black bar ends. The
+       edge of a fourth shows in the margin, and the list stays in view. */
+    .is-fold .strip { margin-bottom: 2rem; padding-right: var(--edge); }
+    .is-fold .strip figure { flex-basis: max((100% - 1rem) / 3, 15rem); }
+    .is-fold .strip figure:nth-child(n) figcaption { opacity: 1 !important; }
+    /* The list starts closed, and a plus says that it opens. */
     .is-fold .skill::after { content: ""; position: absolute; top: 50%; right: 0.625rem; width: 1rem; height: 1rem; margin-top: -0.5rem; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; transition: background-size 0.45s var(--roll), color 0.2s 0.15s; }
     .is-fold .is-on .skill::after { color: #fff; background-size: 100% 1.5px, 1.5px 0; }
 }

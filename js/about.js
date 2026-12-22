@@ -59,6 +59,11 @@
         strip.setAttribute('aria-label', name + ', examples');
 
         function left(i) { return works[i].offsetLeft - works[0].offsetLeft; }
+        /* A picture seen whole opens its project; a cut one comes into view first. */
+        function whole(w) {
+            var r = w.getBoundingClientRect();
+            return r.left >= -1 && r.right <= root.clientWidth + 1;
+        }
         function go(i) {
             i = Math.max(0, Math.min(last, i));
             strip.scrollTo({ left: left(i), behavior: calm.matches ? 'instant' : 'smooth' });
@@ -97,7 +102,7 @@
         strip.addEventListener('click', function (e) {
             if (moved) { e.preventDefault(); moved = false; return; }
             var i = works.indexOf(e.target.closest('figure'));
-            if (i < 0 || i === now || e.metaKey || e.ctrlKey || e.shiftKey) return;
+            if (i < 0 || i === now || whole(works[i]) || e.metaKey || e.ctrlKey || e.shiftKey) return;
             if (e.detail === 0) return; /* pressed from the keyboard */
             e.preventDefault();
             go(i);
@@ -106,6 +111,6 @@
     }
 
     root.classList.add('is-fold');
-    /* A small picture leaves the list in view, a large one would push it away. */
+    /* Desktop starts with the whole list closed, a phone with the first one open. */
     pick(matchMedia('(min-width: 901px)').matches ? null : items[0]);
 })();
