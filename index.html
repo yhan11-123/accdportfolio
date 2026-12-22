@@ -1,145 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta content="initial-scale=1.0,width=device-width" name="viewport">
-
-	<title>Younhee Han — Product Designer</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Younhee Han — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
-<link href="css/tokens.css?v=1" rel="stylesheet" type="text/css">
-    <link href="css/reset.css" rel="stylesheet" type="text/css">
-	<link href="css/styles.css?v=23" rel="stylesheet" type="text/css">
-
-<link href="css/reveal.css?v=1" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="css/tokens.css?v=1" rel="stylesheet">
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/site.css?v=51" rel="stylesheet">
 </head>
+<body class="home">
 
-<body>
+<div class="sheet">
+<header class="top">
+<h1 class="name"><a href="index.html">Younhee Han</a></h1>
+<ul><li><a href="playground.html"><span>Playground</span></a></li><li><a href="about.html"><span>About</span></a></li></ul>
+<ul><li><a href="mailto:yhan11@inside.artcenter.edu"><span>Email</span></a></li><li><a href="assets/YounheeHan_Resume.pdf" download="YounheeHan_Resume.pdf"><span>Resume</span></a></li><li><a href="https://www.linkedin.com/in/younhee-han-1907663b5/" target="_blank" rel="noopener"><span>LinkedIn</span></a></li></ul>
+<p>Product Designer<br>Los Angeles, CA</p>
+<p class="clock" hidden></p>
+</header>
 
-<div class="page_layout">
-
-    <aside class="about">
-        <div class="about_top">
-            <div class="name">Younhee Han</div>
-            <div class="role">
-                <div class="role_detail">Product Designer</div>
-                <div class="role_detail">Interaction · UX · Branding</div>
-            </div>
-
-            <p class="intro">I&rsquo;m an interaction designer who believes design exists to communicate with people. I work by studying how people will receive a product and respond to it, then guiding them to the right place. What sets me apart is that I treat every screen as a conversation, and I care as much about how the journey feels as where it ends.</p>
-            <nav class="site_nav" aria-label="Projects">
-                <ul>
-                <li><a class="site_nav_item" href="index.html" aria-current="page">Work</a></li>
-                <li><a class="site_nav_item" href="wip.html">Work in progress</a></li>
-                </ul>
-            </nav>
-
-        </div>
-
-        <ul class="contact">
-            <li><a class="contact_item" href="mailto:yhan11@inside.artcenter.edu">Email</a></li>
-            <li><a class="contact_item" href="https://www.linkedin.com/in/younhee-han-1907663b5/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a class="contact_item" href="assets/YounheeHan_Resume.pdf" download="YounheeHan_Resume.pdf">Resume ↓</a></li>
-        </ul>
-
-        <!-- Hidden for now; restore if needed:
-        <div class="extras">
-            <a class="extras_item" href="http://colorpalette.younheehan.com/index.html">Color Palette</a>
-        </div>
-        -->
-    </aside>
-
-    <main class="project_grid">
-
-        <a class="card" href="dayone.html">
-            <span class="card_thumb"><img src="assets/images/dayone/thumb.webp?v=3" alt="Day One: plugin panels, first-message drafts and the app icon tiled on Day One green"></span>
-            <span class="card_meta">
-                <span class="card_title">Day One</span>
-                <span class="card_summary">A private guide that helps newcomers read a group's unspoken rules and write their first message.</span>
-                <span class="card_tag">Research · UX · UI · Prototyping · Team capstone</span>
-            </span>
-        </a>
-
-        <a class="card" href="reflow.html">
-            <span class="card_thumb"><img src="assets/images/reflow/cs-cover.webp" alt="Reflow cover: the week view on an iPhone"></span>
-            <span class="card_meta">
-                <span class="card_heading">
-                    <span class="card_title">Reflow</span>
-                    <span class="card_badge">On the App Store</span>
-                </span>
-                <span class="card_summary">A day planner that rebuilds the rest of your day in one tap when a task runs long.</span>
-                <span class="card_tag">Design &amp; Development · Solo</span>
-            </span>
-        </a>
-
-        <a class="card" href="nose.html">
-            <span class="card_thumb"><img src="assets/images/nose/thumb.jpg" alt="It's Not Your Nose: a face with the nose replaced by a black square under yellow type"></span>
-            <span class="card_meta">
-                <span class="card_title">It's Not Your Nose</span>
-                <span class="card_summary">A website that asks whether you have ever really seen your own face. Shown at ArtCenter.</span>
-                <span class="card_tag">Web · Interaction</span>
-            </span>
-        </a>
-
-        <a class="card" href="kindle.html">
-            <span class="card_thumb"><img src="assets/images/kindle/thumb.webp?v=2" alt="Kindle TV cover: the discovery home on a television with the phone app overlapping its corner"></span>
-            <span class="card_meta">
-                <span class="card_title">Kindle TV</span>
-                <span class="card_summary">Moves image-heavy books to the TV, with the phone as a loupe for exploring the picture.</span>
-                <span class="card_tag">Research · UX · UI · Prototyping</span>
-            </span>
-        </a>
-
-        <div class="card card--static" tabindex="0">
-            <span class="card_thumb card_thumb--logo">
-                <img class="card_logo card_logo--solo" src="assets/images/logos/situationlab.webp" alt="Situation Lab logo: the words sit lab beside a seated dog">
-            </span>
-            <span class="card_meta">
-                <span class="card_title">Situation Lab</span>
-                <span class="card_summary">An archive website for a school research lab.</span>
-                <span class="card_tag">Web Design · Client Work</span>
-            </span>
-        </div>
-
-        <div class="card card--static" tabindex="0">
-            <span class="card_thumb card_thumb--logo">
-                <img class="card_logo" src="assets/images/logos/nuan.svg" alt="Nuan app icon">
-                <span class="card_logo_rule" aria-hidden="true"></span>
-                <img class="card_logo" src="assets/images/logos/day0labs.webp" alt="Day0 Labs logo">
-            </span>
-            <span class="card_meta">
-                <span class="card_heading">
-                    <span class="card_title">Nuan by Day0 Labs</span>
-                    <span class="card_badge">Current</span>
-                </span>
-                <span class="card_summary">Internship on Nuan, a product from Day0 Labs.</span>
-                <span class="card_tag">Product Intern · UI/UX Design</span>
-            </span>
-        </div>
-
-        <a class="card" href="manicpanic.html">
-            <span class="card_thumb"><img src="assets/images/thumb/mpthumb.jpg" alt="Manic Panic cover: the black product line"></span>
-            <span class="card_meta">
-                <span class="card_title">Manic Panic</span>
-                <span class="card_summary">A rebrand built on punk's values rather than its look, in a restrained black-on-black palette.</span>
-                <span class="card_tag">Branding · Packaging</span>
-            </span>
-        </a>
-
-        <a class="card" href="summerpalmtree.html">
-            <span class="card_thumb"><img src="assets/images/thumb/SPTthumb.jpg" alt="Summer Palm Tree cover: the typeface set in cyan"></span>
-            <span class="card_meta">
-                <span class="card_title">Summer Palm Tree</span>
-                <span class="card_summary">A reverse-stress typeface that carries the mood of a tropical getaway in its letterforms.</span>
-                <span class="card_tag">Type Design</span>
-            </span>
-        </a>
-
-    </main>
+<section class="about">
+<h2 class="label">About</h2>
+<p>I&rsquo;m an interaction designer who believes design exists to communicate with people. I work by studying how people will receive a product and respond to it, then guiding them to the right place. What sets me apart is that I treat every screen as a conversation, and I care as much about how the journey feels as where it ends.</p>
+</section>
+<p class="label work" id="work">Projects</p>
+<nav class="picker" aria-label="Projects">
+<p class="label">Projects</p>
+<ol>
+<li><a href="dayone.html"><span class="row"><span>Day One</span><span><span>Product, Research</span><span>2026</span></span></span></a></li>
+<li><a href="reflow.html"><span class="row"><span>Reflow</span><span><span>iOS app</span><span>2026</span></span></span></a></li>
+<li><a href="inner-nature.html"><span class="row"><span>Inner Nature</span><span><span>Banknote design</span><span>2026</span></span></span></a></li>
+<li><a href="https://advancedi.younheehan.com/final-w4/by-our-own-measure.html"><span class="row"><span>Many Minds</span><span><span>Data visualization</span><span>2026</span></span></span></a></li>
+<li><a href="kindle.html"><span class="row"><span>Kindle TV</span><span><span>Product, Research</span><span>2026</span></span></span></a></li>
+<li><a href="nose.html"><span class="row"><span>It's Not Your Nose</span><span><span>Web, Interaction</span><span>2026</span></span></span></a></li>
+<li><a href="#nuan"><span class="row"><span>Nuan by Day0 Labs</span><span><span>Product internship</span><span>2026</span></span></span></a></li>
+<li><a href="#situation-lab"><span class="row"><span>Situation Lab</span><span><span>Web design</span><span>2026</span></span></span></a></li>
+<li><a href="manicpanic.html"><span class="row"><span>Manic Panic</span><span><span>Branding, Packaging</span><span>2025</span></span></span></a></li>
+<li><a href="summerpalmtree.html"><span class="row"><span>Summer Palm Tree</span><span><span>Type design</span><span>2025</span></span></span></a></li>
+</ol></nav>
+<main class="reel">
+<article class="item" id="day-one" data-title="Day One">
+<h2><a class="head" href="dayone.html"><span>Day One</span><span>2026</span></a></h2>
+<div class="shot"><a class="slide" href="dayone.html" tabindex="-1" aria-hidden="true"><img src="assets/images/dayone/thumb.webp?v=3" alt="Day One: plugin panels, first-message drafts and the app icon on dark green" decoding="async"></a></div>
+<div class="info"><p>A private guide that helps newcomers read a group's unspoken rules and write their first message.</p><ul class="tags"><li class="kind">Research, UX, UI, Prototyping</li><li>Team capstone</li></ul></div>
+</article>
+<article class="item" id="reflow" data-title="Reflow">
+<h2><a class="head" href="reflow.html"><span>Reflow</span><span>2026</span></a></h2>
+<div class="shot"><a class="slide" href="reflow.html" tabindex="-1" aria-hidden="true"><img src="assets/images/reflow/cs-cover.webp" alt="Reflow: the week view on an iPhone held in a hand" decoding="async"></a></div>
+<div class="info"><p>A day planner that rebuilds the rest of your day in one tap when a task runs long.</p><ul class="tags"><li class="kind">Design and development</li><li>Solo</li></ul><p class="status">On the App Store</p></div>
+</article>
+<article class="item" id="inner-nature" data-title="Inner Nature">
+<h2><a class="head" href="inner-nature.html"><span>Inner Nature</span><span>2026</span></a></h2>
+<div class="shot"><a class="slide" href="inner-nature.html" tabindex="-1" aria-hidden="true"><img src="assets/images/sameshape/thumb.webp?v=2" alt="Inner Nature: the title above a close-up of a green leaf" decoding="async"></a></div>
+<div class="info"><p>A banknote series that pairs structures inside the human body with plants that grew into the same shape.</p><ul class="tags"><li class="kind">Banknote design</li><li>Oberthur Fiduciaire × ArtCenter</li></ul><p class="status">Password</p></div>
+</article>
+<article class="item" id="many-minds" data-title="Many Minds">
+<h2><a class="head" href="https://advancedi.younheehan.com/final-w4/by-our-own-measure.html"><span>Many Minds</span><span>2026</span></a></h2>
+<div class="shot"><a class="slide" href="https://advancedi.younheehan.com/final-w4/by-our-own-measure.html" tabindex="-1" aria-hidden="true"><img src="assets/images/manyminds/thumb.jpg?v=1" alt="Many Minds: the title screen of By Our Own Measure, a blue ink grid crumpling over yellow" decoding="async"></a></div>
+<div class="info"><p>We decide what has a mind by our own senses. An interactive map of everything we have measured in animals, plants, fungi and machines, held against the human measure.</p><ul class="tags"><li class="kind">Interactive web, Data visualization</li><li>ArtCenter</li></ul></div>
+</article>
+<article class="item" id="kindle" data-title="Kindle TV">
+<h2><a class="head" href="kindle.html"><span>Kindle TV</span><span>2026</span></a></h2>
+<div class="shot"><a class="slide" href="kindle.html" tabindex="-1" aria-hidden="true"><img src="assets/images/kindle/thumb.webp?v=2" alt="Kindle TV: the discovery home on a television with the phone app overlapping its corner" decoding="async"></a></div>
+<div class="info"><p>Moves image-heavy books to the TV, with the phone as a loupe for exploring the picture.</p><ul class="tags"><li class="kind">Research, UX, UI, Prototyping</li></ul></div>
+</article>
+<article class="item" id="nose" data-title="It&#x27;s Not Your Nose">
+<h2><a class="head" href="nose.html"><span>It's Not Your Nose</span><span>2026</span></a></h2>
+<div class="shot"><a class="slide" href="nose.html" tabindex="-1" aria-hidden="true"><img src="assets/images/nose/thumb.jpg" alt="It&#x27;s Not Your Nose: a face with the nose replaced by a black square under yellow type" decoding="async"></a></div>
+<div class="info"><p>A website that asks whether you have ever really seen your own face. Shown at ArtCenter.</p><ul class="tags"><li class="kind">Web, Interaction</li></ul></div>
+</article>
+<article class="item" id="nuan" data-title="Nuan by Day0 Labs">
+<h2><span class="head"><span>Nuan by Day0 Labs</span><span>2026</span></span></h2>
+<div class="shot"><div class="slide"><span class="logos"><img src="assets/images/logos/nuan.svg" alt="Nuan app icon"><img src="assets/images/logos/day0labs.webp" alt="Day0 Labs logo"></span></div></div>
+<div class="info"><p>Internship on Nuan, a product from Day0 Labs.</p><ul class="tags"><li class="kind">Product intern</li><li>UI/UX design</li></ul></div>
+</article>
+<article class="item" id="situation-lab" data-title="Situation Lab">
+<h2><span class="head"><span>Situation Lab</span><span>2026</span></span></h2>
+<div class="shot"><div class="slide"><span class="logos logos--solo"><img src="assets/images/logos/situationlab.webp" alt="Situation Lab logo: the words sit lab beside a seated dog"></span></div></div>
+<div class="info"><p>An archive website for a school research lab.</p><ul class="tags"><li class="kind">Web design</li><li>Client work</li></ul></div>
+</article>
+<article class="item" id="manic-panic" data-title="Manic Panic">
+<h2><a class="head" href="manicpanic.html"><span>Manic Panic</span><span>2025</span></a></h2>
+<div class="shot"><a class="slide" href="manicpanic.html" tabindex="-1" aria-hidden="true"><img src="assets/images/thumb/mpthumb.jpg?v=2" alt="Manic Panic: the black product line" decoding="async"></a></div>
+<div class="info"><p>A rebrand built on punk's values rather than its look, in a restrained black-on-black palette.</p><ul class="tags"><li class="kind">Branding, Packaging</li></ul></div>
+</article>
+<article class="item" id="summer-palm-tree" data-title="Summer Palm Tree">
+<h2><a class="head" href="summerpalmtree.html"><span>Summer Palm Tree</span><span>2025</span></a></h2>
+<div class="shot"><a class="slide" href="summerpalmtree.html" tabindex="-1" aria-hidden="true"><img src="assets/images/thumb/SPTthumb.jpg?v=2" alt="Summer Palm Tree: the typeface set in cyan" decoding="async"></a></div>
+<div class="info"><p>A reverse-stress typeface that carries the mood of a tropical getaway in its letterforms.</p><ul class="tags"><li class="kind">Type design</li></ul></div>
+</article>
+</main>
 </div>
 
-<script src="js/reveal.js?v=6" defer></script>
+<script src="js/top.js?v=1" defer></script>
+<script src="js/home.js?v=24" defer></script>
 </body>
 </html>

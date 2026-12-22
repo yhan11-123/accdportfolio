@@ -1,0 +1,388 @@
+/* =====================================================
+   Home and Playground
+   A plain sheet: one line of facts at the top, small capitals on
+   four columns, black only for the row that is chosen. Colour
+   comes only from the work.
+   ===================================================== */
+
+:root {
+    --ink: #16181b;
+    --soft: #5d636b;
+    --plate: #eceef0;
+    --edge: clamp(1.25rem, 6vw, 8rem);      /* margin at both sides, same on every page */
+    --foot: clamp(1.125rem, 1.7vw, 2rem);   /* margin at top and bottom */
+    --small: 0.8125rem;
+    --line: clamp(1.5rem, 3.4vh, 2rem);     /* one row in the project table */
+    --mast: clamp(3rem, 9.5vw, 12rem);
+    --roll: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body {
+    background: #fff;
+    color: var(--ink);
+    font: 400 1rem/1.5 "Hanken Grotesk", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; font-weight: inherit; text-decoration: none; }
+a:focus:not(:focus-visible) { outline: 0; } /* css/reset.css draws dots after a tap */
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+img { display: block; }
+ol { list-style: none; }
+h1, h2 { font-weight: 500; }
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* The first line sets the columns for the page under it: the list in
+   the first, the words in the second, the picture from the middle on. */
+.top {
+    display: grid;
+    grid-template-columns: 23% 27% 26% 24%;
+}
+
+/* What the page holds, as large as the page allows */
+.mast {
+    font-size: var(--mast);
+    font-weight: 300;
+    line-height: 0.76;          /* the height of the capitals */
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+.mast > * { font-size: 1em; font-weight: 300; line-height: inherit; letter-spacing: inherit; margin: 0; }
+/* Stems and strokes start on the margin, not the letter's own space. */
+.mast h1 { margin-left: -0.075em; }
+.mast h2 { margin-left: -0.022em; }
+
+/* Small capitals carry every label, so size is left for the
+   name and the introduction. */
+.top, .label, .picker, .tags, .status, .item h2, .cap {
+    font-size: var(--small);
+    font-weight: 500;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+/* The same first line on every page */
+.top { align-items: start; }
+.top ul { list-style: none; }
+.top li a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+.top ul, .top p { margin-top: -0.25rem; }
+.top p { line-height: 1.5rem; }
+/* The line under a link is drawn from the left and leaves to the right. */
+.top li a span { background: linear-gradient(currentColor, currentColor) 100% 100% / 0 1px no-repeat; transition: background-size 0.4s var(--roll); }
+.top li a:is(:hover, [aria-current]) span { background-size: 100% 1px; background-position: 0 100%; }
+/* The ways to the other pages are black boxes, side by side. */
+.top ul:nth-of-type(1) { display: flex; gap: 0.5rem; }
+.top ul:nth-of-type(1) a { position: relative; padding: 0 0.375rem; background: var(--ink); color: #fff; }
+.name {
+    font-size: clamp(1.5rem, 2.2vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    white-space: nowrap;
+}
+.top p:nth-of-type(1) { grid-column: 4; grid-row: 1; }
+.clock { grid-column: 4; grid-row: 1; justify-self: end; font-variant-numeric: tabular-nums; }
+
+/* Pictures and what goes with them */
+.logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9%;
+    width: 100%;
+    height: 100%;
+    background: #000; /* the supplied logos are drawn on black */
+}
+.logos img { height: 26%; width: auto; }
+.logos--solo img { height: 34%; }
+
+.tags { color: var(--soft); }
+
+/* ---------- Home ----------
+   Small screens, short windows and no JS: a plain column, each
+   project with its picture and text in view.
+   js/home.js adds .is-reel to <html> when there is room for the reel. */
+.home { padding: var(--foot) var(--edge) 4rem; }
+.picker { display: none; }
+.about { margin-top: 3rem; }
+.about .label { margin-bottom: 0.75rem; }
+.about p { font-size: 1.25rem; font-weight: 500; line-height: 1.32; letter-spacing: -0.01em; }
+.sheet { display: flex; flex-direction: column; }
+.reel { display: contents; }
+.work { order: 1; margin-top: 4.5rem; scroll-margin-top: 1.5rem; }
+.item { order: 2; margin-top: 3rem; }
+/* The title is a row of the table, and opens the project like the
+   picture under it. It turns black only under the finger. */
+.item h2 { position: relative; }
+.item a { -webkit-tap-highlight-color: transparent; }
+.item:first-child { margin-top: 0.75rem; }
+.head { display: flex; justify-content: space-between; line-height: 2.75rem; }
+.head > span { transition: translate 0.45s var(--roll); }
+.head--bar { position: absolute; inset: 0; background: var(--ink); color: #fff; clip-path: inset(0 100% 0 0); pointer-events: none; transition: clip-path 0.45s var(--roll); }
+.item.is-pressed .head > :first-child { translate: 0.625rem; }
+.item.is-pressed .head > :last-child { translate: -0.625rem; }
+.item.is-pressed .head--bar { clip-path: inset(0); transition: clip-path 0.45s cubic-bezier(0.5, 0, 0.2, 1); }
+.slide { display: block; }
+.item .shot { aspect-ratio: 3 / 2; overflow: hidden; background: var(--plate); }
+.item .slide { width: 100%; height: 100%; }
+/* The picture settles by a hair as it opens, and leans in when pointed at. */
+.slide > img { width: 100%; height: 100%; object-fit: cover; scale: calc(1 + var(--h, 0) * 0.06); transition: transform 0.7s var(--roll); }
+@media (hover: hover) { a.slide:hover > img { transform: scale(1.025); } }
+/* Down the column each picture opens from its middle once, on arrival. */
+.is-waiting .slide { --h: 1; clip-path: inset(50% 0); }
+:root:not(.is-reel) .is-waiting .slide, :root:not(.is-reel) .has-come .slide { transition: clip-path 1.1s var(--roll); }
+:root:not(.is-reel) .slide > img { transition: scale 1.4s var(--roll); }
+.item .info { display: grid; gap: 0.5rem; justify-items: start; margin-top: 0.75rem; }
+.tags { list-style: none; }
+
+/* ---------- Home as a reel ----------
+   The page really scrolls: one step of scroll per project, snapped.
+   The black bar, the picture and the text are all drawn from that one
+   position, so they move together. */
+.is-reel { scroll-snap-type: y mandatory; scrollbar-width: none; }
+.is-reel::-webkit-scrollbar { display: none; }
+.is-reel .home { padding: 0; }
+.is-reel .step { scroll-snap-align: start; }
+
+/* The words over the table, both from the middle of the page on. The
+   picture stands at the left, on the line the table ends on. */
+.is-reel .sheet {
+    --rows: calc(var(--line) * 10);
+    position: fixed;
+    inset: 0;
+    padding: var(--foot) var(--edge) clamp(1.5rem, 5vh, 5rem);
+    display: grid;
+    grid-template-rows: auto minmax(1.5rem, 1fr) auto minmax(1.5rem, 1.15fr) auto;
+}
+.is-reel :is(.about, .picker) { display: grid; grid-template-columns: 1fr 1fr; margin: 0; }
+.is-reel .about { grid-area: 3 / 1; }
+.is-reel .about p { margin: -0.2em 0 0; font-size: clamp(1.125rem, min(1.85vw, 3.6vh), 2.25rem); line-height: 1.28; letter-spacing: -0.015em; }
+.is-reel .picker { grid-area: 5 / 1; }
+.is-reel .picker .label { line-height: var(--line); }
+.is-reel .reel { display: block; grid-area: 5 / 1; position: relative; z-index: 1; pointer-events: none; }
+.is-reel .work { display: none; }
+
+.picker a { position: relative; display: block; }
+.picker a:focus-visible { outline-offset: 1px; }
+.row { display: grid; grid-template-columns: 5fr 6fr; column-gap: 1.25rem; line-height: var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* The words step in from the edges of the bar as it arrives. */
+.row > span { padding-inline: calc(var(--in, 0) * 0.625rem); }
+.row > :last-child { display: flex; justify-content: space-between; }
+/* The chosen row is a second copy in white on black, uncovered from one
+   end, so letters turn exactly where the edge passes them. */
+.row--bar { position: absolute; inset: 0; color: #fff; clip-path: inset(0 100% 0 0); }
+.row--bar > span { background: var(--ink); }
+
+.is-reel .item { position: absolute; inset: 0; margin: 0; }
+.is-reel .item :is(h2, .info) { display: none; }
+.is-reel .item .shot {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    /* As tall as the rows under the word Projects allow. */
+    width: min(46%, (var(--rows) - var(--line) - 0.5rem) * 1.5);
+    aspect-ratio: 3 / 2;
+    background: none;
+}
+.is-reel .item .slide { width: 100%; height: 100%; will-change: clip-path; }
+/* Arriving: the words come up, then the rows one after another, while
+   js/home.js opens the first picture and runs in the first bar. */
+@keyframes come { from { opacity: 0; transform: translateY(0.75rem); } }
+.is-new .top, .is-new .about, .is-new .picker > .label, .is-new .picker li { animation: come 0.9s var(--roll) backwards; }
+.is-new .about { animation-delay: 0.08s; }
+.is-new .picker > .label { animation-delay: 0.16s; }
+.is-new .picker li { animation-duration: 0.7s; animation-delay: calc(0.2s + var(--i) * 0.04s); }
+
+/* Blinds: the picture is cut into bands that close to thin lines. */
+.is-reel[data-fx="blinds"] .item .slide {
+    --band: 3.5rem;
+    -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0, #000 calc(var(--band) * var(--open, 1)), transparent calc(var(--band) * var(--open, 1)), transparent var(--band));
+    mask-image: repeating-linear-gradient(to bottom, #000 0, #000 calc(var(--band) * var(--open, 1)), transparent calc(var(--band) * var(--open, 1)), transparent var(--band));
+}
+
+/* Switch for comparing picture changes, only with ?fx in the address. */
+.fx-switch {
+    position: fixed;
+    right: var(--edge);
+    bottom: var(--foot);
+    z-index: 5;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--ink);
+    font-size: 0.8125rem;
+}
+.fx-switch button {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.25rem;
+    padding: 0 0.875rem 0 0.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    opacity: 0.6;
+}
+.fx-switch button:hover { opacity: 1; }
+.fx-switch button[aria-pressed="true"] { background: #fff; color: var(--ink); opacity: 1; }
+.fx-switch kbd { font: inherit; font-size: 0.6875rem; opacity: 0.55; }
+.info > p:first-child { font-size: 0.9375rem; line-height: 1.4; }
+.is-reel .item.is-on { z-index: 1; }
+.is-reel .item.is-on .slide { pointer-events: auto; }
+
+/* ---------- Playground ----------
+   A board of boxes. Each holds one component on its own ground, so
+   the box and the piece are one surface; heights follow the piece. */
+.play { padding: var(--foot) var(--edge) 6rem; }
+.play .mast { margin: clamp(3rem, 7vw, 7rem) 0 clamp(3rem, 6vw, 6rem); }
+.board { columns: 1; column-gap: 1rem; }
+.board ul { display: contents; list-style: none; }
+.box { position: relative; break-inside: avoid; margin-bottom: 1rem; overflow: hidden; background: var(--ground); color: var(--ink); isolation: isolate; display: flow-root; clip-path: inset(0); }
+.box--dark { color: #fff; }
+.live { position: relative; overflow: hidden; transition: aspect-ratio 0.45s var(--roll); }
+.live.is-open { aspect-ratio: var(--open) !important; }
+/* A piece kept on this site fills its box and says how tall that is. */
+.live:not([data-frame]) { height: 138px; transition: height 0.5s var(--roll); }
+.live:not([data-frame]) iframe { width: 100%; height: 100%; }
+.live > img { width: 100%; height: auto; }
+.live:not([data-frame]) > img { position: absolute; left: 18px; top: 66px; width: min(334px, 100% - 36px); }
+.live iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity 0.4s; }
+.live.is-live iframe { opacity: 1; }
+.live button { position: absolute; inset: 0; width: 100%; padding: 1rem; border: 0; background: none; display: flex; align-items: end; justify-content: end; font: 500 1rem/1 "Hanken Grotesk", sans-serif; }
+.live button span { padding: 0.75rem 1rem; border-radius: 999px; background: #fff; color: var(--ink); }
+/* The heading lies over the piece but lets the pointer through to it. */
+.cap { position: absolute; inset: 0 0 auto; z-index: 1; padding: 0.25rem 1rem; pointer-events: none; }
+.box--dark .cap { background: linear-gradient(rgb(0 0 0 / 0.35), transparent); }
+.cap a { display: inline-flex; align-items: center; min-height: 2.75rem; pointer-events: auto; text-underline-offset: 0.3em; }
+.cap a:hover { text-decoration: underline; }
+.box a:focus-visible, .box button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+
+@media (min-width: 640px) { .board { columns: 2; } }
+@media (min-width: 1100px) {
+    .board { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    .board ul { display: block; }
+}
+/* ---------- About ----------
+   What I can do comes first and largest, each skill with the project
+   that proves it. Without JS every proof stands under its skill.
+   js/about.js folds the list and opens one at a time, right under the
+   skill (.is-fold on <html>). */
+.bio { padding: var(--foot) var(--edge) 6rem; }
+.bio ol, .bio ul { list-style: none; }
+.lead { margin-top: 3rem; }
+.lead .label { margin-bottom: 0.75rem; }
+.lead p { font-size: 1.25rem; font-weight: 500; line-height: 1.32; letter-spacing: -0.01em; }
+.can { margin-top: 4.5rem; }
+.can li { margin-top: 2.5rem; }
+.can li:first-child { margin-top: 1rem; }
+.can h3 { font-weight: 500; }
+.skill { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; font-size: clamp(1.125rem, 6.1vw, 1.75rem); line-height: 2.75rem; letter-spacing: -0.02em; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.skill > :first-child { display: inline-block; transition: translate 0.45s var(--roll); }
+.skill--bar { position: absolute; inset: 0; background: var(--ink); color: #fff; clip-path: inset(0 0 0 100%); transition: clip-path 0.45s var(--roll); pointer-events: none; }
+.skill--bar > span { display: inline-block; transition: translate 0.45s var(--roll); }
+.is-on .skill--bar { clip-path: inset(0); animation: fill 0.55s cubic-bezier(0.5, 0, 0.2, 1); }
+@keyframes fill { from { clip-path: inset(0 100% 0 0); } }
+.is-on .skill > :first-child, .is-on .skill--bar > :first-child { translate: 0.625rem; }
+.can .shot { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--plate); }
+.can .shot img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.4s var(--roll); }
+/* The work of one skill, project by project, side by side. The edge of
+   the next picture shows that there is more. */
+.strip { display: flex; gap: 0.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip { padding-right: 2.5rem; } /* so that the last one stops on the same line */
+.strip figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.strip figcaption { transition: opacity 0.3s; }
+.is-fold .strip figure:not(.is-now) figcaption { opacity: 0 !important; } /* no half words at the edge */
+.can figcaption { margin-top: 0.625rem; font-size: var(--small); font-weight: 500; line-height: 1.25; text-transform: uppercase; }
+
+.fact { margin-top: 2.5rem; }
+.fact .label { margin-bottom: 0.5rem; }
+.fact li { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.5rem 0; line-height: 1.4; }
+.fact li > :nth-child(2) { grid-area: 2 / 1; color: var(--soft); }
+.fact li > :nth-child(3) { grid-area: 1 / 2; color: var(--soft); font-variant-numeric: tabular-nums; }
+.fact--tools li { grid-template-columns: 7rem 1fr; }
+.fact--tools li > :nth-child(2) { grid-area: 1 / 2; }
+
+@media (min-width: 901px) {
+    .lead, .can, .fact { display: grid; grid-template-columns: 1fr 1fr; }
+    .lead { margin-top: clamp(2.5rem, 7vh, 6rem); }
+    .lead p { margin-top: -0.2em; font-size: clamp(1.125rem, 1.85vw, 2.25rem); line-height: 1.28; letter-spacing: -0.015em; }
+    .can { margin-top: clamp(2.5rem, 7vh, 6rem); }
+    .fact { margin-top: 4rem; }
+    .can + .fact { margin-top: 7rem; }
+    .fact .label { margin: 0; line-height: 1.4rem; }
+    .fact li, .fact--tools li { grid-template-columns: 5fr 6fr; column-gap: 1.25rem; padding: 0 0 0.5rem; }
+    .fact li > :nth-child(2) { grid-area: 1 / 2; }
+    .fact li > :nth-child(3) { grid-area: 1 / 2; justify-self: end; }
+    .fact li:has(> :nth-child(3)) > :nth-child(2) { padding-right: 6.5rem; }
+}
+/* Folded: the whole list fits one screen, and the chosen skill opens
+   its proof right under itself, the picture from its middle. */
+.is-fold .can ol { margin-top: 0.5rem; }
+.is-fold .can li { margin: 0; }
+.is-fold .can { margin-top: 3rem; overflow-anchor: none; } /* js/about.js keeps the tapped row in place */
+.is-fold .proofs { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.5s var(--ease), visibility 0s 0.5s; --ease: cubic-bezier(0.5, 0, 0.15, 1); }
+.is-fold .is-on .proofs { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.is-fold .proof { min-height: 0; overflow: hidden; }
+.is-fold .can .shot { clip-path: inset(50% 0); transition: clip-path 0.3s; }
+.is-fold .can .is-on .shot { clip-path: inset(0); transition: clip-path 0.7s 0.15s var(--roll); }
+.is-fold .strip { margin: 0.75rem 0 1.5rem; }
+.strip.is-held { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+/* The strip runs on to the edge of the screen. */
+.is-fold .proof { margin-right: calc(var(--edge) * -1); }
+.is-fold .strip { padding-right: calc(var(--edge) + 1.25rem); }
+/* Black says which one is open, so a pointer only nudges the name. */
+@media (hover: hover) { .skill:hover > :first-child { translate: 0.625rem; } }
+@media (min-width: 901px) {
+    .is-fold .can { margin-top: clamp(2.5rem, 7vh, 6rem); }
+    .is-fold .can ol { margin-top: -0.625rem; min-width: 0; }
+    .skill { font-size: clamp(1.625rem, 2.6vw, 3.25rem); line-height: 1.5; }
+    .is-fold .strip { margin-bottom: 2rem; padding-right: calc(var(--edge) + 4rem); }
+    /* The pictures are large here, so the list starts closed and a plus says that it opens. */
+    .is-fold .skill::after { content: ""; position: absolute; top: 50%; right: 0.625rem; width: 1rem; height: 1rem; margin-top: -0.5rem; background: linear-gradient(currentColor, currentColor) 50% / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) 50% / 1.5px 100% no-repeat; transition: background-size 0.45s var(--roll), color 0.2s 0.15s; }
+    .is-fold .is-on .skill::after { color: #fff; background-size: 100% 1.5px, 1.5px 0; }
+}
+
+@media (max-width: 900px) {
+    /* Who and where at the left, ways to reach me at the right, all on
+       one set of close lines; a line below them, the ways to the other pages. */
+    .top { grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(3, 1.25rem) auto; }
+    .top .name { grid-area: 1 / 1 / 2 / 3; margin-bottom: 1.5rem; font-size: 2rem; }
+    .top p { margin: 0; line-height: 1.25rem; }
+    .top p:nth-of-type(1) { grid-area: 2 / 1 / 4 / 2; }
+    .top .clock { display: none; }
+    .top ul { margin: 0; }
+    .top ul:nth-of-type(2) { grid-area: 2 / 2 / 5 / 3; }
+    .top ul:nth-of-type(2) a { display: flex; min-height: 1.25rem; } /* as wide as the column, since the lines are close */
+    .top ul:nth-of-type(1) { grid-area: 5 / 1 / 6 / 3; margin-top: 0.5rem; }
+    .top ul:nth-of-type(1) a::after { content: ""; position: absolute; inset: -0.5rem -0.25rem -0.75rem; } /* room for a finger */
+    .play .mast { font-size: 11.5vw; }
+    .home .mast { font-size: 22vw; }
+}
+
+/* Between the pages the first line stands still and the rest crossfades. */
+@view-transition { navigation: auto; }
+.top { view-transition-name: top; }
+::view-transition-group(*) { animation-duration: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    .is-new *, .is-on .skill--bar { animation: none !important; }
+    * { transition: none !important; }
+}

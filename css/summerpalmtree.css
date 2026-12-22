@@ -32,7 +32,14 @@ body {
     margin-right: 0;
 }
 
+/* The page was drawn 1536 wide (80% of a 1920 screen) and up to 940
+   tall. --u is one pixel of that drawing, so the letters keep their
+   size there and shrink with the page, and lines break where they
+   were set to break. */
+.spt-page { container-type: inline-size; }
+
 .spt-section {
+    --u: min(100cqw / 1536, 100vh / 940);
     align-self: stretch;
     position: relative;
     overflow: hidden;
@@ -50,9 +57,9 @@ body {
     right: 0;
     text-align: center;
     color: #2CC7DE;
-    font-size: 120px;
+    font-size: calc(var(--u) * 120);
     font-weight: 400;
-    word-wrap: break-word;
+    white-space: nowrap;
 }
 
 .spt-hero-title--regular {
@@ -61,7 +68,7 @@ body {
 }
 
 .spt-hero-title--bold {
-    top: 47.7%;
+    top: calc(35.9% + var(--u) * 127);
     font-family: 'W12_bold';
 }
 
@@ -96,7 +103,7 @@ body {
     font-size: 24px;
     font-family: 'W12_ver.2';
     font-weight: 400;
-    word-wrap: break-word;
+    white-space: nowrap;
 }
 
 /* Mobile-only hero variant: word-stacked title (meta stays anchored top/bottom, shared with desktop) */
@@ -113,9 +120,9 @@ body {
 }
 
 .spt-hero-title-word {
-    font-size: 120px;
+    font-size: calc(var(--u) * 120);
     font-weight: 400;
-    word-wrap: break-word;
+    white-space: nowrap;
 }
 
 .spt-hero-title-word--regular {
@@ -148,20 +155,20 @@ body {
 
 .spt-font-regular {
     color: #FFDC8C;
-    font-size: 300px;
+    font-size: calc(var(--u) * 300);
     font-family: 'W12_ver.2';
     font-weight: 400;
-    line-height: 267.31px;
-    word-wrap: break-word;
+    line-height: calc(var(--u) * 267.31);
+    white-space: nowrap;
 }
 
 .spt-font-bold {
     color: #FF7E4D;
-    font-size: 300px;
+    font-size: calc(var(--u) * 300);
     font-family: 'W12_bold';
     font-weight: 400;
-    line-height: 267.31px;
-    word-wrap: break-word;
+    line-height: calc(var(--u) * 267.31);
+    white-space: nowrap;
 }
 
 /* Palm Tree Section */
@@ -187,11 +194,11 @@ body {
     top: 21.7%;
     text-align: center;
     color: #FFDC8C;
-    font-size: 130px;
+    font-size: calc(var(--u) * 130);
     font-family: 'W12_ver.2';
     font-weight: 400;
-    line-height: 115.83px;
-    word-wrap: break-word;
+    line-height: calc(var(--u) * 115.83);
+    white-space: nowrap;
 }
 
 .spt-palmtree-box {
@@ -218,11 +225,11 @@ body {
     right: 0;
     top: 23.3%;
     text-align: center;
-    font-size: 130px;
+    font-size: calc(var(--u) * 130);
     font-family: 'W12_ver.2';
     font-weight: 400;
-    line-height: 124.74px;
-    word-wrap: break-word;
+    line-height: calc(var(--u) * 124.74);
+    white-space: nowrap;
 }
 
 .spt-palmtree-box--blue .spt-palmtree-box-text {
@@ -252,11 +259,11 @@ body {
 .spt-alphabet-text {
     position: absolute;
     text-align: center;
-    font-size: 210px;
+    font-size: calc(var(--u) * 210);
     font-family: 'W12_ver.2';
     font-weight: 400;
-    line-height: 199.50px;
-    word-wrap: break-word;
+    line-height: calc(var(--u) * 199.50);
+    white-space: nowrap;
 }
 
 .spt-alphabet--light .spt-alphabet-text {
@@ -274,11 +281,6 @@ body {
     text-transform: lowercase;
 }
 
-/* Breaks only take effect below desktop width (see tablet/mobile media queries) */
-.spt-alphabet-break {
-    display: none;
-}
-
 /* Numbers Section */
 .spt-numbers {
     min-height: 85vh;
@@ -292,12 +294,12 @@ body {
     top: 10.1%;
     text-align: center;
     color: #F4FFE8;
-    font-size: 200px;
+    font-size: calc(var(--u) * 200);
     font-family: 'W12_ver.2';
     font-weight: 400;
     text-transform: lowercase;
-    line-height: 190px;
-    word-wrap: break-word;
+    line-height: calc(var(--u) * 190);
+    white-space: nowrap;
 }
 
 /* Images */
@@ -326,7 +328,7 @@ body {
 
     /* Hero Section */
     .spt-hero-title {
-        font-size: 64px;
+        font-size: min(64px, 8cqw);
     }
 
     .spt-hero-title--regular {
@@ -357,13 +359,14 @@ body {
 
     .spt-font-regular,
     .spt-font-bold {
-        font-size: 180px;
-        line-height: 160.4px;
+        font-size: min(180px, 19cqw);
+        line-height: 0.89;
     }
 
     /* Palm Tree Section */
     .spt-palmtree-header {
         height: 7.3%;
+        min-height: 5rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -371,29 +374,25 @@ body {
 
     .spt-palmtree-header-text {
         position: static;
-        font-size: 64px;
-        line-height: 57px;
+        font-size: min(64px, 8.4cqw);
+        line-height: 0.89;
     }
 
     .spt-palmtree-box-text {
-        font-size: 64px;
-        line-height: 61px;
+        font-size: min(64px, 8.4cqw);
+        line-height: 0.95;
     }
 
     /* Alphabet Sections */
     .spt-alphabet-text {
-        font-size: 96px;
-        line-height: 91px;
-    }
-
-    .spt-alphabet-break {
-        display: inline;
+        font-size: min(96px, 14cqw);
+        line-height: 0.95;
     }
 
     /* Numbers Section */
     .spt-numbers-text {
-        font-size: 96px;
-        line-height: 91px;
+        font-size: min(96px, 14cqw);
+        line-height: 0.95;
     }
 }
 
@@ -445,8 +444,8 @@ body {
 
     .spt-font-regular,
     .spt-font-bold {
-        font-size: 96px;
-        line-height: 85.6px;
+        font-size: min(96px, 22cqw);
+        line-height: 0.89;
     }
 
     /* Palm Tree Section */
@@ -472,8 +471,8 @@ body {
 
     .spt-palmtree-header-text {
         position: static;
-        font-size: 56px;
-        line-height: 50px;
+        font-size: min(56px, 15cqw);
+        line-height: 0.89;
     }
 
     .spt-palmtree-header-break {
@@ -490,8 +489,8 @@ body {
 
     .spt-palmtree-box-text {
         position: static;
-        font-size: 64px;
-        line-height: 58px;
+        font-size: min(64px, 17cqw);
+        line-height: 0.91;
     }
 
     /* Alphabet Sections */
@@ -512,12 +511,8 @@ body {
     }
 
     .spt-alphabet-text {
-        font-size: 56px;
-        line-height: 52px;
-    }
-
-    .spt-alphabet-break {
-        display: inline;
+        font-size: min(56px, 14cqw);
+        line-height: 0.93;
     }
 
     /* Numbers Section */
@@ -532,7 +527,7 @@ body {
 
     .spt-numbers-text {
         position: static;
-        font-size: 56px;
-        line-height: 52px;
+        font-size: min(56px, 14cqw);
+        line-height: 0.93;
     }
 }
