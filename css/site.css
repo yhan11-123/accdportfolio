@@ -250,7 +250,7 @@ h1, h2 { font-weight: 500; }
    A board of boxes. Each holds one component on its own ground, so
    the box and the piece are one surface; heights follow the piece. */
 .play { padding: var(--foot) var(--edge) 6rem; }
-.play .mast { margin: clamp(3rem, 7vw, 7rem) 0 clamp(3rem, 6vw, 6rem); }
+.play .mast { font-size: calc(var(--mast) * 0.8); margin: clamp(3rem, 7vw, 7rem) 0 clamp(3rem, 6vw, 6rem); }
 .board { columns: 1; column-gap: 1rem; }
 .board ul { display: contents; list-style: none; }
 .box { position: relative; break-inside: avoid; margin-bottom: 1rem; overflow: hidden; background: var(--ground); color: var(--ink); isolation: isolate; display: flow-root; clip-path: inset(0); }
