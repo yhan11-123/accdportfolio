@@ -147,6 +147,13 @@ h1, h2 { font-weight: 500; }
 .item .info { display: grid; gap: 0.5rem; justify-items: start; margin-top: 0.75rem; }
 .tags { list-style: none; }
 
+/* Until js/home.js has laid the page out, the plain column stays out of
+   sight, or its first project flashes by before the reel. index.html sets
+   .is-coming on <html> and lifts it once the script has run or failed.
+   Same sizes as `room` in js/home.js. */
+@media (min-width: 901px) and (min-height: 580px) { .is-coming .sheet { visibility: hidden; } }
+@media (prefers-reduced-motion: no-preference) { .is-coming .slide { --h: 1; clip-path: inset(50% 0); } }
+
 /* ---------- Home as a reel ----------
    The page really scrolls: one step of scroll per project, snapped.
    The black bar, the picture and the text are all drawn from that one
