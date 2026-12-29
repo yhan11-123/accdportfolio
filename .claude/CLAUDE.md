@@ -27,6 +27,8 @@ Younhee Han's product design portfolio. Plain HTML, CSS and JS: no build step, n
 | `wip.html`, `same-shape.html` | redirects for old links. Keep them. |
 
 - `css/tokens.css` is shared by the home, About, Playground and case study pages; `css/shell.css` and, except on Wellchosen, `css/reveal.css` and `js/reveal.js` are shared by the case studies.
+- `js/clips.js` plays the short recordings on Kindle, Nose and Reflow only while they are on screen (`data-clip`). Use an `.mp4` for a recording, not a GIF or animated WebP.
+- Pictures named `-web` are the light copies the pages load; the full-size original sits beside them. Give page images at most 2560 px of width, `loading="lazy"` below the first screen, and `width`/`height` attributes, or the scroll reveal misjudges them.
 - After changing a CSS, JS or image file, raise its `?v=` number in every page that loads it, or visitors keep the old copy.
 - Open the demo at `/wellchosen-app/`; `/wellchosen-app/index.html` shows "Unmatched Route".
 - `wellchosen-app/` is an exported build of the app. Do not edit it by hand. Its content policy blocks outside connections, so it runs on demo data only.

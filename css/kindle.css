@@ -59,7 +59,7 @@ body {
     padding: 0;
 }
 
-.kt-canvas img {
+.kt-canvas :is(img, video) {
     display: block;
     max-width: 100%;
     height: auto;
@@ -365,7 +365,7 @@ body {
     background-color: var(--kt-dark);
 }
 
-.kt-clip[data-anim] {
+.kt-clip {
     cursor: pointer;
 }
 

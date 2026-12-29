@@ -546,9 +546,11 @@ body {
 
 .rf-dec--flip .rf-dec-media { order: 2; }
 
-.rf-dec-media img { width: 100%; }
+.rf-dec-media :is(img, video) { width: 100%; }
 
-.rf-dec-media--phone img {
+.rf-dec-media--phone :is(img, video) {
+    display: block;
+    height: auto;
     width: calc(360 * var(--u));
     min-width: 220px;
     margin: 0 auto;
