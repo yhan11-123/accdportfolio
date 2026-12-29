@@ -298,6 +298,7 @@
     /* ---------- One screen, brought to the front ---------- */
     function show(i) {
         if (pick < 0) { speed.turn = calm.matches ? 0 : 0.12; speed.tilt = 0; }
+        run = 'spent';      /* a swipe still gliding must not let go of it */
         pick = i;
         var s = screens[points[i].s];
         title.textContent = s.name;
@@ -327,10 +328,38 @@
         zoomTo = clamp(zoomTo * k, MIN, MAX);
         sheet.classList.toggle('is-near', zoomTo > 1.15);
     }
+    /* A trackpad swipe turns the sphere and a pinch zooms. A mouse wheel has
+       no pinch, so it zooms. The first event of a run tells them apart: a
+       wheel moves in whole notches (120) and never sideways. */
+    var run = '', lastWheel = 0;
     sheet.addEventListener('wheel', function (e) {
         e.preventDefault();
-        zoomBy(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 30 : 1) * (e.ctrlKey ? 0.01 : 0.0015)));
+        if (e.ctrlKey) { zoomBy(Math.exp(-clamp(e.deltaY, -40, 40) * 0.01)); return; }
+        var notch = Math.abs(e.wheelDeltaY || 0);
+        if (e.timeStamp - lastWheel > 180) {
+            run = e.deltaMode === 1 || (!e.deltaX && notch >= 120 && notch % 120 === 0) ? 'wheel' : 'swipe';
+        }
+        lastWheel = e.timeStamp;
+        if (run === 'wheel') { zoomBy(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 30 : 1) * 0.0015)); return; }
+        if (run !== 'swipe') return;
+        if (wide < 1) { run = 'spent'; return; }   /* the page was still gliding when the sphere opened */
+        hide();
+        var rate = 0.004 / Math.max(1, zoom);
+        vTurn = vTilt = 0;
+        turn -= e.deltaX * rate;
+        tilt = clamp(tilt - e.deltaY * rate, -1.2, 1.2);
     }, { passive: false });
+    /* Safari reports a trackpad pinch in its own way. Fingers on a touch
+       screen come through the pointer events below. */
+    var pinch = 1;
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
+        sheet.addEventListener(n, function (e) {
+            e.preventDefault();
+            if (fingers.size) return;
+            if (n === 'gesturechange') zoomBy(e.scale / pinch);
+            pinch = n === 'gestureend' ? 1 : e.scale;
+        });
+    });
 
     var drag = null, fingers = new Map(), gap = 0;
     function apart() {
