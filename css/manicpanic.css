@@ -567,6 +567,11 @@ body{
     position: absolute;
 }
 
+/* Keep the pictures' own shape inside the boxes above */
+.mp-mockup img {
+    object-fit: contain;
+}
+
 /* Standalone images */
 .finalshot {
     align-self: stretch;
@@ -577,6 +582,7 @@ body{
 
 .finalshot2 {
     align-self: stretch;
+    width: 100%;
     height: 100%;
     height: auto;
     display: block;
