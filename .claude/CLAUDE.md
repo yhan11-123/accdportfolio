@@ -17,7 +17,7 @@ Younhee Han's product design portfolio. Plain HTML, CSS and JS: no build step, n
 |---|---|
 | `index.html` home, project list | `css/site.css`, `css/mosaic.css`, `js/home.js`, `js/mosaic.js`, `js/top.js` |
 | `about.html` | `css/site.css`, `js/about.js`, `js/top.js` |
-| `playground.html` | `css/site.css`, `js/playground.js`, `js/top.js`, `playground/toolbar.*` |
+| `playground.html` | `css/site.css`, `js/playground.js`, `js/sphere.js`, `js/desk-buddy-screens.js`, `js/top.js`, `playground/toolbar.*` |
 | `wellchosen.html` | `css/wellchosen.css`, `css/mosaic.css`, `js/wellchosen.js`, `js/mosaic.js`, demo in `wellchosen-app/` |
 | `dayone.html` | `css/dayone.css` |
 | `reflow.html` | `css/reflow.css`, `js/reflow-*.js` |
