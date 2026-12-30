@@ -1,4 +1,4 @@
-/* Desk Buddy: a turning sphere of the desk computer's 24 screens.
+/* Desk Buddy: a turning sphere of the desk computer's 31 screens.
    In its box on the board the sphere turns slowly and grows a little
    under the pointer. A click opens it over the whole window, where it
    can be turned and zoomed. A chosen screen stays part of the sphere:
@@ -11,7 +11,10 @@
    again one after another; the other boxes step back, and the words
    arrive last.
    The screens themselves (js/desk-buddy-screens.js) and their fonts are
-   fetched only when the box comes near. */
+   fetched only when the box comes near.
+   Seven of the screens are glass shapes, filmed in advance because glass is
+   too heavy to draw live. One video holds all seven side by side for the
+   sphere; the chosen one plays from its own, sharper video. */
 (function () {
     var box = document.querySelector('.orb'), sheet = document.querySelector('.orb-sheet');
     if (!box || !sheet || !sheet.showModal || !('IntersectionObserver' in window)) return;
@@ -20,33 +23,42 @@
     var words = [title.textContent, line.textContent];
     var calm = matchMedia('(prefers-reduced-motion: reduce)');
     var FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@100;400;500&family=VT323&family=Jost:wght@200;300;400;500;700&family=Unbounded:wght@600;700&family=Archivo+Narrow:wght@700&family=Gabarito:wght@400;500&display=swap';
-    /* Order on the sphere, so that neighbours come from different sets. */
+    /* Order on the sphere, so that neighbours come from different sets and no two glass ones touch. */
     var ABOUT = {
-        F1: ['Breathe', 'The green core swells with each breath. The waves draw further as the sit goes on.'],
+F1: ['Breathe', 'The green core swells with each breath. The waves draw further as the sit goes on.'],
         A1: ['Halftone weather', 'A halftone cloud drifts and shimmers.'],
+        'prism-mobius': ['Prism Möbius', 'Glass panels slide along a ribbon with a half twist while the ribbon turns.'],
         C1: ['Word clock', 'The time in words.'],
         H1: ['Pixel weather', 'A lime blob that slowly wriggles.'],
+        'water-orb': ['Water orb', 'A drop of water that never settles.'],
         F2: ['Focus rings', 'Six rings of dashes fill, each from its own starting point.'],
         A2: ['Two clocks', 'Seoul on top, Los Angeles below.'],
         C2: ['Giant hour', 'A cropped orange hour drifts.'],
         H2: ['Pixel time', 'A dark blob around the live time.'],
         F3: ['Calm pulse', 'The color field beats like a slow heart while ticks walk around the edge.'],
         A3: ['Dot watch', 'Dot digits rebuild when the minute turns.'],
+        'prism-orbit': ['Prism orbit', 'Glass rings spin against each other while the whole tumbles like a gyroscope.'],
         C3: ['Vertical date', 'Light passes down the tall weekday.'],
         H5: ['Status chips', 'Word chips pop in to build a sentence.'],
         F4: ['Rising tide', 'Blue light spreads up from the bottom. How far it glows shows the time.'],
         A5: ['Sunrise and sunset', 'A 24-hour sun dial.'],
+        'soft-cube': ['Soft cube', 'Eight soft glass blocks turn on one corner.'],
         C4: ['Weekday', 'Two giant staggered lines.'],
         H6: ['Bar clock', 'Bars wipe open to spell the time.'],
         F5: ['Bloom cells', 'One droplet divides like a cell, again and again.'],
+        'crystal-bloom': ['Crystal bloom', 'Glass petals overlap, bending and splitting the light.'],
         A6: ['World clocks', 'Los Angeles, Seoul and London on navy, red and yellow.'],
         G5: ['Dot bloom', 'Warm dots switch on from the center outward.'],
+        'living-cell': ['Living cell', 'A milky core drifts inside a rippling clear wall.'],
         A7: ['Big hour', 'A big hour with the next sunrise or sunset.'],
         F8: ['Release light', 'Forty light tubes ripple in place.'],
         D2: ['Terminal', 'A status command types itself out.'],
+        'capsule-star': ['Capsule star', 'Glass rods grow and shrink as if breathing.'],
         G6: ['Growing lines', 'Thin lines grow up from the floor like grass.'],
         E3: ['Year progress', 'One dot per day. Today pulses red.']
     };
+    /* The glass screens, in their order in the shared video: rows of four, each 336 by 392. */
+    var GLASS = ['prism-mobius', 'prism-orbit', 'capsule-star', 'crystal-bloom', 'soft-cube', 'living-cell', 'water-orb'];
     var COUNT = 96, MIN = 0.7, MAX = 5;
     var CARD = 0.2, PICKED = 0.5;             /* a screen's width, against the sphere's radius */
     var cv = document.createElement('canvas'), ctx = cv.getContext('2d');
@@ -73,6 +85,37 @@
     /* Slow to leave, long to settle. */
     function ease(w) { w = Math.pow(w, 0.8); return w * w * w * (w * (6 * w - 15) + 10); }
 
+    /* ---------- The glass screens ---------- */
+    var still = new Image(), reel = film(), sharp = film(), sharpId = '', refused = false;
+    function film() {
+        var v = document.createElement('video');
+        v.muted = v.loop = v.playsInline = true;
+        v.preload = 'auto';
+        return v;
+    }
+    function play(v) {
+        if (!calm.matches && !refused && v.paused && v.src) v.play().catch(function (e) { if (e.name === 'NotAllowedError') refused = true; });
+    }
+    function glass(id) {
+        var n = GLASS.indexOf(id), x = n % 4 * 336, y = (n >> 2) * 392;
+        return function (c) {
+            if (id === sharpId && c.canvas === close && sharp.readyState > 1 && !sharp.seeking) { c.drawImage(sharp, 0, 0, 240, 280); return; }
+            var from = reel.readyState > 1 ? reel : still.complete && still.naturalWidth ? still : null;
+            /* One pixel in from the edge, so that a neighbour never shows. */
+            if (from) c.drawImage(from, x + 1, y + 1, 334, 390, 0, 0, 240, 280);
+            else { c.fillStyle = '#000'; c.fillRect(0, 0, 240, 280); }
+        };
+    }
+    /* The sharper video joins at the moment the shared one is showing. */
+    function sharpen(id) {
+        if (calm.matches || id === sharpId || (id && GLASS.indexOf(id) < 0)) return;
+        sharpId = id;
+        sharp.pause();
+        if (id) sharp.src = box.dataset.glass + id + '.mp4?v=1'; else sharp.removeAttribute('src');
+        sharp.load();
+    }
+    sharp.addEventListener('loadedmetadata', function () { sharp.currentTime = reel.currentTime; play(sharp); });
+
     /* ---------- Getting ready ---------- */
     function load() {
         if (asked) return;
@@ -81,14 +124,17 @@
         css.rel = 'stylesheet';
         css.href = FONTS;
         document.head.appendChild(css);
+        still.src = box.dataset.still;
+        if (!calm.matches) reel.src = box.dataset.glass + 'all.mp4?v=1';
         var js = document.createElement('script');
         js.src = box.dataset.screens;
         js.onload = function () {
             var made = {};
             window.REG.forEach(function (r) { made[r.id] = r.draw; });
+            GLASS.forEach(function (id) { made[id] = glass(id); });
             screens = Object.keys(ABOUT).filter(function (id) { return made[id]; }).map(function (id) {
                 var c = document.createElement('canvas');
-                return { name: ABOUT[id][0], text: ABOUT[id][1], draw: made[id], cv: c, ctx: c.getContext('2d') };
+                return { id: id, name: ABOUT[id][0], text: ABOUT[id][1], draw: made[id], cv: c, ctx: c.getContext('2d') };
             });
             for (var i = 0; i < COUNT; i++) {
                 var y = 1 - (i + 0.5) / COUNT * 2, r = Math.sqrt(1 - y * y), a = i * Math.PI * (3 - Math.sqrt(5));
@@ -129,7 +175,9 @@
     function ask() { if (!queued) queued = requestAnimationFrame(frame); }
     function frame(t) {
         queued = 0;
-        if (!ready || document.hidden || (!near && !sheet.open)) { last = 0; return; }
+        if (!ready || document.hidden || (!near && !sheet.open)) { last = 0; reel.pause(); sharp.pause(); return; }
+        play(reel);
+        if (sharpId) play(sharp);
         var dt = last ? Math.min(0.1, (t - last) / 1000) : 0, k = 1 - Math.exp(-dt * 9), now = Date.now();
         last = t;
         if (!calm.matches) clock += dt;
@@ -251,6 +299,7 @@
         if (!ready || sheet.open) return;
         from = box.getBoundingClientRect();
         over = false;
+        refused = false;    /* a phone saving power lets videos start on a tap */
         goal = 1; wide = 0; zoom = zoomTo = 1;
         document.documentElement.style.scrollbarGutter = 'stable';
         document.documentElement.style.overflow = 'hidden';
@@ -280,6 +329,7 @@
         box.insertBefore(cv, opener);
         zoom = zoomTo = 1;
         speed.zoom = 0;
+        sharpen('');
         sheet.classList.remove('is-near', 'is-open');
         document.body.classList.remove('is-away');
         last = 0;
@@ -301,6 +351,7 @@
         run = 'spent';      /* a swipe still gliding must not let go of it */
         pick = i;
         var s = screens[points[i].s];
+        sharpen(s.id);
         title.textContent = s.name;
         line.textContent = s.text;
         sheet.classList.add('is-one');
