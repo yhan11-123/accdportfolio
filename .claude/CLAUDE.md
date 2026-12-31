@@ -24,6 +24,7 @@ Younhee Han's product design portfolio. Plain HTML, CSS and JS: no build step, n
 | `reflow.html` | `css/reflow.css`, `js/reflow-*.js` |
 | `kindle.html`, `nose.html`, `manicpanic.html`, `summerpalmtree.html` | stylesheet of the same name |
 | `inner-nature.html` | everything inline (16 MB); password gate |
+| `by-our-own-measure.html` | everything inline: the top bar, with the live website from `advancedi.younheehan.com` in a frame below it (Many Minds) |
 | `inner-nature-mobile.html` | the phone viewer opened from a QR code, so no page links to it. Keep it. |
 | `wip.html`, `same-shape.html` | redirects for old links. Keep them. |
 
