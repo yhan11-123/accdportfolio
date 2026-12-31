@@ -4,6 +4,7 @@ Younhee Han's product design portfolio. Plain HTML, CSS and JS: no build step, n
 
 ## Publishing
 - `main` is the live site. GitHub Pages rebuilds https://accdportfolio.younheehan.com on every push to it, so work on a branch and merge only when Younhee says so.
+- If a merge is not on the site after a few minutes, look at the latest "pages build and deployment" run under Actions, then at githubstatus.com. A run can stay stuck in the queue after a GitHub outage; the next merge to `main` starts a new one with everything in it.
 - The repository is public. Never commit keys, contact details that are not already on the site, or unfinished work that should stay private.
 - `.claude/` is not served on the site (Pages leaves out dot folders), but anyone can read it on GitHub.
 
